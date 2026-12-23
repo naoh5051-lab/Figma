@@ -14,5 +14,5 @@ Nháp (build thử, moodboard…): `drafts/` – cách chuyển lên bản thậ
 Ảnh: bỏ vào `public/images/`, dùng trong code bằng đường dẫn `/images/ten-anh.jpg`.
 
 ## Figma
-Bản web tĩnh, tự cập nhật mỗi khi code được chuyển lên bản thật.
+Bản web tĩnh, tự cập nhật mỗi khi bản thật thay đổi (chuyển từ nháp hoặc sửa thẳng).
 - File: _(chưa tạo – tạo ở lần đồng bộ đầu tiên)_

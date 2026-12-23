@@ -28,7 +28,7 @@ Chỉ làm đúng những gì Hoàn mô tả. Không tự thêm code, file, thư
   Hoàn chọn 1 hoặc 2 = xác nhận như `/gg` → làm theo quy trình của skill `gg` (vẫn hỏi vị trí cụ thể nếu chưa rõ, và hỏi thay thế/gộp/giữ nguyên nếu trùng). Chọn 3 → không đụng gì.
 
 ## Đồng bộ Figma (tự động)
-- Mỗi lần code được chuyển từ nháp lên bản thật (`src/`, `public/`) và build thành công → **tự động** cập nhật bản web tĩnh trong Figma, không cần hỏi lại.
+- Mỗi lần bản thật (`src/`, `public/`) thay đổi – dù là chuyển từ nháp lên hay Hoàn bảo sửa thẳng – và build thành công → **tự động** cập nhật bản web tĩnh trong Figma, không cần hỏi lại.
 - Cách làm: dùng skill `figma:figma-generate-design` + `figma:figma-use` (bắt buộc trước `use_figma`). Mỗi trang = 1 frame; trang đã có frame thì **cập nhật/thay frame đó**, không tạo bản trùng. 3D/animation chỉ vào Figma dưới dạng ảnh tĩnh.
 - File Figma: xem mục "Figma" trong `README.md`. Chưa có file → lần đầu hỏi Hoàn tạo trong team nào (`figma:figma-create-new-file`), rồi ghi link vào `README.md`.
 - Đồng bộ lỗi → báo Hoàn, không ảnh hưởng code đã chuyển.
