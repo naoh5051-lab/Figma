@@ -1,0 +1,7 @@
+{
+  "folders": [{ "name": "MVP", "path": "." }],
+  "settings": {
+    "files.exclude": { "**/.gitkeep": true, "node_modules": true },
+    "editor.tabSize": 2
+  }
+}

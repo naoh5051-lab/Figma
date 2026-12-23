@@ -1,9 +1,9 @@
-node_modules/
-dist/
-build/
-.next/
-.vercel/
-.env
-.env.*
+# Thư viện cài bằng npm – cài lại được bằng "npm install"
+node_modules
+# Bản build để deploy – tạo lại được bằng "npm run build"
+dist
+*.tsbuildinfo
+# File hệ thống / cá nhân
 .DS_Store
-*.log
+*.local
+.env*
