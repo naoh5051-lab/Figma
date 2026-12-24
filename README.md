@@ -15,4 +15,5 @@ Nháp (build thử, moodboard…): `drafts/` – cách chuyển lên bản thậ
 
 ## Figma
 Bản web tĩnh, tự cập nhật mỗi khi bản thật thay đổi (chuyển từ nháp hoặc sửa thẳng).
-- File: _(chưa tạo – tạo ở lần đồng bộ đầu tiên)_
+- File: https://www.figma.com/design/9rzmgMPmkNFukFTOvbjOyI/Untitled?node-id=1-4
+- Thiết kế tĩnh đặt trong trang **"Des"** (node `1:4`) của file này.
