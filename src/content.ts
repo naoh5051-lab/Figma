@@ -1,0 +1,175 @@
+/**
+ * Toàn bộ chữ và đường dẫn trên trang. Sửa nội dung ở đây.
+ * - Chữ muốn in đậm: đặt giữa hai dấu sao, vd "a **clear reason**".
+ * - href để trống ("") = chưa có đường dẫn, bấm vào chưa đi đâu.
+ */
+
+export const links = {
+  projectPage: "", // trang Project riêng, dùng cho tab Project trên thanh menu
+  downloadCv: "",
+  viewMoreProjects: "",
+  linkedin: "https://www.linkedin.com/in/ho%C3%A0n-nguy%E1%BB%85n-ph%C6%B0%C6%A1ng-5256aa234/",
+  behance: "https://www.behance.net/naoh1505",
+};
+
+export const header = {
+  name: "Hoan Nguyen",
+  /* Mỗi tab là một trang; active: trang đang mở */
+  tabs: [
+    { label: "Home", href: "#top", active: true },
+    { label: "Project", href: links.projectPage },
+    { label: "Contact me", href: "#contact", highlight: true },
+  ],
+};
+
+export const hero = {
+  name: "HOAN NGUYEN",
+  nickname: "LEON",
+  prompt: "AI is generating|",
+  intro:
+    "I'm a Product Designer with 4 years of experience, working across web platforms, mobile apps and complex CMS/ERP systems. Some of my work is for consumers, and some is for internal teams handling heavy data every day.",
+  cta: { label: "Download CV", href: links.downloadCv },
+  facts: [
+    { label: "Role", value: "Product Designer" },
+    { label: "Experience", value: "4 yrs" },
+    { label: "Location", value: "Hanoi, VN" },
+  ],
+};
+
+export const philosophy = {
+  label: "[831,0] // S1 — PHILOSOPHY",
+  title: "MY PHILOSOPHY",
+  cards: [
+    {
+      tag: "INTENT",
+      no: "[01]",
+      title: "DECISIONS WITH INTENT",
+      text: "Every design choice needs **a clear reason**. I put users first while balancing business goals and technical limits to build **results that scale**.",
+      image: { src: "/images/philosophy/intent.svg#icon/intent", color: "/images/philosophy/intent-color.svg", width: 229.624, height: 174.8 },
+      color: "#33ceff",
+      fade: "172 106 255",
+    },
+    {
+      tag: "ROOT",
+      no: "[02]",
+      title: "ROOT BEFORE SURFACE",
+      text: "I start from the **root cause**, not the interface. A good design fixes the **real problem** underneath, not just how things look on screen.",
+      image: { src: "/images/philosophy/root.svg#icon/root", color: "/images/philosophy/root-color.svg", width: 229.624, height: 196.36 },
+      color: "#79fff7",
+      fade: "255 152 226",
+    },
+    {
+      tag: "EVOLVING",
+      no: "[03]",
+      title: "ALWAYS EVOLVING",
+      text: "I stay open and **keep learning**. I keep sharpening my process and mindset to find the **smartest way** to reach the goal.",
+      image: { src: "/images/philosophy/evolving.svg#icon/evolving", color: "/images/philosophy/evolving-color.svg", width: 229.624, height: 196.36 },
+      color: "#ffc876",
+      fade: "255 46 126",
+    },
+  ],
+};
+
+export const howIWork = {
+  label: "[831,0] // S2 — HOW I WORK",
+  title: "HOW I WORK",
+  steps: [
+    {
+      no: "[01]",
+      title: "DIG INTO THE ROOT",
+      text: "Go beyond the surface with **data** and **user insights** to find what’s really causing the problem.",
+      color: "var(--color-purple)",
+    },
+    {
+      no: "[02]",
+      title: "DESIGN THE SOLUTION",
+      text: "Turn insights into **clear solutions** and **refined designs** that are ready to build.",
+      color: "var(--color-cyan)",
+    },
+    {
+      no: "[03]",
+      title: "MEASURE THE IMPACT",
+      text: "Track **key metrics** after launch to prove what works and **keep improving**.",
+      color: "var(--color-yellow)",
+    },
+  ],
+};
+
+export type Project = {
+  title: string;
+  image: string;
+  color: string;
+  metrics: { value: string; label: string }[];
+  href: string;
+};
+
+export const projects = {
+  label: "[2303,0] // S3 — PROJECTS",
+  title: "PROJECTS",
+  more: { label: "View more projects", href: links.viewMoreProjects },
+  caseLabel: "VIEW CASE",
+  items: [
+    {
+      title: "Turning strong acquisition into lasting retention for HeyJapan",
+      image: "/images/projects/heyjapan.svg",
+      color: "var(--color-purple)",
+      metrics: [
+        { value: "+7.32%", label: "D1 RETENTION" },
+        { value: "+27%", label: "%CR" },
+      ],
+      href: "",
+    },
+    {
+      title: "Designing the experience for the Viettel ZTE smart speaker",
+      image: "/images/projects/viettel-zte.svg",
+      color: "var(--color-cyan)",
+      metrics: [],
+      href: "",
+    },
+    {
+      title: "Optimizing “Learn Through Video” to cut feature drop-off",
+      image: "/images/projects/learn-through-video.svg",
+      color: "var(--color-yellow)",
+      metrics: [
+        { value: "64.85% → 31.53%", label: "TOP-FUNNEL DROP-OFF" },
+        { value: "+15%", label: "FEATURE ADOPTION" },
+      ],
+      href: "",
+    },
+    {
+      title: "Structuring the workspace and refreshing the design system for Viettel Tammi",
+      image: "/images/projects/viettel-tammi.svg",
+      color: "var(--color-indigo)",
+      metrics: [{ value: "3X", label: "DESIGN SPEED" }],
+      href: "",
+    },
+  ] satisfies Project[],
+};
+
+export const footer = {
+  tagline: "Product designer building clear, measurable experiences",
+  columns: [
+    {
+      title: "Site index",
+      items: [
+        { label: "Intro", href: "#top" },
+        { label: "Philosophy", href: "#philosophy" },
+        { label: "Work", href: "#projects" },
+        { label: "Contact", href: "#contact" },
+      ],
+    },
+    {
+      title: "Contact",
+      items: [{ label: "hoan15051998@gmail.com", href: "mailto:hoan15051998@gmail.com" }],
+    },
+    {
+      title: "Social",
+      items: [
+        { label: "LinkedIn", href: links.linkedin },
+        { label: "Behance", href: links.behance },
+      ],
+    },
+  ],
+  copyright: "©2026 Hoan Nguyen Phuong. All rights reserved.",
+  backToTop: "Back to top ↑",
+};

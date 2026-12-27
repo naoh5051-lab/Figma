@@ -1,0 +1,170 @@
+import type { CSSProperties } from "react";
+import { angularGradient } from "../components/conic";
+import { Head } from "../components/head";
+import { Reveal } from "../components/reveal";
+import { Button, GradientRing, Line, Section, TopCross } from "../components/ui";
+import { hero } from "../content";
+
+/* Viền màn hình phía sau nhân vật */
+const screenRing = angularGradient(
+  552.24,
+  265.2,
+  [
+    ["#ff98e2", 0],
+    ["#ffc876", 0.099],
+    ["#79fff7", 0.427],
+    ["#9f53ff", 0.719],
+    ["#ff98e2", 1],
+  ],
+  0.25,
+);
+
+export function Hero() {
+  return (
+    <Section id="intro">
+      <div className="relative h-[379px] overflow-hidden sm:h-[591px] full:h-auto full:min-h-0 full:flex-1 full:[container-type:size]">
+        {/* Sân khấu vẽ theo toạ độ gốc 1440×592 trong Figma, luôn canh giữa. Vừa một màn hình thì phóng theo chiều cao, tối đa 1,1 lần */}
+        <div
+          aria-hidden
+          className="absolute -top-px left-1/2 h-[592px] w-[1440px] origin-top -translate-x-1/2 max-sm:scale-[.62] full:top-1/2 full:origin-center full:-translate-y-1/2 full:[scale:min(1.1,tan(atan2(100cqh,592px)))]"
+        >
+          {/* Nền kéo dài lên xuống để quầng sáng không bị cắt khi màn hình cao hơn sân khấu */}
+          <div className="absolute inset-x-0 -inset-y-96 bg-bg" />
+          <Glow />
+          <img
+            data-appear="fade"
+            src="/images/hero/rings.svg"
+            width={1294.22}
+            height={1294.22}
+            alt=""
+            className="absolute top-[-351.11px] left-[72.89px]"
+          />
+          <Character />
+          <Planet src="/images/hero/planet-blue.svg" size={18} angle={192} start={33.6} startTall={46.35} />
+          <Planet src="/images/hero/planet-pink.svg" size={22} angle={10} start={12} startTall={16.5} />
+        </div>
+      </div>
+
+      <div className="relative grid border-t border-transparent lg:min-h-[219px] lg:grid-cols-2">
+        <Line dir="x" className="inset-x-0 -top-px bg-line-strong" />
+        <h1 className="px-[22px] pt-3.5 pb-2 font-display text-[clamp(44px,6.25vw,90px)]/[calc(98/90)] font-bold tracking-[-.03em] whitespace-nowrap">
+          <Reveal>{hero.name}</Reveal>
+          <span className="block text-periwinkle">
+            <Reveal>{hero.nickname}</Reveal>
+          </span>
+        </h1>
+        <div className="relative flex flex-col justify-between gap-8 border-transparent pt-[25px] pr-[27px] pb-[25px] pl-[22px] max-lg:border-t lg:border-l lg:pl-[27px]">
+          <Line dir="x" className="inset-x-0 -top-px bg-line-strong lg:hidden" />
+          <Line dir="y" className="inset-y-0 -left-px bg-line-strong max-lg:hidden" />
+          <p className="max-w-[632px] font-body text-[16px]/[1.45] tracking-[-.005em] text-muted">
+            <Reveal>{hero.intro}</Reveal>
+          </p>
+          <div className="flex items-end justify-between gap-6 max-sm:flex-col max-sm:items-start">
+            <Button href={hero.cta.href} width={160}>
+              {hero.cta.label}
+            </Button>
+            <dl className="flex flex-col gap-1.5 font-mono text-[11px]/[17px] tracking-[.03em] uppercase lg:w-[298px]">
+              {hero.facts.map((fact) => (
+                <div key={fact.label} className="flex">
+                  <dt className="w-[100px] shrink-0 text-muted">
+                    <Reveal>{fact.label}</Reveal>
+                  </dt>
+                  <dd className="whitespace-nowrap text-white">
+                    <Reveal>{`: ${fact.value}`}</Reveal>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <TopCross className="left-[calc(25%-5.5px)] max-lg:hidden" />
+      <TopCross className="left-[calc(75%-4.5px)] max-lg:hidden" />
+
+      {/* Vạch thước hai bên khung */}
+      <img
+        data-appear="fade"
+        src="/images/hero/ruler.svg"
+        width={1440}
+        height={812}
+        alt=""
+        className="pointer-events-none absolute -top-px -left-[13px] h-[calc(100%+2px)] w-[calc(100%+26px)]"
+      />
+    </Section>
+  );
+}
+
+/** Quầng sáng xanh – đỏ – hồng phía sau nhân vật. Độ nhoè chỉnh theo mắt để khớp cách Figma vẽ. */
+function Glow() {
+  return (
+    <div data-appear="fade" className="absolute top-[50.93px] left-[472.93px] size-[494.13px] overflow-hidden mix-blend-color-dodge blur-[60px]">
+      <div className="absolute inset-0 bg-black" />
+      <div className="absolute inset-0 bg-[#907cff63]" />
+      <div className="absolute top-[16.93px] left-[31.67px] h-[478.3px] w-[578.21px] blur-[66px]">
+        <div className="absolute top-[66.07px] left-0 h-[306.85px] w-[386.02px] bg-[#18a0fb]" />
+        <div className="absolute top-0 left-[96.64px] h-[264.26px] w-[343.98px] bg-[#f2371f]" />
+        <div className="absolute top-[28.94px] left-[197.11px] h-[289.38px] w-[381.11px] bg-[#ee46d3]" />
+        <div className="absolute top-[221.13px] left-[139.23px] h-[257.71px] w-[270.82px] bg-[#00c5df]" />
+      </div>
+      <div className="absolute inset-0 bg-[#808080] mix-blend-overlay" />
+    </div>
+  );
+}
+
+/** Nhân vật đứng sau khung màn hình. */
+function Character() {
+  return (
+    <div data-appear="rise" className="absolute top-[218px] left-[443.88px] h-[293.28px] w-[552.24px]">
+      <div className="absolute top-[265.2px] left-[35.88px] h-[34.32px] w-[480.48px] bg-black blur-[22.62px]" />
+      <div className="absolute top-[279.24px] left-[40.56px] h-[14.04px] w-[471.12px] rounded-b-[15.6px] bg-[#1b1b2e] opacity-50" />
+      <div className="absolute top-[265.2px] left-[17.16px] h-[14.04px] w-[517.92px] rounded-b-[15.6px] bg-[#1b1b2e]" />
+
+      <div className="absolute top-0 left-0 h-[265.2px] w-[552.24px] overflow-hidden rounded-[14px]">
+        <div
+          className="absolute top-[14.04px] left-0 h-[251.16px] w-[552.24px] overflow-hidden rounded-b-[9.36px]"
+          style={{
+            backgroundImage:
+              "linear-gradient(180deg, rgba(12,20,40,0) 30%, rgba(12,20,40,.55) 100%), linear-gradient(90deg, #10192e 0%, #1a1e36 12%, #211f38 35%, #2c2540 66%, #382d47 84%, #25253d 100%)",
+          }}
+        >
+          <img src="/images/hero/backlight.svg" width={592.8} height={446.159} alt="" className="absolute top-[-195px] left-[-20.28px]" />
+        </div>
+        <div className="absolute top-0 left-0 h-[14.04px] w-[552.24px] rounded-t-[9.36px] bg-white/20 backdrop-blur-[6.24px]" />
+      </div>
+      <GradientRing background={screenRing} width={2} className="-top-0.5 -left-0.5 h-[269.2px] w-[556.24px] rounded-2xl" />
+
+      <div className="absolute top-[-177.84px] left-0 h-[443.04px] w-[552.24px] overflow-hidden rounded-b-[12px]">
+        <div className="absolute top-[3.9px] left-[77.22px] h-[792.66px] w-[405.6px]">
+          <img src="/images/hero/01-body.png" alt="" className="absolute inset-0 size-full object-cover" />
+          <Head />
+        </div>
+        <div className="absolute top-[177.84px] left-0 h-[265.2px] w-[552.24px] rounded-b-[10.92px] bg-linear-to-b from-[#17163a00] via-[#17163a00] via-68% to-[#17163a80] mix-blend-multiply" />
+      </div>
+
+      <div
+        data-appear="fade"
+        data-after="0.4"
+        className="absolute top-[212.16px] left-[127.92px] flex h-[37.44px] w-[296.4px] items-center gap-[10.92px] rounded-[18.72px] bg-[#0e0c17d9] px-[17.16px] backdrop-blur-[1.56px]"
+      >
+        <img src="/images/hero/spinner.svg" width={15.6} height={15.6} alt="" />
+        <p className="font-ui text-[14.04px]/[24.96px] whitespace-nowrap text-white">{hero.prompt}</p>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Hành tinh chạy quanh vòng tròn đứt nét lớn (tâm 720, 296, bán kính 624), xem `orbit` trong index.css.
+ * angle: vị trí trong thiết kế (độ). start, startTall: giây thứ mấy của vòng quay thì ở đúng vị trí đó (màn hình thường, màn hình cao).
+ */
+function Planet({ src, size, angle, start, startTall }: { src: string; size: number; angle: number; start: number; startTall: number }) {
+  return (
+    <div
+      className="orbit absolute top-[296px] left-[720px]"
+      style={{ transform: `rotate(${angle}deg) translateX(624px) rotate(-${angle}deg)`, "--start": `-${start}s`, "--start-tall": `-${startTall}s` } as CSSProperties}
+    >
+      <img data-appear="pop" data-after="0.6" src={src} width={size} height={size} alt="" className="absolute" style={{ top: -size / 2, left: -size / 2 }} />
+    </div>
+  );
+}

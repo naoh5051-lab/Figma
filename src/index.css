@@ -1,1 +1,211 @@
 @import "tailwindcss";
+
+/* Google Fonts không kèm ký tự "→", nên lấy riêng từ đúng font đó. */
+@font-face {
+  font-family: "JetBrains Mono Arrow";
+  src: url("/fonts/jetbrains-mono-arrow.woff2") format("woff2");
+  unicode-range: U+2192;
+}
+@font-face {
+  font-family: "Host Grotesk Arrow";
+  src: url("/fonts/host-grotesk-arrow.woff2") format("woff2");
+  font-weight: 600;
+  unicode-range: U+2192;
+}
+
+/* Màn hình đủ rộng và cao: mỗi section vừa đúng một màn hình. */
+@custom-variant full (@media (width >= 80rem) and (height >= 700px));
+
+/* Màu và font theo guidelines/colors.md, guidelines/typography.md */
+@theme {
+  --color-bg: #0e0c15; /* nền trang */
+  --color-panel: #15131d; /* nền khung hình lớn */
+  --color-raised: #252134; /* nhãn chú thích */
+  --color-card-hover: #171421; /* nền thẻ Philosophy và thẻ dự án khi rê chuột */
+  --color-tab: #2e2a41; /* tab menu đang chọn */
+  --color-tab-hover: #3f3a5a; /* tab menu khi rê chuột */
+
+  --color-ink: #ecebf0; /* chữ chính */
+  --color-body: #cac6dd; /* chữ đoạn văn */
+  --color-muted: #ada8c3; /* chữ phụ, nhãn */
+  --color-dim: #757185; /* nhãn góc section */
+
+  --color-line-soft: #ffffff1a; /* đường kẻ menu, footer */
+  --color-line: #ffffff1f; /* khung section */
+  --color-line-strong: #ffffff24; /* đường chia ô */
+
+  --color-purple: #ac6aff;
+  --color-lilac: #be8bff;
+  --color-cyan: #79fff7;
+  --color-yellow: #ffc876;
+  --color-indigo: #858dff;
+  --color-periwinkle: #767ee3;
+  --color-blue: #33ceff;
+
+  --font-display: "Host Grotesk", "Host Grotesk Arrow", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-mono: "JetBrains Mono", "JetBrains Mono Arrow", monospace;
+  --font-ui: "Inter", sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Giữ đúng kích thước gốc của hình xuất từ Figma */
+  img {
+    max-width: none;
+  }
+}
+
+/* Bấm link tới một phần trong trang thì trang lướt tới đó, không nhảy cụp */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Viền chuyển màu: chỉ giữ phần viền, khoét rỗng bên trong */
+@utility gradient-ring {
+  position: absolute;
+  pointer-events: none;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* Chữ xuất hiện: mỗi dòng là một khung cắt, cả dòng cùng trồi lên từ mép dưới khung */
+@utility reveal-line {
+  display: block;
+  white-space: nowrap;
+  clip-path: inset(-0.1em -0.3em -0.14em);
+}
+@utility reveal-rise {
+  display: block;
+  animation: reveal-rise 0.8s cubic-bezier(0.333, 1, 0.667, 1) both;
+}
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise, 100%));
+  }
+}
+
+/* Các phần tử khác xuất hiện khi cuộn tới, xem useAppear trong components/appear.ts */
+@media (prefers-reduced-motion: no-preference) {
+  [data-appear]:not([data-seen]) {
+    opacity: 0;
+  }
+  [data-seen] {
+    animation: 0.9s cubic-bezier(0.333, 1, 0.667, 1) var(--appear-delay, 0s) both;
+  }
+  [data-seen][data-appear="fade"] {
+    animation-name: appear-fade;
+    animation-duration: 1.2s;
+  }
+  [data-seen][data-appear="rise"] {
+    animation-name: appear-rise;
+  }
+  [data-seen][data-appear="pop"] {
+    animation-name: appear-pop;
+    animation-duration: 0.6s;
+  }
+  [data-seen][data-appear="line-x"] {
+    animation-name: appear-line-x;
+    animation-duration: 1.2s;
+  }
+  [data-seen][data-appear="line-y"] {
+    animation-name: appear-line-y;
+    animation-duration: 1.2s;
+  }
+}
+@keyframes appear-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes appear-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes appear-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+@keyframes appear-line-x {
+  from {
+    clip-path: inset(-1px 100% -1px -1px);
+  }
+  to {
+    clip-path: inset(-1px);
+  }
+}
+@keyframes appear-line-y {
+  from {
+    clip-path: inset(-1px -1px 100% -1px);
+  }
+  to {
+    clip-path: inset(-1px);
+  }
+}
+
+/*
+ * Hành tinh ở Hero đi một vòng quỹ đạo mỗi 42 giây. Khung Hero chỉ thấy được hai bên vòng tròn (60° mỗi bên):
+ * đoạn thấy được đi thong thả 18 giây, đoạn khuất phía trên và dưới khung đi nhanh 3 giây để không vắng lâu.
+ */
+@utility orbit {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: orbit 42s linear var(--start) infinite;
+    /* Màn hình cao thì thấy được nhiều vòng tròn hơn: đoạn đi thong thả kéo dài thành 90° mỗi bên */
+    @media (width >= 80rem) and (height >= 940px) {
+      animation: orbit-tall 58.5s linear var(--start-tall) infinite;
+    }
+  }
+}
+@keyframes orbit {
+  0% {
+    transform: rotate(-30deg) translateX(624px) rotate(30deg);
+  }
+  42.857% {
+    transform: rotate(30deg) translateX(624px) rotate(-30deg);
+  }
+  50% {
+    transform: rotate(150deg) translateX(624px) rotate(-150deg);
+  }
+  92.857% {
+    transform: rotate(210deg) translateX(624px) rotate(-210deg);
+  }
+  100% {
+    transform: rotate(330deg) translateX(624px) rotate(-330deg);
+  }
+}
+
+@keyframes orbit-tall {
+  0% {
+    transform: rotate(-45deg) translateX(624px) rotate(45deg);
+  }
+  46.154% {
+    transform: rotate(45deg) translateX(624px) rotate(-45deg);
+  }
+  50% {
+    transform: rotate(135deg) translateX(624px) rotate(-135deg);
+  }
+  96.154% {
+    transform: rotate(225deg) translateX(624px) rotate(-225deg);
+  }
+  100% {
+    transform: rotate(315deg) translateX(624px) rotate(-315deg);
+  }
+}
+
+/* Vạch đứt 4–4 */
+@utility dashed-line {
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--color-line) 0 4px, transparent 4px 8px);
+}
