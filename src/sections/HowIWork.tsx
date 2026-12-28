@@ -53,7 +53,7 @@ export function HowIWork() {
             {howIWork.steps.map((step, i) => {
               const next = howIWork.steps[i + 1];
               return (
-                <li key={step.no} className={`group relative pl-10 ${next ? "pb-11" : ""}`}>
+                <li key={step.no} className={`group relative pl-10 ${next ? "pb-12" : ""}`}>
                   {/* Đường nối sang bước sau: nền xám mờ, màu chạy dần xuống. Sau bước cuối là nét đứt: còn cải tiến tiếp */}
                   {next ? (
                     <span aria-hidden data-appear="line-y" className="absolute top-2 -bottom-2 left-1.5 w-0.5 bg-line">
@@ -79,14 +79,14 @@ export function HowIWork() {
                       style={{ borderColor: step.color, background: step.color }}
                     />
                   </span>
-                  <div className="transition-opacity duration-700 lg:group-data-waiting:opacity-45">
-                    <p className="font-mono text-[11px]/[15px] tracking-[.04em] text-muted">
+                  <div className="transition-opacity duration-700 lg:group-data-waiting:opacity-55">
+                    <p className="text-[11px]/[15px] tracking-[.04em] text-sub">
                       <Reveal>{step.no}</Reveal>
                     </p>
-                    <h3 className="mt-[11px] font-display text-[24px]/[26px] font-semibold tracking-[-.02em]">
+                    <h3 className="mt-[11px] text-[22px]/[26px] font-semibold tracking-[-.02em]">
                       <Reveal>{step.title}</Reveal>
                     </h3>
-                    <p className="mt-2.5 max-w-[520px] text-pretty font-display text-[17px]/[26px] text-body">
+                    <p className="mt-2.5 max-w-[520px] text-pretty text-[16px]/[24px] text-body">
                       <Reveal>{step.text}</Reveal>
                     </p>
                   </div>

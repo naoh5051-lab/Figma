@@ -1,16 +1,11 @@
 @import "tailwindcss";
 
-/* Google Fonts không kèm ký tự "→", nên lấy riêng từ đúng font đó. */
+/* Sora không có ký tự "→" và "↑", nên hai mũi tên lấy từ Host Grotesk. */
 @font-face {
-  font-family: "JetBrains Mono Arrow";
-  src: url("/fonts/jetbrains-mono-arrow.woff2") format("woff2");
-  unicode-range: U+2192;
-}
-@font-face {
-  font-family: "Host Grotesk Arrow";
-  src: url("/fonts/host-grotesk-arrow.woff2") format("woff2");
-  font-weight: 600;
-  unicode-range: U+2192;
+  font-family: "Arrows";
+  src: url("/fonts/arrows.woff2") format("woff2");
+  font-weight: 100 900;
+  unicode-range: U+2191-2192;
 }
 
 /* Màn hình đủ rộng và cao: mỗi section vừa đúng một màn hình. */
@@ -18,40 +13,44 @@
 
 /* Màu và font theo guidelines/colors.md, guidelines/typography.md */
 @theme {
-  --color-bg: #0e0c15; /* nền trang */
-  --color-panel: #15131d; /* nền khung hình lớn */
-  --color-raised: #252134; /* nhãn chú thích */
-  --color-card-hover: #171421; /* nền thẻ Philosophy và thẻ dự án khi rê chuột */
-  --color-tab: #2e2a41; /* tab menu đang chọn */
-  --color-tab-hover: #3f3a5a; /* tab menu khi rê chuột */
+  --color-bg: #181620; /* nền trang */
+  --color-panel: #1f1d29; /* nền khung hình lớn */
+  --color-raised: #2f2b40; /* nhãn chú thích */
+  --color-card-hover: #221f2d; /* nền thẻ Philosophy và thẻ dự án khi rê chuột */
+  --color-tab: #38344c; /* tab menu đang chọn */
+  --color-tab-hover: #494465; /* tab menu khi rê chuột */
 
-  --color-ink: #ecebf0; /* chữ chính */
-  --color-body: #cac6dd; /* chữ đoạn văn */
-  --color-muted: #ada8c3; /* chữ phụ, nhãn */
-  --color-dim: #757185; /* nhãn góc section */
+  /* Chữ chỉ có 3 bậc. Ngoài ra chỉ dùng màu nhấn (con số, "Leon", nút Contact me) */
+  --color-title: #dddce0; /* sáng nhất: tiêu đề, nút, tab đang chọn */
+  --color-body: #a1a0a3; /* sáng nhì: đoạn văn (kể cả chữ in đậm), thông tin, link, tab */
+  --color-sub: #8c8c8f; /* xám hơn: nhãn nhỏ, số thứ tự, chú thích */
 
   --color-line-soft: #ffffff1a; /* đường kẻ menu, footer */
   --color-line: #ffffff1f; /* khung section */
   --color-line-strong: #ffffff24; /* đường chia ô */
 
-  --color-purple: #ac6aff;
-  --color-lilac: #be8bff;
-  --color-cyan: #79fff7;
-  --color-yellow: #ffc876;
-  --color-indigo: #858dff;
-  --color-periwinkle: #767ee3;
-  --color-blue: #33ceff;
+  /* Màu nhấn: brand là chính, còn lại chỉ để phân biệt thứ tự hoặc từng thẻ */
+  --color-brand: #767ee3; /* "Leon", Contact me, tab đang chọn, bước 01, số của HeyJapan, con trỏ */
+  --color-cyan: #79fff7; /* teal: bước 02, thẻ Root, số của Viettel Tammi */
+  --color-yellow: #ffc876; /* bước 03, thẻ Evolving, số của Learn Through Video */
+  --color-blue: #33ceff; /* chỉ thẻ Intent */
 
-  --font-display: "Host Grotesk", "Host Grotesk Arrow", sans-serif;
-  --font-body: "Instrument Sans", sans-serif;
-  --font-mono: "JetBrains Mono", "JetBrains Mono Arrow", monospace;
-  --font-ui: "Inter", sans-serif;
+  --font-sans: "Sora", "Arrows", sans-serif; /* cả trang một font: tiêu đề và nút SemiBold, còn lại Regular */
 }
 
 @layer base {
+  /* Con trỏ mũi tên tím viền trắng, dùng cho cả trang. "1 1" là vị trí đầu mũi tên trong ảnh 32×32 */
+  html {
+    cursor: url("/images/brand/cursor.png") 1 1, auto;
+    cursor: image-set(url("/images/brand/cursor.png") 1x, url("/images/brand/cursor@2x.png") 2x) 1 1, auto;
+  }
+  a,
+  button {
+    cursor: inherit;
+  }
   body {
     background: var(--color-bg);
-    color: var(--color-ink);
+    color: var(--color-title);
     -webkit-font-smoothing: antialiased;
   }
   /* Giữ đúng kích thước gốc của hình xuất từ Figma */

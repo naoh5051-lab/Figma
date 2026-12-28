@@ -12,18 +12,18 @@ export function Footer() {
       <div className="relative border border-transparent full:flex full:min-h-0 full:flex-1 full:flex-col">
         <Frame color="bg-line-soft" />
         <div className="overflow-hidden full:flex full:min-h-0 full:flex-1 full:flex-col">
-          <div className="-mx-px -mt-px grid shrink-0 text-white sm:grid-cols-3 xl:min-h-[216px] full:min-h-[max(216px,26svh)] xl:grid-cols-[472fr_200fr_236fr_200fr_308fr]">
+          <div className="-mx-px -mt-px grid shrink-0 sm:grid-cols-[1fr_minmax(262px,1fr)_1fr] xl:min-h-[216px] full:min-h-[max(216px,26svh)] xl:grid-cols-[444fr_200fr_minmax(262px,264fr)_200fr_308fr]">
             <Cell className="pt-6! pl-6! sm:max-xl:col-span-3">
-              <p className="max-w-[330px] font-body text-[22px]/[1.02] font-semibold tracking-[-.022em] uppercase">
+              <p className="max-w-[330px] text-[22px]/[1.02] font-semibold tracking-[-.022em] uppercase">
                 <Reveal>{footer.tagline}</Reveal>
               </p>
             </Cell>
             {footer.columns.map((column) => (
               <Cell key={column.title}>
-                <h2 className="font-mono text-[11px]/[16.5px] tracking-[.03em] text-muted uppercase">
+                <h2 className="text-[11px]/[16.5px] tracking-[.03em] text-sub uppercase">
                   <Reveal>{column.title}</Reveal>
                 </h2>
-                <ul className="mt-[21.5px] flex flex-col gap-[11px] font-body text-[16px]/[23px] tracking-[-.005em]">
+                <ul className="mt-[21.5px] flex flex-col gap-[11px] text-[16px]/[23px] tracking-[-.005em] text-body">
                   {column.items.map((item) => (
                     <li key={item.label}>
                       <Link href={item.href}>
@@ -52,11 +52,11 @@ export function Footer() {
             <Line dir="x" className="inset-x-0 bottom-0 bg-line-soft" />
           </div>
 
-          <div className="flex shrink-0 flex-wrap justify-between gap-4 px-[23px] pt-5 pb-[19.5px] font-mono text-[11px]/[16.5px] tracking-[.03em] uppercase">
-            <p className="text-muted">
+          <div className="flex shrink-0 flex-wrap justify-between gap-4 px-[23px] pt-5 pb-[19.5px] text-[11px]/[16.5px] tracking-[.03em] uppercase">
+            <p className="text-sub">
               <Reveal>{footer.copyright}</Reveal>
             </p>
-            <a href="#top" className="text-white">
+            <a href="#top" className="text-body">
               <Reveal>{footer.backToTop}</Reveal>
             </a>
           </div>

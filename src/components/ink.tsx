@@ -12,7 +12,7 @@ const INK = {
 type Field = { cols: number; rows: number; value: Float32Array };
 
 /** Vết loang ngẫu nhiên: mỗi điểm trên hình có một "thời điểm thấm màu", càng thấp càng thấm muộn. */
-export function inkField(width: number, height: number): Field {
+function inkField(width: number, height: number): Field {
   const noise = (size: number) => {
     const w = Math.ceil(width / size) + 4;
     const grid = Float32Array.from({ length: w * (Math.ceil(height / size) + 4) }, Math.random);
@@ -47,7 +47,7 @@ export function inkField(width: number, height: number): Field {
 const EDGES = [[], [3, 2], [2, 1], [3, 1], [1, 0], [1, 0, 3, 2], [2, 0], [3, 0], [0, 3], [0, 2], [0, 3, 2, 1], [0, 1], [1, 3], [1, 2], [2, 3], []];
 
 /** Đường bao vùng đã thấm màu, dạng path của SVG. */
-export function inkOutline({ cols, rows, value }: Field, level: number) {
+function inkOutline({ cols, rows, value }: Field, level: number) {
   const next = new Map<number, number>();
   for (let j = 0; j < rows - 1; j++) {
     for (let i = 0; i < cols - 1; i++) {

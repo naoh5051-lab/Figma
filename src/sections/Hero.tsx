@@ -13,7 +13,7 @@ const screenRing = angularGradient(
     ["#ff98e2", 0],
     ["#ffc876", 0.099],
     ["#79fff7", 0.427],
-    ["#9f53ff", 0.719],
+    ["#767ee3", 0.719],
     ["#ff98e2", 1],
   ],
   0.25,
@@ -47,29 +47,29 @@ export function Hero() {
 
       <div className="relative grid border-t border-transparent lg:min-h-[219px] lg:grid-cols-2">
         <Line dir="x" className="inset-x-0 -top-px bg-line-strong" />
-        <h1 className="px-[22px] pt-3.5 pb-2 font-display text-[clamp(44px,6.25vw,90px)]/[calc(98/90)] font-bold tracking-[-.03em] whitespace-nowrap">
+        <h1 className="px-[22px] pt-3.5 pb-2 text-[clamp(36px,10.5vw,48px)]/[calc(98/80)] lg:text-[min(5.56vw,80px)]/[calc(98/80)] font-semibold tracking-[-.03em] whitespace-nowrap">
           <Reveal>{hero.name}</Reveal>
-          <span className="block text-periwinkle">
+          <span className="block text-brand">
             <Reveal>{hero.nickname}</Reveal>
           </span>
         </h1>
         <div className="relative flex flex-col justify-between gap-8 border-transparent pt-[25px] pr-[27px] pb-[25px] pl-[22px] max-lg:border-t lg:border-l lg:pl-[27px]">
           <Line dir="x" className="inset-x-0 -top-px bg-line-strong lg:hidden" />
           <Line dir="y" className="inset-y-0 -left-px bg-line-strong max-lg:hidden" />
-          <p className="max-w-[632px] font-body text-[16px]/[1.45] tracking-[-.005em] text-muted">
+          <p className="max-w-[632px] text-[16px]/[1.45] tracking-[-.005em] text-body">
             <Reveal>{hero.intro}</Reveal>
           </p>
           <div className="flex items-end justify-between gap-6 max-sm:flex-col max-sm:items-start">
-            <Button href={hero.cta.href} width={160}>
+            <Button href={hero.cta.href} width={180}>
               {hero.cta.label}
             </Button>
-            <dl className="flex flex-col gap-1.5 font-mono text-[11px]/[17px] tracking-[.03em] uppercase lg:w-[298px]">
+            <dl className="flex flex-col gap-1.5 text-[11px]/[17px] tracking-[.03em] uppercase lg:w-[298px]">
               {hero.facts.map((fact) => (
                 <div key={fact.label} className="flex">
-                  <dt className="w-[100px] shrink-0 text-muted">
+                  <dt className="w-[100px] shrink-0 text-sub">
                     <Reveal>{fact.label}</Reveal>
                   </dt>
-                  <dd className="whitespace-nowrap text-white">
+                  <dd className="whitespace-nowrap text-body">
                     <Reveal>{`: ${fact.value}`}</Reveal>
                   </dd>
                 </div>
@@ -95,10 +95,10 @@ export function Hero() {
   );
 }
 
-/** Quầng sáng xanh – đỏ – hồng phía sau nhân vật. Độ nhoè chỉnh theo mắt để khớp cách Figma vẽ. */
+/** Quầng sáng xanh – đỏ – hồng phía sau nhân vật. Độ nhoè chỉnh theo mắt để khớp cách Figma vẽ. Nền trang sáng lên thì quầng cũng gắt lên theo, nên phải hạ opacity. */
 function Glow() {
   return (
-    <div data-appear="fade" className="absolute top-[50.93px] left-[472.93px] size-[494.13px] overflow-hidden mix-blend-color-dodge blur-[60px]">
+    <div data-appear="fade" className="absolute top-[50.93px] left-[472.93px] size-[494.13px] overflow-hidden opacity-58 mix-blend-color-dodge blur-[60px]">
       <div className="absolute inset-0 bg-black" />
       <div className="absolute inset-0 bg-[#907cff63]" />
       <div className="absolute top-[16.93px] left-[31.67px] h-[478.3px] w-[578.21px] blur-[66px]">
@@ -117,8 +117,8 @@ function Character() {
   return (
     <div data-appear="rise" className="absolute top-[218px] left-[443.88px] h-[293.28px] w-[552.24px]">
       <div className="absolute top-[265.2px] left-[35.88px] h-[34.32px] w-[480.48px] bg-black blur-[22.62px]" />
-      <div className="absolute top-[279.24px] left-[40.56px] h-[14.04px] w-[471.12px] rounded-b-[15.6px] bg-[#1b1b2e] opacity-50" />
-      <div className="absolute top-[265.2px] left-[17.16px] h-[14.04px] w-[517.92px] rounded-b-[15.6px] bg-[#1b1b2e]" />
+      <div className="absolute top-[279.24px] left-[40.56px] h-[14.04px] w-[471.12px] rounded-b-[15.6px] bg-[#262639] opacity-50" />
+      <div className="absolute top-[265.2px] left-[17.16px] h-[14.04px] w-[517.92px] rounded-b-[15.6px] bg-[#262639]" />
 
       <div className="absolute top-0 left-0 h-[265.2px] w-[552.24px] overflow-hidden rounded-[14px]">
         <div
@@ -148,7 +148,7 @@ function Character() {
         className="absolute top-[212.16px] left-[127.92px] flex h-[37.44px] w-[296.4px] items-center gap-[10.92px] rounded-[18.72px] bg-[#0e0c17d9] px-[17.16px] backdrop-blur-[1.56px]"
       >
         <img src="/images/hero/spinner.svg" width={15.6} height={15.6} alt="" />
-        <p className="font-ui text-[14.04px]/[24.96px] whitespace-nowrap text-white">{hero.prompt}</p>
+        <p className="text-[14.04px]/[24.96px] whitespace-nowrap text-title">{hero.prompt}</p>
       </div>
     </div>
   );

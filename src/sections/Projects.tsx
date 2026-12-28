@@ -10,7 +10,7 @@ export function Projects() {
         <div className="pt-1">
           <SectionTitle>{projects.title}</SectionTitle>
         </div>
-        <Button href={projects.more.href} width={213}>
+        <Button href={projects.more.href} width={226}>
           {projects.more.label}
         </Button>
       </div>
@@ -38,29 +38,29 @@ function ProjectCard({ project, right }: { project: Project; right: boolean }) {
         alt=""
         className="mx-auto h-auto w-full max-w-[432px]"
       />
-      <h3 className="mt-8 flex min-h-[60px] flex-1 items-end font-display lg:mt-10 text-[28px]/[30px] font-semibold tracking-[-.02em]">
+      <h3 className="mt-8 flex-1 lg:mt-10 text-[22px]/[26px] font-semibold tracking-[-.02em]">
         <Reveal>{project.title}</Reveal>
       </h3>
-      <div className="mt-5 flex min-h-[49px] items-start justify-between gap-x-6 gap-y-5 max-sm:flex-wrap">
+      <div className="mt-5 flex min-h-[45px] items-start justify-between gap-x-6 gap-y-5 max-sm:flex-wrap">
         {project.metrics.length > 0 && (
           <dl className="flex flex-wrap gap-x-10 gap-y-4">
             {project.metrics.map((metric) => (
               <div key={metric.label} className="flex flex-col-reverse gap-1">
-                <dt className="pl-px font-mono text-[11px]/[15px] tracking-[.04em] text-muted">
+                <dt className="pl-px text-[11px]/[15px] tracking-[.04em] text-sub">
                   <Reveal>{metric.label}</Reveal>
                 </dt>
                 <dd
-                  className="font-display text-[28px]/[30px] font-semibold tracking-[-.02em] whitespace-nowrap"
+                  className="text-[22px]/[26px] font-semibold tracking-[-.02em] whitespace-nowrap"
                   style={{ color: project.color }}
                 >
                   {/* Mũi tên trong "trước → sau" dùng màu xám để hai con số nổi hơn */}
-                  <Reveal mark="font-semibold text-muted">{metric.value.replace("→", "**→**")}</Reveal>
+                  <Reveal mark="font-semibold text-sub">{metric.value.replace("→", "**→**")}</Reveal>
                 </dd>
               </div>
             ))}
           </dl>
         )}
-        <div className="ml-auto pt-3 max-sm:w-full max-sm:pt-0">
+        <div className="ml-auto pt-[7px] max-sm:w-full max-sm:pt-0">
           <CaseLink href={project.href}>{projects.caseLabel}</CaseLink>
         </div>
       </div>

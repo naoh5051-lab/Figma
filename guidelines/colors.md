@@ -1,40 +1,62 @@
 # Màu
 
 ## Nguồn
-- Trang portfolio Hoàn chốt trong Figma, frame **Template** (`119:4122`): https://www.figma.com/design/9rzmgMPmkNFukFTOvbjOyI/Untitled?node-id=119-4122 – chốt ngày 27/12/2026.
+- Trang portfolio trong Figma, frame **Template** (`119:4122`): https://www.figma.com/design/9rzmgMPmkNFukFTOvbjOyI/Untitled?node-id=119-4122
+- Hoàn chốt lại ngày 28/12/2026: cả trang chỉ có một màu tím là màu brand, lấy theo chữ "LEON".
 
 ## Tóm tắt
-Nền gần đen ngả tím, chữ trắng xám, đường kẻ trắng rất mờ. Màu nhấn dùng ít: con số, mốc, viền chuyển màu, chi tiết trong hình.
+Nền tối dịu ngả tím, chữ xám sáng ba bậc, đường kẻ rất mờ. Một màu brand `#767EE3`, thêm vài màu phụ chỉ dùng để phân biệt.
 
 ## Thông số chi tiết
+
+### Brand
 | Vai trò | Mã | Dùng cho |
 |---|---|---|
-| Nền | `#0E0C15` | Cả trang |
-| Nền ô nổi | `#15131D` 82% | Khung hình lớn (How I Work) |
-| Nền thẻ giữa | `#252134` 38% | Thẻ Philosophy ở giữa |
-| Nền tab đang chọn | `#2E2A41` | Menu |
-| Chữ chính | `#ECEBF0` | Tiêu đề, chữ in đậm |
-| Chữ đoạn văn | `#CAC6DD` | Mô tả |
-| Chữ phụ | `#ADA8C3` | Nhãn, số thứ tự |
-| Chữ mờ | `#757185` | Nhãn góc section |
-| Đường kẻ | trắng 10% / 12% / 14% | Footer, menu / khung section / đường chia ô |
-| Tím | `#AC6AFF` | Nhấn chính, bước 01, HeyJapan |
-| Cyan | `#79FFF7` | Bước 02 |
-| Vàng | `#FFC876` | Bước 03, Learn Through Video |
-| Xanh tím | `#858DFF` | Dự án Viettel Tammi |
-| Tím xanh | `#767EE3` | Chữ "LEON" |
-| Xanh dương | `#33CEFF` | Thẻ Intent |
-| Hồng | `#FF98E2`, `#FF2E7E` | Chỉ nằm trong viền chuyển màu |
+| **Brand** | `#767EE3` | "LEON", Contact me, ô vuông ở tab đang chọn, bước 01, số của HeyJapan, chi tiết nhấn trong hình dự án, con trỏ |
+| Brand vừa | `#585EA9` | Mặt trái của khối isometric |
+| Brand đậm | `#3E4277` | Mặt phải của khối isometric |
 
-- Ánh sáng nền: chỉ ở Hero và How I Work, luôn mờ và nhoè rộng.
+Chữ đặt trên nền brand luôn là chữ tối `#181620` (tương phản 5,0). Chữ sáng trên nền brand chỉ đạt 2,6, không đủ đọc.
+
+### Chữ: đúng ba bậc
+| Bậc | Mã | Dùng cho |
+|---|---|---|
+| Title | `#DDDCE0` | Tiêu đề, nút, tab đang chọn, logo ở header |
+| Body | `#A1A0A3` | Đoạn văn (kể cả chữ in đậm bên trong), link, tab, logo ở footer |
+| Sub | `#8C8C8F` | Nhãn nhỏ, số thứ tự, chú thích |
+
+### Nền và đường kẻ
+| Vai trò | Mã | Dùng cho |
+|---|---|---|
+| Nền | `#181620` | Cả trang |
+| Nền nổi | `#1F1D29` | Thanh nav thu gọn, mặt trên của khối chưa nhấn |
+| Nền thẻ khi rê chuột | `#221F2D` | Thẻ Philosophy, thẻ dự án |
+| Tab đang chọn / khi rê chuột | `#38344C` / `#494465` | Menu |
+| Đường kẻ | trắng 10% / 12% / 14% | Menu, footer / khung section / đường chia ô |
+| Viền khối | `#9C9B9E` | Nét khối trong hình How I Work |
+
+### Màu phụ
+| Màu | Mã | Chỉ dùng cho |
+|---|---|---|
+| Teal (cyan) | `#79FFF7` (vừa `#5BBBB8`, đậm `#418281`) | Bước 02, thẻ Root, số của Viettel Tammi |
+| Vàng | `#FFC876` (vừa `#BC935B`, đậm `#826644`) | Bước 03, thẻ Evolving, số của Learn Through Video |
+| Xanh dương | `#33CEFF` | Thẻ Intent |
+| Hồng | `#FF98E2` | Chỉ nằm trong viền chuyển màu |
+
+- Thứ tự màu khi có các bước nối tiếp: brand → cyan → vàng.
+- Viền chuyển màu (nút chính, khung màn hình ở Hero): hồng → vàng → cyan → brand → hồng.
+- Ánh sáng nền: chỉ ở Hero và How I Work, luôn mờ và nhoè rộng; How I Work nhẹ hơn Hero.
+- Ngoại lệ: quầng sáng ở Hero, How I Work và ba hình màu hiện ra khi rê chuột ở Philosophy giữ bộ màu riêng.
 
 ## Nên / Không nên
-- ✅ Mỗi dự án một màu nhấn, mọi con số trong cùng thẻ dùng chung màu đó.
-- ❌ Trắng tinh cho chữ lớn (tương phản gắt) – dùng `#ECEBF0`.
-- ❌ Ánh sáng nền chói; tô màu nhấn cho chữ tiêu đề dự án.
+- ✅ Cần nhấn thì dùng brand trước. Màu phụ chỉ khi phải phân biệt nhiều thứ đứng cạnh nhau.
+- ✅ Mọi con số trong cùng một thẻ dùng chung một màu.
+- ❌ Thêm sắc tím khác. Các mã cũ `#AC6AFF`, `#BE8BFF`, `#9F53FF`, `#985DF6`, `#858DFF` đã bỏ.
+- ❌ Trắng tinh cho chữ hoặc nét lớn; nền gần đen `#0E0C15` (đen quá, nhức mắt).
+- ❌ Tô màu cả khối lớn, tô màu nhấn cho tiêu đề dự án, ánh sáng nền chói.
 
 ## Prompt cho AI provider
-> Near-black violet background #0E0C15, off-white #ECEBF0 linework, very faint white grid lines, sparse accents in violet #AC6AFF, cyan #79FFF7 and amber #FFC876, soft low-intensity blurred glow. Negative: pure white background, neon overload, strong bloom, saturated full-bleed color.
+> Soft dark violet-grey background #181620, light grey linework #9C9B9E, very faint white grid lines, a single periwinkle brand accent #767EE3 used sparingly, small secondary accents in cyan #79FFF7 and amber #FFC876 only where items must be told apart, soft low-intensity blurred glow. Negative: magenta or pinkish purple, pure black or pure white areas, neon overload, strong bloom, saturated full-bleed color.
 
 ## Áp dụng trong code
-Biến màu ở đầu `src/index.css` (mục `@theme`).
+Biến màu ở đầu `src/index.css` (mục `@theme`): `brand`, `title`, `body`, `sub`, `cyan`, `yellow`, `blue`. Hai sắc brand vừa và đậm nằm trong `src/components/process.tsx`.

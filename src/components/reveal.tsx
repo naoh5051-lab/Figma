@@ -49,7 +49,7 @@ function measureLines(el: HTMLElement, runs: Run[]): Run[][] {
  * Chữ nằm trong nút hoặc khung thì không dùng cái này, để cả khối hiện cùng nhau (data-appear).
  * Phần nằm giữa hai dấu ** được nhấn bằng class `mark`.
  */
-export function Reveal({ children, mark = "font-semibold text-ink" }: { children: string; mark?: string }) {
+export function Reveal({ children, mark = "font-semibold" }: { children: string; mark?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [state, setState] = useState<"wait" | "done" | { lines: Run[][]; delay: number }>(reducedMotion ? "done" : "wait");
   const runs = parse(children);

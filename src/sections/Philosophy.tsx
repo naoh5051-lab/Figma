@@ -66,12 +66,12 @@ export function Philosophy() {
             className="group relative transition-colors duration-200 [--ring:1px] hover:bg-card-hover hover:[--ring:1.5px]"
           >
             {i > 0 && <Line dir="y" className="inset-y-0 left-0 bg-line-strong max-lg:hidden" />}
-            <header className="flex h-[52px] items-start justify-between px-7 pt-5 font-mono text-[10px]/[13px] tracking-[.04em]">
-              <p className="flex gap-2 text-body transition-colors duration-200 group-hover:text-white">
+            <header className="flex h-[52px] items-start justify-between px-7 pt-5 text-[10px]/[13px] tracking-[.04em]">
+              <p className="flex gap-2 text-sub transition-colors duration-200 group-hover:text-title">
                 <span aria-hidden data-appear="pop" className="mt-0.5 size-2" style={{ background: card.color }} />
                 <Reveal>{card.tag}</Reveal>
               </p>
-              <p className="text-muted">
+              <p className="text-sub">
                 <Reveal>{card.no}</Reveal>
               </p>
             </header>
@@ -86,10 +86,10 @@ export function Philosophy() {
 
             <div className="relative px-7 pt-[30px] pb-[30px]">
               <span aria-hidden data-appear="line-x" className="dashed-line absolute inset-x-0 top-0" />
-              <h3 className="font-display text-[24px]/[26px] font-semibold tracking-[-.02em]">
+              <h3 className="text-[22px]/[26px] font-semibold tracking-[-.02em]">
                 <Reveal>{card.title}</Reveal>
               </h3>
-              <p className="mt-3 font-display text-[17px]/[26px] text-body">
+              <p className="mt-3 text-[16px]/[24px] text-body">
                 <Reveal>{card.text}</Reveal>
               </p>
             </div>

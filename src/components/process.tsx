@@ -1,18 +1,17 @@
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { reducedMotion } from "./appear";
-import { inkField, inkOutline } from "./ink";
 
 /** Kịch bản chuyển động, tính bằng giây từ lúc bắt đầu: [bắt đầu, kết thúc]. */
 const SCRIPT = {
   // 01 – đào tới gốc
-  light1: [0, 1], // bậc 1 thấm màu
-  dig: [0.7, 1.3], // mặt đất mở ra
-  rise: [1.1, 2.1], // khối gốc rễ được nâng lên
+  light1: [0, 0.6], // số 01 sáng màu
+  dig: [0.5, 1.1], // mặt đất mở ra
+  rise: [0.9, 1.9], // khối gốc rễ được nâng lên
   // khối đi từ 01 sang 02, vào đúng chỗ của nó trong giải pháp
   link1: [2.3, 3.2], // đường nối 01 → 02 ở danh sách bên phải
   go1: [2.4, 5],
   // 02 – thiết kế giải pháp
-  light2: [3, 3.9],
+  light2: [3, 3.6],
   slot: [3.9, 4.3], // nét đứt vạch sẵn chỗ cho từng mảnh
   part: [4.9, 5.6], // mảnh nhỏ thả xuống cạnh khối
   panel: [5.2, 6.3], // tấm lớn hạ xuống
@@ -20,15 +19,14 @@ const SCRIPT = {
   link2: [6.3, 7.1],
   go2: [6.5, 9],
   // 03 – đo hiệu quả
-  light3: [6.7, 7.6],
+  light3: [6.7, 7.3],
   bar1: [7.9, 8.5], // hai cột đầu mọc lên khi khối đi ngang qua
   bar2: [8.2, 8.9],
-  grow: [8.9, 9.8], // chính khối đó cao lên thành cột cao nhất
+  grow: [8.9, 9.8], // chính khối đó cao lên thành cột cao nhất, đổi sang màu của bước 03
   link3: [9.2, 10], // đường nét đứt sau bước 03
   // giữ hình hoàn chỉnh cho người xem kịp đọc, rồi trở về nét vẽ và kể lại
-  fade: [13.6, 14.2], // các khối mờ đi
-  drain: [13.8, 14.8], // màu rút xuống
-  end: 15.2,
+  fade: [13.6, 14.4],
+  end: 14.8,
 } as const;
 
 const TRAIL = { lag: 0.95, pieces: 18 }; // vệt sáng: đuôi chậm hơn đầu bấy nhiêu giây, chia thành bấy nhiêu đoạn mờ dần
@@ -190,7 +188,7 @@ function stretch(a: number, b: number) {
   return d;
 }
 
-/* Phần mũi tên nằm trên mỗi bậc (từ độ dài nào tới độ dài nào), để đổi từ nét sáng sang nét đen cùng lúc bậc đó thấm màu */
+/* Phần mũi tên nằm trên mỗi bậc (từ độ dài nào tới độ dài nào): bậc trước vẽ đè lên bậc sau, nên mỗi đoạn phải đi cùng bậc của nó */
 const ARROW = [
   [0, 2],
   [2, 4],
@@ -207,23 +205,25 @@ const lifted = (box: Box, z: number) =>
 const footprint = (x: number, y: number, w: number, d: number, z: number) =>
   `${line([x, y, z], [x + w, y, z], [x + w, y + d, z], [x, y + d, z])}Z`;
 
-/* ---------- Màu: mỗi bậc một màu, trùng màu bước ở danh sách bên phải ---------- */
+/* ---------- Màu: cả hình là nét xám trên nền tối, mỗi bước chỉ nhấn đúng một thứ quan trọng ---------- */
 
-const INK = "#0a0715"; // nét của bản màu
-const PALETTE = [
-  { name: "var(--color-purple)", top: ["#c088ff", "#a565f6", "#a261f4", "#9e5cf3"], side: ["#af6eff", "#7d4bcd", "#472f78"] },
-  { name: "var(--color-cyan)", top: ["#a2fff6", "#66e6de", "#60e2da", "#59ded6"], side: ["#2fb5b3", "#1f8089", "#154853"] },
-  { name: "var(--color-yellow)", top: ["#ffdca3", "#ffc06f", "#ffbc68", "#ffb860"], side: ["#ff8b55", "#c9573c", "#6d2d2c"] },
-];
-/* Mỗi khối: mặt trái, phải, trên */
-const PINK = ["#ff90d1", "#eb63b7", "#ffb4e4"];
-const WHITE = ["#f8f8ff", "#dad6f1", "#ffffff"];
-const PURPLE = ["#b071ff", "#8751da", "#cc99ff"];
-const LIME = ["#caef19", "#afd20f", "#e7fc59"];
+const LINE = "#9c9b9e"; // viền các khối
+const ARROW_LINE = "#ecebf0"; // mũi tên
+const INK = "#0a0715"; // viền của khối được nhấn
+const REST = [140, 140, 143]; // màu số bậc khi chưa tới lượt, bằng màu chữ phụ
+/* Khối nhấn, màu trùng với bước ở danh sách bên phải: mặt trái, phải, trên (trên sáng nhất, trái vừa, phải tối) */
+const BRAND = ["#585ea9", "#3e4277", "#767ee3"]; // 01: khối gốc rễ
+const CYAN = ["#5bbbb8", "#418281", "#79fff7"]; // 02: tấm giải pháp
+const YELLOW = ["#bc935b", "#826644", "#ffc876"]; // 03: cột kết quả
+const DARK = ["var(--color-bg)", "var(--color-bg)", "var(--color-panel)"]; // mọi khối còn lại
+const NUMBERS = [BRAND[2], CYAN[2], YELLOW[2]];
 
-function Cuboid({ part, box, colors }: { part?: string; box: Box; colors: string[] }) {
+const channels = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const blend = (a: number[], b: number[], k: number) => `rgb(${a.map((v, i) => Math.round(mix(v, b[i], k))).join(" ")})`;
+
+function Cuboid({ part, box, colors = DARK }: { part?: string; box: Box; colors?: string[] }) {
   return (
-    <g data-part={part}>
+    <g data-part={part} stroke={colors === DARK ? LINE : INK}>
       {faces(box).map((d, i) => (
         <path key={i} d={d} fill={colors[i]} />
       ))}
@@ -232,14 +232,15 @@ function Cuboid({ part, box, colors }: { part?: string; box: Box; colors: string
 }
 
 /** Số bậc nằm nghiêng theo mặt bên phải. */
-function StepNumber({ step, fill }: { step: number; fill: string }) {
+function StepNumber({ step }: { step: number }) {
   const [x, y] = iso(180, 144 - 144 * step, STEPS[step].h);
   return (
     <text
       transform={`matrix(.866 -.5 0 1 ${flat(x + 11.49)} ${flat(y + 32.8)})`}
-      fill={fill}
+      data-part={`number-${step}`}
+      fill={NUMBERS[step]}
       stroke="none"
-      className="font-display text-[36px] font-semibold tracking-[-.02em]"
+      className="text-[36px] font-semibold tracking-[-.02em]"
     >
       0{step + 1}
     </text>
@@ -248,28 +249,6 @@ function StepNumber({ step, fill }: { step: number; fill: string }) {
 
 const defs = (
   <defs>
-    {PALETTE.map(({ top, side }, i) => (
-      <g key={i}>
-        {/* Mặt trên có hai vạch trắng ở góc gần, như các hình của My Philosophy */}
-        <linearGradient id={`step-top-${i}`} x2="0" y2="1">
-          <stop stopColor={top[0]} />
-          <stop offset=".73" stopColor={top[1]} />
-          <stop offset=".73" stopColor="#fff" />
-          <stop offset=".8" stopColor="#fff" />
-          <stop offset=".8" stopColor={top[2]} />
-          <stop offset=".88" stopColor={top[3]} />
-          <stop offset=".88" stopColor="#fff" />
-        </linearGradient>
-        <linearGradient id={`step-side-${i}`} x2="0" y2="1">
-          <stop stopColor={side[0]} />
-          <stop offset=".53" stopColor={side[1]} />
-          <stop offset="1" stopColor={side[2]} />
-        </linearGradient>
-        <clipPath id={`step-ink-${i}`}>
-          <path data-part={`ink-${i}`} />
-        </clipPath>
-      </g>
-    ))}
     <filter id="trail-glow" x="-20" y="-20" width={VIEW.w + 40} height={VIEW.h + 40} filterUnits="userSpaceOnUse">
       <feGaussianBlur stdDeviation="4" />
     </filter>
@@ -292,72 +271,57 @@ const drawing: ReactNode = (
     {defs}
     {[2, 1, 0].map((i) => (
       <g key={i}>
-        <g stroke="#ecebf0" strokeOpacity=".85">
-          {faces(STEPS[i]).map((d, f) => (
-            <path key={f} d={d} fill={f === 2 ? "var(--color-panel)" : "var(--color-bg)"} />
-          ))}
-          <StepNumber step={i} fill={PALETTE[i].name} />
-          <path data-arrow={i} d={arrow(i, FULL_LENGTH)} strokeWidth="2.7" />
-        </g>
-        <g data-part={`step-${i}`}>
-          <Cuboid box={STEPS[i]} colors={["#fff", `url(#step-side-${i})`, `url(#step-top-${i})`]} />
-          <StepNumber step={i} fill="#fff" />
-          <path data-arrow={i} d={arrow(i, FULL_LENGTH)} strokeWidth="2.7" />
-        </g>
+        <Cuboid box={STEPS[i]} />
+        <StepNumber step={i} />
+        <path data-arrow={i} d={arrow(i, FULL_LENGTH)} stroke={ARROW_LINE} strokeWidth="2.7" />
       </g>
     ))}
 
     <g data-part="objects">
-      <path
-        data-part="slot"
-        d={footprint(PANEL.x, PANEL.y, PANEL.w, PANEL.d, GROUND2) + footprint(PLACE[0] - half, PLACE[1] - half, CUBE, CUBE, GROUND2)}
-        strokeDasharray="3.6 3.6"
-      />
-      <path data-part="drop" d={lifted(PANEL, GROUND2)} strokeWidth="1.125" strokeDasharray="1.8 2.7" />
-      <Cuboid part="panel" box={PANEL} colors={PURPLE} />
-      <Cuboid part="part" box={PART} colors={WHITE} />
+      <g data-part="slot" strokeDasharray="3.6 3.6">
+        <path d={footprint(PANEL.x, PANEL.y, PANEL.w, PANEL.d, GROUND2)} stroke={CYAN[2]} />
+        <path d={footprint(PLACE[0] - half, PLACE[1] - half, CUBE, CUBE, GROUND2)} strokeOpacity=".6" />
+      </g>
+      <path data-part="drop" d={lifted(PANEL, GROUND2)} stroke={CYAN[2]} strokeWidth="1.125" strokeDasharray="1.8 2.7" />
+      <Cuboid part="panel" box={PANEL} colors={CYAN} />
+      <Cuboid part="part" box={PART} />
 
       <g data-part="hole">
-        <path d={footprint(HOLE.x, HOLE.y, HOLE.size, HOLE.size, GROUND1)} fill="#18112e" />
+        <path d={footprint(HOLE.x, HOLE.y, HOLE.size, HOLE.size, GROUND1)} fill="#0e0c15" />
         <path
           d={
             line([HOLE.x, HOLE.y, GROUND1], [HOLE.x, HOLE.y, GROUND1 - 33], [HOLE.x, HOLE.y + 27, GROUND1 - 33]) +
             line([HOLE.x, HOLE.y, GROUND1 - 33], [HOLE.x + 27, HOLE.y, GROUND1 - 33])
           }
-          stroke="#cfa4ff"
+          strokeOpacity=".6"
           strokeWidth=".9"
         />
       </g>
-      <path data-part="lift" stroke="#fff" strokeWidth="1.125" strokeDasharray="1.8 2.7" />
+      <path data-part="lift" stroke={BRAND[2]} strokeWidth="1.125" strokeDasharray="1.8 2.7" />
 
-      {/* Vệt sáng: quầng hồng nhoè, vỏ đen để nổi trên cả mặt trắng, lõi sáng ở giữa; mờ dần về phía đuôi */}
+      {/* Vệt sáng: quầng tím nhoè, lõi sáng ở giữa; mờ dần về phía đuôi */}
       <g data-part="trail">
-        <g stroke={PINK[0]} strokeWidth="13" filter="url(#trail-glow)">
+        <g stroke={BRAND[2]} strokeWidth="11" filter="url(#trail-glow)">
           {trailPieces}
         </g>
-        <g strokeWidth="5.6">{trailPieces}</g>
-        <g stroke="#fff" strokeWidth="2.4">
+        <g stroke={BRAND[2]} strokeWidth="4.6">
+          {trailPieces}
+        </g>
+        <g stroke="#fff" strokeWidth="2">
           {trailPieces}
         </g>
       </g>
 
       <g data-part="ground">
-        <Cuboid part="cube" box={BARS[2]} colors={PINK} />
+        <Cuboid part="cube" box={BARS[2]} colors={YELLOW} />
       </g>
-      <Cuboid part="bar-1" box={BARS[1]} colors={LIME} />
-      <Cuboid part="bar-0" box={BARS[0]} colors={PURPLE} />
+      <Cuboid part="bar-1" box={BARS[1]} />
+      <Cuboid part="bar-0" box={BARS[0]} />
     </g>
   </>
 );
 
 /* ---------- Diễn hoạt ---------- */
-
-/** Ô mực loang của từng bậc, tính trong khung vừa khít bậc đó. */
-const areas = STEPS.map((s) => {
-  const left = iso(s.x, s.y + s.d, 0)[0] - 2;
-  const top = iso(s.x, s.y, s.h)[1] - 2;
-  return { left, top, w: iso(s.x + s.w, s.y, 0)[0] + 2 - left, h: iso(s.x + s.w, s.y + s.d, 0)[1] + 2 - top };
-});
 
 export type Progress = { step: number; links: number[] };
 
@@ -377,7 +341,6 @@ export function ProcessDrawing({ onProgress }: { onProgress: (progress: Progress
     const svg = ref.current!;
     const parts = Object.fromEntries([...svg.querySelectorAll<SVGGElement>("[data-part]")].map((el) => [el.dataset.part!, el]));
     const arrows = STEPS.map((_, i) => [...svg.querySelectorAll<SVGPathElement>(`[data-arrow="${i}"]`)]);
-    let ink = areas.map((a) => inkField(a.w, a.h));
 
     const show = (name: string, opacity: number) => {
       const el = parts[name];
@@ -386,23 +349,12 @@ export function ProcessDrawing({ onProgress }: { onProgress: (progress: Progress
     };
     const shape = (name: string, box: Box) => faces(box).forEach((d, i) => parts[name].children[i].setAttribute("d", d));
 
-    /** Màu thấm từ chân bậc lên tới đỉnh. */
-    const light = (i: number, k: number) => {
-      const el = parts[`step-${i}`];
-      el.style.visibility = k > 0 ? "" : "hidden";
-      if (k <= 0 || k >= 1) return el.removeAttribute("clip-path");
-      const { left, top, h } = areas[i];
-      parts[`ink-${i}`].setAttribute("d", inkOutline(ink[i], -22 + smooth(k) * (h + 44)) || "M0 0");
-      parts[`ink-${i}`].setAttribute("transform", `translate(${left} ${top + h}) scale(1 -1)`);
-      el.setAttribute("clip-path", `url(#step-ink-${i})`);
-    };
-
     const draw = (t: number) => {
       const s = SCRIPT;
-      const drain = 1 - during(t, s.drain);
-      [s.light1, s.light2, s.light3].forEach((range, i) => light(i, Math.min(during(t, range), drain)));
       const visible = 1 - smooth(during(t, s.fade));
       show("objects", visible);
+      const lights = [s.light1, s.light2, s.light3].map((range) => Math.min(during(t, range), visible));
+      lights.forEach((k, i) => (parts[`number-${i}`].style.fill = blend(REST, channels(NUMBERS[i]), smooth(k))));
 
       // Khối gốc rễ: còn ở dưới lòng đất thì chỉ thấy phần lọt trong miệng hố, tới bậc 3 thì cao dần lên
       const [x, y, z] = cubeAt(t);
@@ -410,6 +362,7 @@ export function ProcessDrawing({ onProgress }: { onProgress: (progress: Progress
       const cube = { x: x - half, y: y - half, z, w: CUBE, d: CUBE, h: mix(CUBE, BARS[2].h, bounce(grow)) };
       show("cube", t > s.rise[0] ? 1 : 0);
       shape("cube", cube);
+      [...parts.cube.children].forEach((face, i) => face.setAttribute("fill", blend(channels(BRAND[i]), channels(YELLOW[i]), smooth(grow))));
       if (t < s.rise[1]) parts.ground.setAttribute("clip-path", "url(#above-ground)");
       else parts.ground.removeAttribute("clip-path");
 
@@ -464,8 +417,8 @@ export function ProcessDrawing({ onProgress }: { onProgress: (progress: Progress
       });
 
       report.current({
-        step: drain < 1 ? 1 : t >= s.light3[0] ? 3 : t >= s.light2[0] ? 2 : 1,
-        links: [s.link1, s.link2, s.link3].map((range) => Math.min(smooth(during(t, range)), smooth(drain))),
+        step: t >= s.fade[0] ? 1 : t >= s.light3[0] ? 3 : t >= s.light2[0] ? 2 : 1,
+        links: [s.link1, s.link2, s.link3].map((range) => Math.min(smooth(during(t, range)), visible)),
       });
     };
 
@@ -475,10 +428,7 @@ export function ProcessDrawing({ onProgress }: { onProgress: (progress: Progress
     const tick = (now: number) => {
       time += Math.min(0.05, (now - last) / 1000);
       last = now;
-      if (time >= SCRIPT.end) {
-        time = 0;
-        ink = areas.map((a) => inkField(a.w, a.h)); // mỗi lượt là một vết loang mới
-      }
+      if (time >= SCRIPT.end) time = 0;
       draw(time);
       frame = requestAnimationFrame(tick);
     };
@@ -508,7 +458,7 @@ export function ProcessDrawing({ onProgress }: { onProgress: (progress: Progress
       ref={ref}
       viewBox={`0 0 ${VIEW.w} ${VIEW.h}`}
       fill="none"
-      stroke={INK}
+      stroke={LINE}
       strokeWidth="1.35"
       strokeLinejoin="round"
       className="block h-auto w-full overflow-visible"

@@ -1,34 +1,39 @@
 # Chữ
 
 ## Nguồn
-- Trang portfolio Hoàn chốt trong Figma, frame **Template** (`119:4122`): https://www.figma.com/design/9rzmgMPmkNFukFTOvbjOyI/Untitled?node-id=119-4122 – chốt ngày 27/12/2026.
+- Trang portfolio trong Figma, frame **Template** (`119:4122`): https://www.figma.com/design/9rzmgMPmkNFukFTOvbjOyI/Untitled?node-id=119-4122
+- Hoàn chốt lại ngày 28/12/2026: cả trang dùng một font Sora.
 
 ## Tóm tắt
-Tiêu đề gọn, chữ hơi khít. Nhãn kỹ thuật dùng chữ đơn cách (mono) nhỏ, viết hoa.
+Một font **Sora**, hai độ đậm: SemiBold cho tiêu đề và nút, Regular cho phần còn lại. Phân cấp bằng cỡ chữ và ba bậc màu trong [colors.md](colors.md).
 
 ## Thông số chi tiết
-| Loại | Font | Cỡ / dòng | Giãn chữ |
-|---|---|---|---|
-| Tên ở Hero | Host Grotesk Bold | 90 / 98 | -3% |
-| Tiêu đề section | Host Grotesk SemiBold | 40 / 38, viết hoa | -2.5% |
-| Tiêu đề dự án | Host Grotesk SemiBold | 28 / 30, viết thường | -2% |
-| Con số thông số | Host Grotesk SemiBold | 28 / 30 | -2% |
-| Tiêu đề thẻ, bước | Host Grotesk SemiBold | 24 / 26, viết hoa | -2% |
-| Đoạn văn | Host Grotesk Regular | 17 / 26 | 0 |
-| Giới thiệu ở Hero, link footer | Instrument Sans Regular | 16 / 23 | -0.5% |
-| Logo chữ, tagline footer | Instrument Sans SemiBold | 22 / 22, viết hoa | -2.2% |
-| Nút | JetBrains Mono Medium | 12 / 18, viết hoa | 3% |
-| Nhãn, menu | JetBrains Mono Regular | 11, viết hoa | 3–4% |
-| Nhãn góc section | JetBrains Mono Regular | 10, viết hoa | 4% |
+| Loại | Độ đậm | Cỡ / dòng | Giãn chữ | Màu |
+|---|---|---|---|---|
+| Tên ở Hero | SemiBold | 80 / 98, viết hoa | -3% | Title, "LEON" màu brand |
+| Tiêu đề section | SemiBold | 40 / 38, viết hoa | -2,5% | Title |
+| Tiêu đề thẻ, bước, dự án | SemiBold | 22 / 26, viết thường | -2% | Title |
+| Con số thông số | SemiBold | 22 / 26 | -2% | Màu nhấn của thẻ |
+| Tên cạnh logo, tagline footer | SemiBold | 22 / 22, viết hoa | -2,2% | Title |
+| Đoạn văn ở thẻ, bước | Regular | 16 / 24 | 0 | Body |
+| Giới thiệu ở Hero, link footer | Regular | 16 / 23 | -0,5% | Body |
+| Nút, View case | SemiBold | 12 / 18, viết hoa | 3–4% | Title |
+| Tab menu | SemiBold | 11 / 16,5, viết hoa | 3% | Body, đang chọn thì Title |
+| Nhãn, thông tin | Regular | 11, viết hoa | 3–4% | Sub (nhãn), Body (nội dung) |
+| Nhãn góc section | Regular | 10 / 13, viết hoa | 4% | Sub |
+
+Trên điện thoại: tên ở Hero 36–48, tiêu đề section 32–40, các cỡ khác giữ nguyên.
 
 ## Nên / Không nên
-- ✅ Nhấn ý trong đoạn văn bằng SemiBold + `#ECEBF0`.
-- ✅ Tiêu đề dự án chạy hết bề ngang thẻ rồi mới xuống dòng.
-- ❌ Tự ngắt dòng giữa câu; tiêu đề section lớn hơn 40.
-- ⚠️ Host Grotesk và Instrument Sans tải từ Google Fonts **không có bộ dấu tiếng Việt riêng**. Trang hiện toàn tiếng Anh nên không sao; muốn có bản tiếng Việt thì phải thử font hoặc đổi font trước.
+- ✅ Nhấn ý trong đoạn văn bằng SemiBold, giữ nguyên màu Body.
+- ✅ Tiêu đề chạy hết bề ngang thẻ rồi mới xuống dòng. Các tiêu đề cùng hàng thẳng nhau ở mép trên.
+- ❌ Viết hoa toàn bộ tiêu đề thẻ, bước, dự án.
+- ❌ Tự ngắt dòng giữa câu; tiêu đề section lớn hơn 40; thêm font thứ hai.
+- ⚠️ Sora thiếu nhiều chữ tiếng Việt có dấu. Trang hiện toàn tiếng Anh nên không sao; muốn có bản tiếng Việt thì phải đổi font trước.
+- ⚠️ Sora không có ký tự → và ↑, trang mượn hai mũi tên này từ Host Grotesk.
 
 ## Prompt cho AI provider
-> Modern grotesque sans-serif headings with tight tracking, small uppercase monospace technical labels. Negative: serif, script, rounded playful fonts.
+> Geometric sans-serif similar to Sora, semibold headings with slightly tight tracking, regular body text, small uppercase labels, only two weights. Negative: serif, script, monospace, rounded playful fonts, ultra-bold weights.
 
 ## Áp dụng trong code
-Biến font ở đầu `src/index.css`: `font-display`, `font-body`, `font-mono`.
+Biến `--font-sans` ở đầu `src/index.css`. SemiBold là `font-semibold`; font tải ở `index.html`.

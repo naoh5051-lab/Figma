@@ -68,7 +68,7 @@ export function Section({ id, label, bottom, split = "50%", children }: SectionP
       <TopCross className="left-1/2 -ml-[5px] lg:left-(--split)" />
       <TopCross className="-right-[7px]" />
       {label && (
-        <p className="absolute top-[15px] left-[11px] font-mono text-[10px]/[13px] tracking-[.04em] text-dim">
+        <p className="absolute top-[15px] left-[11px] text-[10px]/[13px] tracking-[.04em] text-sub">
           <Reveal>{label}</Reveal>
         </p>
       )}
@@ -88,7 +88,7 @@ export function Spacer() {
 
 export function SectionTitle({ children }: { children: string }) {
   return (
-    <h2 className="font-display text-[40px]/[38px] font-semibold tracking-[-.025em]">
+    <h2 className="text-[clamp(32px,9.2vw,40px)]/[.95] font-semibold tracking-[-.025em]">
       <Reveal>{children}</Reveal>
     </h2>
   );
@@ -98,7 +98,7 @@ const buttonColors: [string, number][] = [
   ["#ff98e2", 0],
   ["#ffc876", 0.18],
   ["#79fff7", 0.5],
-  ["#9f53ff", 0.8],
+  ["#767ee3", 0.8],
   ["#ff98e2", 1],
 ];
 
@@ -108,7 +108,7 @@ export function Button({ href, width, children }: { href: string; width: number;
     <Link
       href={href}
       data-appear="rise"
-      className="relative inline-flex h-11 shrink-0 items-center px-px font-mono text-[12px]/[18px] font-medium tracking-[.03em] whitespace-nowrap text-white uppercase"
+      className="relative inline-flex h-11 shrink-0 items-center px-px text-[12px]/[18px] font-semibold tracking-[.03em] whitespace-nowrap text-title uppercase"
     >
       <GradientRing background={angularGradient(width, 44, buttonColors)} />
       <span className="px-[18px]">{children}</span>
@@ -123,7 +123,7 @@ export function CaseLink({ href, children }: { href: string; children: string })
     <Link
       href={href}
       data-appear="rise"
-      className="flex shrink-0 gap-2 font-mono text-[12px]/[18px] font-medium tracking-[.04em] whitespace-nowrap"
+      className="flex shrink-0 gap-2 text-[12px]/[18px] font-semibold tracking-[.04em] whitespace-nowrap"
     >
       <span className="underline decoration-1 underline-offset-4">{children}</span>
       <span aria-hidden>→</span>
