@@ -203,6 +203,27 @@
   }
 }
 
+/* Gạch chân của link khi rê chuột: rút hết về bên phải, rồi chạy lại từ trái sang phải */
+@utility underline-redraw {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: underline-redraw 0.5s ease-in-out;
+  }
+}
+@keyframes underline-redraw {
+  0% {
+    clip-path: inset(0);
+  }
+  40% {
+    clip-path: inset(0 0 0 100%);
+  }
+  40.01% {
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    clip-path: inset(0);
+  }
+}
+
 /* Vạch đứt 4–4 */
 @utility dashed-line {
   height: 1px;

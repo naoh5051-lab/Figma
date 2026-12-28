@@ -205,18 +205,29 @@ const lifted = (box: Box, z: number) =>
 const footprint = (x: number, y: number, w: number, d: number, z: number) =>
   `${line([x, y, z], [x + w, y, z], [x + w, y + d, z], [x, y + d, z])}Z`;
 
+/* ---------- Sàn: lưới nằm cùng phối cảnh với khối ---------- */
+
+/** cell: cạnh một ô, bằng đúng chiều sâu một bậc nên đường lưới chạy ra từ mép các bậc. opacity: độ rõ ở giữa sàn. */
+const FLOOR = { cell: 144, lines: 5, opacity: 0.24 };
+const floor = Array.from({ length: FLOOR.lines * 2 + 1 }, (_, i) => (i - FLOOR.lines) * FLOOR.cell)
+  .map((v) => {
+    const [x, y, far] = [180, 144, FLOOR.lines * FLOOR.cell]; // canh theo góc trước của khối
+    return line([x + v, y - far, 0], [x + v, y + far, 0]) + line([x - far, y + v, 0], [x + far, y + v, 0]);
+  })
+  .join("");
+
 /* ---------- Màu: cả hình là nét xám trên nền tối, mỗi bước chỉ nhấn đúng một thứ quan trọng ---------- */
 
 const LINE = "#9c9b9e"; // viền các khối
 const ARROW_LINE = "#ecebf0"; // mũi tên
 const INK = "#0a0715"; // viền của khối được nhấn
 const REST = [140, 140, 143]; // màu số bậc khi chưa tới lượt, bằng màu chữ phụ
-/* Khối nhấn, màu trùng với bước ở danh sách bên phải: mặt trái, phải, trên (trên sáng nhất, trái vừa, phải tối) */
-const BRAND = ["#585ea9", "#3e4277", "#767ee3"]; // 01: khối gốc rễ
-const CYAN = ["#5bbbb8", "#418281", "#79fff7"]; // 02: tấm giải pháp
-const YELLOW = ["#bc935b", "#826644", "#ffc876"]; // 03: cột kết quả
+/* Khối nhấn: mặt trái, phải, trên. Mặt bên giữ độ rực và ngả sang tông lân cận như ba hình ở Philosophy, không pha đen cho khỏi xỉn */
+const BRAND = ["#767ee3", "#4f55c9", "#9ea5ff"]; // 01: khối gốc rễ
+const CYAN = ["#46e3dd", "#22aec2", "#79fff7"]; // 02: tấm giải pháp
+const YELLOW = ["#ffab52", "#f0823e", "#ffc876"]; // 03: cột kết quả
 const DARK = ["var(--color-bg)", "var(--color-bg)", "var(--color-panel)"]; // mọi khối còn lại
-const NUMBERS = [BRAND[2], CYAN[2], YELLOW[2]];
+const NUMBERS = [BRAND[0], CYAN[2], YELLOW[2]]; // số bậc trùng màu với ô vuông của bước ở danh sách bên phải
 
 const channels = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const blend = (a: number[], b: number[], k: number) => `rgb(${a.map((v, i) => Math.round(mix(v, b[i], k))).join(" ")})`;
@@ -252,6 +263,11 @@ const defs = (
     <filter id="trail-glow" x="-20" y="-20" width={VIEW.w + 40} height={VIEW.h + 40} filterUnits="userSpaceOnUse">
       <feGaussianBlur stdDeviation="4" />
     </filter>
+    {/* Sàn rõ ở giữa, mờ dần rồi tắt hẳn trước khi chạm viền ô */}
+    <radialGradient id="floor-fade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(266 320) scale(393 287)">
+      <stop offset=".4" stopColor="#fff" stopOpacity={FLOOR.opacity} />
+      <stop offset="1" stopColor="#fff" stopOpacity="0" />
+    </radialGradient>
     {/* Khối đang ở dưới lòng đất thì chỉ thấy phần lọt trong miệng hố */}
     <clipPath id="above-ground">
       <path
@@ -269,6 +285,7 @@ const trailPieces = Array.from({ length: TRAIL.pieces }, (_, i) => <path key={i}
 const drawing: ReactNode = (
   <>
     {defs}
+    <path d={floor} stroke="url(#floor-fade)" strokeWidth="1" />
     {[2, 1, 0].map((i) => (
       <g key={i}>
         <Cuboid box={STEPS[i]} />
@@ -297,14 +314,14 @@ const drawing: ReactNode = (
           strokeWidth=".9"
         />
       </g>
-      <path data-part="lift" stroke={BRAND[2]} strokeWidth="1.125" strokeDasharray="1.8 2.7" />
+      <path data-part="lift" stroke={BRAND[0]} strokeWidth="1.125" strokeDasharray="1.8 2.7" />
 
       {/* Vệt sáng: quầng tím nhoè, lõi sáng ở giữa; mờ dần về phía đuôi */}
       <g data-part="trail">
-        <g stroke={BRAND[2]} strokeWidth="11" filter="url(#trail-glow)">
+        <g stroke={BRAND[0]} strokeWidth="11" filter="url(#trail-glow)">
           {trailPieces}
         </g>
-        <g stroke={BRAND[2]} strokeWidth="4.6">
+        <g stroke={BRAND[0]} strokeWidth="4.6">
           {trailPieces}
         </g>
         <g stroke="#fff" strokeWidth="2">

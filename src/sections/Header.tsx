@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { Frame, Link } from "../components/ui";
+import { Frame, Link, roll } from "../components/ui";
 import { header } from "../content";
 
 const COLUMNS = 15;
@@ -24,10 +24,6 @@ function PixelFill({ color }: { color: string }) {
     </span>
   );
 }
-
-/** Chữ và mũi tên trượt đi, bản thứ hai trượt vào thế chỗ. Chỉ chạy lúc rê vào, rời chuột thì về chỗ ngay. */
-const roll =
-  "relative block group-hover:transition-[translate] group-hover:duration-250 group-hover:ease-in-out motion-reduce:transition-none!";
 
 /** Cuộn xuống quá chừng này px thì thu gọn, về lại đầu trang thì bung ra. */
 const COMPACT_AFTER = 24;

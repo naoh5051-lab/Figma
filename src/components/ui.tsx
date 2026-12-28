@@ -1,6 +1,7 @@
 import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import { angularGradient } from "./conic";
 import { Reveal } from "./reveal";
+import { RimLight } from "./rim-light";
 
 /** Link; chưa có đường dẫn thì vẫn hiện nhưng bấm không đi đâu. */
 export function Link({ href, ...props }: ComponentProps<"a">) {
@@ -103,18 +104,50 @@ export const rainbow: [string, number][] = [
   ["#ff98e2", 1],
 ];
 
-/** Nút chính viền nhiều màu. width: bề rộng nút trong thiết kế, để vòng màu đúng góc. */
+/** Chữ và mũi tên trượt đi, bản thứ hai trượt vào thế chỗ. Chỉ chạy lúc rê vào, rời chuột thì về chỗ ngay. Đặt trong phần tử có `group`. */
+export const roll =
+  "relative block group-hover:transition-[translate] group-hover:duration-250 group-hover:ease-in-out motion-reduce:transition-none!";
+
+/** Nút chính viền nhiều màu, rê chuột vào thì viền có vệt sáng theo con trỏ và mũi tên trượt một lượt. width: bề rộng nút trong thiết kế, để vòng màu đúng góc. */
 export function Button({ href, width, children }: { href: string; width: number; children: string }) {
   return (
     <Link
       href={href}
       data-appear="rise"
-      className="relative inline-flex h-11 shrink-0 items-center px-px text-[12px]/[18px] font-semibold tracking-[.03em] whitespace-nowrap text-title uppercase"
+      className="group relative inline-flex h-11 shrink-0 items-center px-px text-[12px]/[18px] font-semibold tracking-[.03em] whitespace-nowrap text-title uppercase transition-[scale] duration-250 ease-[cubic-bezier(.2,.8,.2,1)] active:scale-97 motion-reduce:transition-none"
     >
       <GradientRing background={angularGradient(width, 44, rainbow)} />
+      <RimLight stops={rainbow} />
       <span className="px-[18px]">{children}</span>
-      <span className="flex h-full items-center border-l border-line px-[15px]">→</span>
+      <span className="flex h-full items-center overflow-hidden border-l border-line px-[15px]">
+        <span className={`${roll} group-hover:translate-x-7`}>
+          →
+          <span aria-hidden className="absolute top-0 right-7">→</span>
+        </span>
+      </span>
     </Link>
+  );
+}
+
+/** Chữ gạch chân. Rê chuột vào link (có `group`) thì gạch chân rút đi rồi chạy lại từ trái sang phải. */
+export function Underlined({ children }: { children: string }) {
+  return (
+    <span className="relative">
+      {children}
+      <span aria-hidden className="absolute inset-x-0 top-[17px] h-px bg-current group-hover:underline-redraw" />
+    </span>
+  );
+}
+
+/** Mũi tên của link gạch chân. Rê chuột vào link (có `group`) thì trượt ra, mũi tên mới trượt vào. back: mũi tên quay về. */
+export function LinkArrow({ back }: { back?: boolean }) {
+  return (
+    <span aria-hidden className={`-mx-1 overflow-hidden px-1 ${back ? "rotate-180" : ""}`}>
+      <span className={`${roll} group-hover:translate-x-4`}>
+        →
+        <span className="absolute top-0 right-4">→</span>
+      </span>
+    </span>
   );
 }
 
@@ -124,10 +157,10 @@ export function CaseLink({ href, children }: { href: string; children: string })
     <Link
       href={href}
       data-appear="rise"
-      className="flex shrink-0 gap-2 text-[12px]/[18px] font-semibold tracking-[.04em] whitespace-nowrap"
+      className="group flex shrink-0 gap-2 text-[12px]/[18px] font-semibold tracking-[.04em] whitespace-nowrap"
     >
-      <span className="underline decoration-1 underline-offset-4">{children}</span>
-      <span aria-hidden>→</span>
+      <Underlined>{children}</Underlined>
+      <LinkArrow />
     </Link>
   );
 }

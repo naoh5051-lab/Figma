@@ -47,6 +47,7 @@ Chữ đặt trên nền brand luôn là chữ tối `#181620` (tương phản 5
 - Viền chuyển màu (nút chính, khung màn hình ở Hero): hồng → vàng → cyan → brand → hồng.
 - Ánh sáng nền: chỉ ở Hero và How I Work, luôn mờ và nhoè rộng; How I Work nhẹ hơn Hero.
 - Ngoại lệ: quầng sáng ở Hero, How I Work và ba hình màu hiện ra khi rê chuột ở Philosophy giữ bộ màu riêng.
+- Ngoại lệ: nút chính khi rê chuột có vệt trắng `#FFFFFF` 1px và quầng nhẹ trên viền, xem [components.md](components.md).
 
 ## Nên / Không nên
 - ✅ Cần nhấn thì dùng brand trước. Màu phụ chỉ khi phải phân biệt nhiều thứ đứng cạnh nhau.

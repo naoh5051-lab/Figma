@@ -2,24 +2,33 @@
 
 ## Nguồn
 - Trang portfolio Hoàn chốt trong Figma, frame **Template** (`119:4122`): https://www.figma.com/design/9rzmgMPmkNFukFTOvbjOyI/Untitled?node-id=119-4122 – chốt ngày 27/12/2026, cập nhật 28/12/2026.
+- Ánh sáng của nút chính khi rê chuột: dựa theo Specular Button của React Bits, https://reactbits.dev/components/specular-button – Hoàn chốt ngày 29/12/2026.
 
 ## Tóm tắt
 Góc vuông, viền mảnh 1px, không đổ bóng (trừ thanh nav thu gọn). Điểm nhấn là viền chuyển màu.
 
 ## Thông số chi tiết
 - **Nút chính** (Download CV, View more projects): cao 44, góc vuông, viền 1px nhiều màu hồng → vàng → cyan → brand xoay quanh nút; ô mũi tên bên phải ngăn bằng một vạch mờ; đệm ngang 18 và 15.
-- **Link trong thẻ** (View case): không viền, gạch chân 1px cách chữ 4px, mũi tên đứng riêng cách 8px.
+  - *Rê chuột vào*: viền giữ nguyên, thêm một vệt trắng 1px nằm trên viền và quầng nhẹ cùng màu với đoạn viền đó. Vệt trượt theo con trỏ, con trỏ dừng thì vệt dừng, không tự chạy. Phía đối diện có vệt phụ mờ hơn. Hiện dần 0,4 giây, rời chuột thì tắt dần 0,6 giây. Mũi tên trượt ra mép phải của ô, mũi tên mới đi vào từ phía vạch ngăn, một lượt 0,25 giây như mọi mũi tên khác trên trang. Chữ đứng yên, không gạch chân.
+  - *Khi bấm*: vệt loé sáng, nút thu còn 97%.
+- **Link có mũi tên** (View case trong thẻ dự án, All projects ở trang case): không viền, gạch chân 1px cách chữ 4px, mũi tên đứng riêng cách 8px. Link quay về thì mũi tên đứng trước chữ và chỉ sang trái.
+  - *Rê chuột vào*: gạch chân rút hết về bên phải rồi chạy lại từ trái sang phải, cả lượt 0,5 giây. Mũi tên trượt ra theo hướng nó chỉ, mũi tên mới trượt vào thế chỗ, 0,25 giây, cùng nhịp với Contact me trên menu. Màu giữ nguyên.
+  - Chạy một lượt mỗi lần rê vào, rời chuột thì về chỗ ngay. Rê vào thẻ mà chưa tới link thì link đứng yên.
 - **Thẻ Philosophy**: 472×504, viền trắng 12% cộng viền màu sáng ở góc trên trái rồi tan dần; ô vuông màu 8px trước nhãn; vạch đứt 4–4 chia ba phần.
 - **Thẻ dự án**: ảnh 432×212 → tiêu đề → số (nhãn nằm dưới số) + "View case" cùng hàng với số. Không có số thì bỏ trống, không chế số.
 - **Thanh nav thu gọn**: cao 52, nền `#1F1D29`, có bóng đổ nhẹ (đen 40%, lệch xuống 6, nhoè 20) để tách khỏi nội dung chạy bên dưới. Contact me tô đặc màu brand, chữ tối `#181620`.
 - **Các bước**: ô vuông 14px nối bằng đường 2px chuyển brand → cyan → vàng, bước cuối nối tiếp bằng nét đứt.
 
 ## Nên / Không nên
-- ✅ Nút chính dùng viền nhiều màu; link trong thẻ chỉ gạch chân.
+- ✅ Nút chính dùng viền nhiều màu; link có mũi tên chỉ gạch chân.
+- ✅ Ánh sáng trên viền chỉ có ở nút chính và chỉ khi rê chuột vào. Bình thường nút không có quầng sáng.
+- ❌ Link gạch chân đổi màu, phát sáng hoặc có viền nhiều màu khi rê chuột: để dành cho nút chính.
 - ❌ Bo góc, đổ bóng, nút tô đặc. Chỉ Contact me trên menu được tô đặc.
 
 ## Prompt cho AI provider
 > Square-cornered UI, 1px hairline borders, primary button outlined with a conic gradient of pink, amber, cyan and periwinkle #767EE3. Negative: filled pill buttons, drop shadows, glassmorphism.
 
 ## Áp dụng trong code
-`Button`, `CaseLink`, `GradientRing` trong `src/components/ui.tsx`.
+`Button`, `CaseLink`, `GradientRing` trong `src/components/ui.tsx`. Ánh sáng của nút chính: `RimLight` trong `src/components/rim-light.tsx`, độ sáng và tốc độ chỉnh ở `LIGHT` và `MOTION` đầu file.
+
+Link có mũi tên: ghép `Underlined` và `LinkArrow` (cùng file `ui.tsx`) trong link có class `group`, dùng ở `CaseLink` và `src/work/BackLink.tsx`. Nhịp gạch chân: `underline-redraw` trong `src/index.css`.

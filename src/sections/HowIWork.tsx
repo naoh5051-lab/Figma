@@ -4,24 +4,6 @@ import { Reveal } from "../components/reveal";
 import { Line, Section, SectionTitle } from "../components/ui";
 import { howIWork } from "../content";
 
-/**
- * Quầng sáng sau hình, cùng bộ màu với Hero nhưng nhẹ hơn hẳn: hồng ở góc trên trái, tím ở giữa, xanh ở góc dưới phải.
- * x, y: tâm quầng trong khung vuông quanh hình (%). strength: độ đậm ở tâm.
- */
-const GLOWS = [
-  { color: "31 59 255", x: 57, y: 55, strength: 0.13 },
-  { color: "122 43 255", x: 50, y: 50, strength: 0.11 },
-  { color: "255 46 126", x: 43, y: 45, strength: 0.06 },
-];
-/** Độ sáng giảm dần từ tâm ra mép như một vệt nhoè: [cách tâm bao nhiêu %, còn lại bao nhiêu]. */
-const FALLOFF = [[0, 1], [15, 0.98], [30, 0.9], [40, 0.78], [50, 0.6], [60, 0.38], [70, 0.2], [80, 0.08], [90, 0.025], [100, 0]];
-const glow = GLOWS.map(({ color, x, y, strength }) => {
-  const stops = FALLOFF.map(([at, left]) => `rgb(${color} / ${(strength * left).toFixed(4)}) ${at}%`);
-  return `radial-gradient(42% 42% at ${x}% ${y}%, ${stops})`;
-})
-  .reverse()
-  .join(", ");
-
 export function HowIWork() {
   const list = useRef<HTMLOListElement>(null);
   /* Bước nào đã tới thì sáng lên, đường nối chạy cùng nhịp với hình bên trái. Trên điện thoại hình nằm trên, đã khuất lúc đọc danh sách, nên danh sách luôn sáng đủ */
@@ -35,13 +17,8 @@ export function HowIWork() {
     <Section id="how-i-work" label={howIWork.label} split="53.39%">
       <div className="grid grid-cols-1 lg:min-h-[678px] lg:grid-cols-[756fr_660fr]">
         <div aria-hidden className="flex items-center justify-center overflow-clip px-[27px] pt-20 pb-12 lg:py-12">
-          <div className="relative w-full max-w-[512px]">
-            <div className="absolute top-1/2 left-1/2 aspect-square w-[150%] -translate-1/2">
-              <div data-appear="fade" className="size-full" style={{ background: glow }} />
-            </div>
-            <div data-appear="rise" className="relative">
-              <ProcessDrawing onProgress={follow} />
-            </div>
+          <div data-appear="rise" className="w-full max-w-[512px]">
+            <ProcessDrawing onProgress={follow} />
           </div>
         </div>
 
