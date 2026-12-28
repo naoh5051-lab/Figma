@@ -13,6 +13,18 @@ const parse = (text: string): Run[] =>
     .map((part, i) => ({ text: part, marked: i % 2 === 1 }))
     .filter((run) => run.text);
 
+/** Chữ có phần nhấn, dùng trong khung đã có chuyển động riêng. */
+export const Marked = ({ children }: { children: string }) =>
+  parse(children).map(({ text, marked }, i) =>
+    marked ? (
+      <strong key={i} className="font-semibold">
+        {text}
+      </strong>
+    ) : (
+      text
+    ),
+  );
+
 /** Xem trình duyệt đang ngắt dòng ở đâu, để mỗi dòng chuyển động riêng mà chữ không nhảy chỗ. */
 function measureLines(el: HTMLElement, runs: Run[]): Run[][] {
   const lines: Run[][] = [[]];

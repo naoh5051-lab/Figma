@@ -29,11 +29,9 @@ function PixelFill({ color }: { color: string }) {
 const roll =
   "relative block group-hover:transition-[translate] group-hover:duration-250 group-hover:ease-in-out motion-reduce:transition-none!";
 
-/** Thanh nav nhỏ gọn. Mọi phần cùng co giãn theo một nhịp `morph` nên trông như một khối. */
-const COMPACT = {
-  after: 24, // cuộn xuống quá chừng này px thì thu gọn, về lại đầu trang thì bung ra
-  name: 130, // rê vào logo thì thanh dài thêm chừng này px để hiện tên
-};
+/** Cuộn xuống quá chừng này px thì thu gọn, về lại đầu trang thì bung ra. */
+const COMPACT_AFTER = 24;
+/** Mọi phần của thanh nav cùng co giãn theo một nhịp này nên trông như một khối. */
 const morph = "duration-600 ease-[cubic-bezier(.45,0,.1,1)] motion-reduce:transition-none";
 
 /** Đo bề rộng chữ của từng tab để thanh thu gọn ôm vừa khít, font tải xong thì đo lại. */
@@ -59,7 +57,7 @@ const navWidth = (labels: number[]) => `calc(${labels.map(tabWidth).join(" + ")}
 function useScrolled() {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    const update = () => setScrolled(scrollY > COMPACT.after);
+    const update = () => setScrolled(scrollY > COMPACT_AFTER);
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
@@ -72,8 +70,8 @@ export function HeaderSpace() {
   return <div id="top" className="h-[124px] shrink-0 scroll-mt-3 md:h-[68px] full:h-14" />;
 }
 
-/** Ở đầu trang là thanh ngang hết khung; cuộn xuống thì thu lại thành thanh nav nhỏ ở giữa mép trên. */
-export function Header() {
+/** Ở đầu trang là thanh ngang hết khung; cuộn xuống thì thu lại thành thanh nav nhỏ ở giữa mép trên. current: tên tab của trang đang mở. */
+export function Header({ current }: { current?: string }) {
   const compact = useScrolled();
   const [nav, widths] = useLabelWidths();
   return (
@@ -81,8 +79,8 @@ export function Header() {
       <div className="mx-auto max-w-[1440px] px-3 pt-3">
         <div
           data-compact={compact || undefined}
-          className={`group/bar pointer-events-auto relative [--pad:14px] sm:[--pad:20px] mx-auto h-28 w-full border border-transparent transition-[width,height,translate] has-[[data-logo]:focus-visible]:[--open:var(--name)] data-compact:h-[52px] data-compact:w-[calc(var(--nav)+56px+var(--open,0px))] md:h-14 md:data-compact:h-[52px] full:data-compact:translate-y-1 [@media(hover:hover)]:has-[[data-logo]:hover]:[--open:var(--name)] ${morph}`}
-          style={{ "--nav": navWidth(widths), "--name": `${COMPACT.name}px` } as CSSProperties}
+          className={`group/bar pointer-events-auto relative [--pad:14px] sm:[--pad:20px] mx-auto h-28 w-full border border-transparent transition-[width,height,translate] data-compact:h-[52px] data-compact:w-[calc(var(--nav)+56px)] md:h-14 md:data-compact:h-[52px] full:data-compact:translate-y-1 ${morph}`}
+          style={{ "--nav": navWidth(widths) } as CSSProperties}
         >
           {/* Nền sáng hơn trang một chút và bóng đổ, để thanh nav tách khỏi nội dung chạy bên dưới */}
           <span aria-hidden className={`absolute -inset-px bg-panel opacity-0 shadow-[0_6px_20px_rgb(0_0_0/.4)] transition-opacity group-data-compact/bar:opacity-100 ${morph}`} />
@@ -94,7 +92,7 @@ export function Header() {
           >
             <span aria-hidden className={`absolute inset-x-0 -top-px h-px bg-line-soft transition-opacity group-data-compact/bar:opacity-0 md:hidden ${morph}`} />
             {header.tabs.map((tab, i) => (
-              <Tab key={tab.label} {...tab} width={widths[i]} first={i === 0} />
+              <Tab key={tab.label} {...tab} active={tab.label === current} width={widths[i]} first={i === 0} />
             ))}
           </nav>
         </div>
@@ -103,13 +101,12 @@ export function Header() {
   );
 }
 
-/** Chỉ hiện khối logo; rê chuột vào thì ô nở sang phải và tên lộ ra từ trái sang. */
+/** Chỉ hiện khối logo. Ở đầu trang, rê chuột vào thì ô nở sang phải và tên lộ ra từ trái sang; thanh thu gọn thì không hiện tên. */
 function Logo() {
   return (
     <a
-      data-logo
-      href="#top"
-      className={`absolute top-0 left-0 h-[54px] w-15 overflow-hidden text-title transition-[width,height,top,left] group-data-compact/bar:top-[3px] group-data-compact/bar:left-[3px] group-data-compact/bar:h-11 group-data-compact/bar:w-11 hover:w-[242px] group-data-compact/bar:hover:w-[calc(44px+var(--name))] focus-visible:w-[242px] group-data-compact/bar:focus-visible:w-[calc(44px+var(--name))] ${morph}`}
+      href="/#top"
+      className={`absolute top-0 left-0 h-[54px] w-15 overflow-hidden text-title transition-[width,height,top,left] group-data-compact/bar:top-[3px] group-data-compact/bar:left-[3px] group-data-compact/bar:h-11 group-data-compact/bar:w-11 hover:w-[242px] group-data-compact/bar:hover:w-11 focus-visible:w-[242px] group-data-compact/bar:focus-visible:w-11 ${morph}`}
     >
       <Outline />
       <img
@@ -120,11 +117,7 @@ function Logo() {
         alt=""
         className={`absolute top-0 left-0 origin-top-left translate-x-[11.78px] translate-y-[3.49px] transition-[translate,scale] group-data-compact/bar:translate-x-[9.87px] group-data-compact/bar:translate-y-[8.03px] group-data-compact/bar:scale-60 ${morph}`}
       />
-      <span
-        className={`absolute top-0 left-0 origin-top-left translate-x-[63px] translate-y-4 text-[22px]/[22px] font-semibold tracking-[-.022em] whitespace-nowrap uppercase transition-[translate,scale] group-data-compact/bar:translate-x-11 group-data-compact/bar:translate-y-[14.3px] group-data-compact/bar:scale-70 ${morph}`}
-      >
-        {header.name}
-      </span>
+      <span className="absolute top-4 left-[63px] text-[22px]/[22px] font-semibold tracking-[-.022em] whitespace-nowrap uppercase">{header.name}</span>
     </a>
   );
 }

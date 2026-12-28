@@ -4,4 +4,10 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  build: {
+    rolldownOptions: {
+      /* Mỗi trang một file HTML. Thêm trang case mới thì thêm một dòng ở đây */
+      input: ["index.html", "work/heyjapan/index.html", "work/learn-through-video/index.html"],
+    },
+  },
 });

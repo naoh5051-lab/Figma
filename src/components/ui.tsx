@@ -94,7 +94,8 @@ export function SectionTitle({ children }: { children: string }) {
   );
 }
 
-const buttonColors: [string, number][] = [
+/** Dải màu của nút chính, dùng lại cho vòng loading ở Hero. */
+export const rainbow: [string, number][] = [
   ["#ff98e2", 0],
   ["#ffc876", 0.18],
   ["#79fff7", 0.5],
@@ -110,7 +111,7 @@ export function Button({ href, width, children }: { href: string; width: number;
       data-appear="rise"
       className="relative inline-flex h-11 shrink-0 items-center px-px text-[12px]/[18px] font-semibold tracking-[.03em] whitespace-nowrap text-title uppercase"
     >
-      <GradientRing background={angularGradient(width, 44, buttonColors)} />
+      <GradientRing background={angularGradient(width, 44, rainbow)} />
       <span className="px-[18px]">{children}</span>
       <span className="flex h-full items-center border-l border-line px-[15px]">→</span>
     </Link>

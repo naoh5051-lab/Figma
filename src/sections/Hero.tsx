@@ -1,8 +1,9 @@
-import type { CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
+import { reducedMotion } from "../components/appear";
 import { angularGradient } from "../components/conic";
 import { Head } from "../components/head";
 import { Reveal } from "../components/reveal";
-import { Button, GradientRing, Line, Section, TopCross } from "../components/ui";
+import { Button, GradientRing, Line, rainbow, Section, TopCross } from "../components/ui";
 import { hero } from "../content";
 
 /* Viền màn hình phía sau nhân vật */
@@ -18,6 +19,9 @@ const screenRing = angularGradient(
   ],
   0.25,
 );
+
+/* Vòng loading: cùng dải màu với nút chính */
+const loadingRing = angularGradient(1, 1, rainbow);
 
 export function Hero() {
   return (
@@ -147,11 +151,41 @@ function Character() {
         data-after="0.4"
         className="absolute top-[212.16px] left-[127.92px] flex h-[37.44px] w-[296.4px] items-center gap-[10.92px] rounded-[18.72px] bg-[#0e0c17d9] px-[17.16px] backdrop-blur-[1.56px]"
       >
-        <img src="/images/hero/spinner.svg" width={15.6} height={15.6} alt="" />
-        <p className="text-[14.04px]/[24.96px] whitespace-nowrap text-title">{hero.prompt}</p>
+        <span className="relative size-[15.6px] animate-spin motion-reduce:animate-none">
+          <GradientRing background={loadingRing} width={2} className="inset-0 rounded-full" />
+        </span>
+        <p className="text-[14.04px]/[24.96px] whitespace-nowrap text-title">
+          <Typing words={hero.prompts} />
+        </p>
       </div>
     </div>
   );
+}
+
+/** Gõ từng chữ, dừng lại cho đọc, xoá đi rồi gõ từ tiếp theo. Máy tắt hiệu ứng chuyển động thì đổi cả từ một lần. */
+function Typing({ words }: { words: string[] }) {
+  const [{ index, length, deleting }, setStep] = useState({ index: 0, length: words[0].length, deleting: false });
+
+  useEffect(() => {
+    const word = words[index];
+    const next = (index + 1) % words.length;
+    let step = { index, length: length + 1, deleting: false }; // gõ thêm một chữ
+    let delay = 75;
+    if (reducedMotion) {
+      step = { index: next, length: words[next].length, deleting: false };
+      delay = 2400;
+    } else if (deleting && length === 0) {
+      step = { index: next, length: 1, deleting: false }; // xoá hết thì sang từ tiếp theo
+      delay = 300;
+    } else if (deleting || length === word.length) {
+      step = { index, length: length - 1, deleting: true };
+      delay = deleting ? 35 : 1600; // gõ xong thì dừng cho đọc rồi mới xoá
+    }
+    const timer = setTimeout(() => setStep(step), delay);
+    return () => clearTimeout(timer);
+  }, [words, index, length, deleting]);
+
+  return <>{words[index].slice(0, length)}|</>;
 }
 
 /**

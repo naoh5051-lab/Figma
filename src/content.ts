@@ -2,6 +2,8 @@
  * Toàn bộ chữ và đường dẫn trên trang. Sửa nội dung ở đây.
  * - Chữ muốn in đậm: đặt giữa hai dấu sao, vd "a **clear reason**".
  * - href để trống ("") = chưa có đường dẫn, bấm vào chưa đi đâu.
+ * - href bắt đầu bằng "/#" = một phần của trang chủ, "#" = một phần của trang đang mở.
+ * Nội dung các trang case nằm trong src/work/.
  */
 
 export const links = {
@@ -14,9 +16,8 @@ export const links = {
 
 export const header = {
   name: "Hoan Nguyen",
-  /* Mỗi tab là một trang; active: trang đang mở */
   tabs: [
-    { label: "Home", href: "#top", active: true },
+    { label: "Home", href: "/#top" },
     { label: "Project", href: links.projectPage },
     { label: "Contact me", href: "#contact", highlight: true },
   ],
@@ -25,7 +26,7 @@ export const header = {
 export const hero = {
   name: "HOAN NGUYEN",
   nickname: "LEON",
-  prompt: "AI is generating|",
+  prompts: ["UX Research", "UX Design", "Design System", "UI Design"], // chữ trong ô loading trước ngực nhân vật, lần lượt gõ ra rồi xoá đi
   intro:
     "I'm a Product Designer with 4 years of experience, working across web platforms, mobile apps and complex CMS/ERP systems. Some of my work is for consumers, and some is for internal teams handling heavy data every day.",
   cta: { label: "Download CV", href: links.downloadCv },
@@ -111,13 +112,13 @@ export const projects = {
   items: [
     {
       title: "Turning strong acquisition into lasting retention for HeyJapan",
-      image: "/images/projects/heyjapan.svg",
+      image: "/images/projects/heyjapan.webp",
       color: "var(--color-brand)",
       metrics: [
         { value: "+7.32%", label: "D1 RETENTION" },
         { value: "+27%", label: "%CR" },
       ],
-      href: "",
+      href: "/work/heyjapan/",
     },
     {
       title: "Designing the experience for the Viettel ZTE smart speaker",
@@ -128,13 +129,13 @@ export const projects = {
     },
     {
       title: "Optimizing “Learn Through Video” to cut feature drop-off",
-      image: "/images/projects/learn-through-video.svg",
+      image: "/images/projects/learn-through-video.webp",
       color: "var(--color-yellow)",
       metrics: [
         { value: "64.85% → 31.53%", label: "TOP-FUNNEL DROP-OFF" },
         { value: "+15%", label: "FEATURE ADOPTION" },
       ],
-      href: "",
+      href: "/work/learn-through-video/",
     },
     {
       title: "Structuring the workspace and refreshing the design system for Viettel Tammi",
@@ -152,9 +153,9 @@ export const footer = {
     {
       title: "Site index",
       items: [
-        { label: "Intro", href: "#top" },
-        { label: "Philosophy", href: "#philosophy" },
-        { label: "Work", href: "#projects" },
+        { label: "Intro", href: "/#top" },
+        { label: "Philosophy", href: "/#philosophy" },
+        { label: "Work", href: "/#projects" },
         { label: "Contact", href: "#contact" },
       ],
     },
