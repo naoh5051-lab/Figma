@@ -277,10 +277,9 @@ function Problems({ columns, groups }: Of<"problems">) {
     <Wide>
       <div className={`hidden lg:grid ${row} gap-px bg-line-strong`}>
         <span className="bg-panel" />
-        {columns.map((column, i) => (
-          <p key={column} className={`flex justify-between bg-panel px-6 py-4 font-semibold text-title ${label}`}>
+        {columns.map((column) => (
+          <p key={column} className={`bg-panel px-6 py-4 font-semibold text-title ${label}`}>
             {column}
-            {i < columns.length - 1 && <span aria-hidden>→</span>}
           </p>
         ))}
       </div>

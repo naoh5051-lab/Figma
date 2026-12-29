@@ -21,7 +21,7 @@
   --color-tab-hover: #494465; /* tab menu khi rê chuột */
 
   /* Chữ chỉ có 3 bậc. Ngoài ra chỉ dùng màu nhấn (con số, "Leon", nút Contact me) */
-  --color-title: #dddce0; /* sáng nhất: tiêu đề, nút, tab đang chọn */
+  --color-title: #e7e6ea; /* sáng nhất: tiêu đề, nút, tab đang chọn */
   --color-body: #a1a0a3; /* sáng nhì: đoạn văn (kể cả chữ in đậm), thông tin, link, tab */
   --color-sub: #8c8c8f; /* xám hơn: nhãn nhỏ, số thứ tự, chú thích */
 

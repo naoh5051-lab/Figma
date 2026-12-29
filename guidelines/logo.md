@@ -13,10 +13,10 @@ Chữ H và N gập thành hai mặt của một khối lập phương isometric
 
 | Chỗ dùng | Màu | Cỡ (cao) |
 |---|---|---|
-| Header | Title `#DDDCE0` | 46,5 |
-| Thanh nav thu gọn | Title `#DDDCE0` | 28 |
+| Header | Title `#E7E6EA` | 36, cách mép trên và dưới của thanh menu 9 |
+| Thanh nav thu gọn | Title `#E7E6EA` | 28 |
 | Footer | Body `#A1A0A3` | 136 |
-| Favicon | Title `#DDDCE0` trên ô vuông nền `#181620` | 28 trong ô 32 |
+| Favicon | Title `#E7E6EA` trên ô vuông nền `#181620` | 28 trong ô 32 |
 
 - Favicon nới khe giữa chữ H và N để không bị dính khi thu nhỏ.
 - Tên "HOAN NGUYEN" chỉ hiện khi rê chuột vào logo, đứng bên phải logo.

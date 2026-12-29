@@ -21,7 +21,7 @@ Chữ đặt trên nền brand luôn là chữ tối `#181620` (tương phản 5
 ### Chữ: đúng ba bậc
 | Bậc | Mã | Dùng cho |
 |---|---|---|
-| Title | `#DDDCE0` | Tiêu đề, nút, tab đang chọn, logo ở header |
+| Title | `#E7E6EA` | Tiêu đề, nút, tab đang chọn, logo ở header |
 | Body | `#A1A0A3` | Đoạn văn (kể cả chữ in đậm bên trong), link, tab, logo ở footer |
 | Sub | `#8C8C8F` | Nhãn nhỏ, số thứ tự, chú thích |
 

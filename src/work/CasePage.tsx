@@ -84,7 +84,7 @@ function Heading({ lead, lines, color }: CaseStudy["heading"] & { color: string 
 /** Hàng thông tin nhỏ phía trên tiêu đề. */
 function Meta({ tag, items }: CaseStudy["meta"]) {
   return (
-    <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px]/[16.5px] tracking-[.03em] text-body uppercase">
+    <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px]/[16.5px] tracking-[.03em] text-body uppercase lg:text-[12px]/[18px]">
       <li className="border border-line px-2.5 py-1 font-semibold text-title">{tag}</li>
       {items.map((item, i) => (
         <li key={item} className="flex items-center gap-4">

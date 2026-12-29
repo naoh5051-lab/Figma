@@ -20,6 +20,7 @@ Một font **Sora**, hai độ đậm: SemiBold cho tiêu đề và nút, Regula
 | Nút, View case | SemiBold | 12 / 18, viết hoa | 3–4% | Title |
 | Tab menu | SemiBold | 11 / 16,5, viết hoa | 3% | Body, đang chọn thì Title |
 | Nhãn, thông tin | Regular | 11, viết hoa | 3–4% | Sub (nhãn), Body (nội dung) |
+| Thông tin ở đầu trang case | Regular, thẻ tag SemiBold | 12 / 18, viết hoa (màn hẹp dưới 1024: 11 / 16,5) | 3% | Body, thẻ tag Title |
 | Nhãn góc section | Regular | 10 / 13, viết hoa | 4% | Sub |
 
 Trên điện thoại: tên ở Hero 36–48, tiêu đề section 32–40, các cỡ khác giữ nguyên.

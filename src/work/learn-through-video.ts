@@ -245,7 +245,7 @@ export const learnThroughVideo: CaseStudy = {
               ],
             },
             {
-              step: "Step 3 + 4",
+              step: "Step\u00a03\u00a0+ Step\u00a04", // \u00a0 = dấu cách không ngắt, để xuống dòng thành "Step 3 +" / "Step 4"
               rows: [
                 {
                   problem:

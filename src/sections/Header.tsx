@@ -102,18 +102,18 @@ function Logo() {
   return (
     <a
       href="/#top"
-      className={`absolute top-0 left-0 h-[54px] w-15 overflow-hidden text-title transition-[width,height,top,left] group-data-compact/bar:top-[3px] group-data-compact/bar:left-[3px] group-data-compact/bar:h-11 group-data-compact/bar:w-11 hover:w-[242px] group-data-compact/bar:hover:w-11 focus-visible:w-[242px] group-data-compact/bar:focus-visible:w-11 ${morph}`}
+      className={`absolute top-0 left-0 h-[54px] w-[51px] overflow-hidden text-title transition-[width,height,top,left] group-data-compact/bar:top-[3px] group-data-compact/bar:left-[3px] group-data-compact/bar:h-11 group-data-compact/bar:w-11 hover:w-[233px] group-data-compact/bar:hover:w-11 focus-visible:w-[233px] group-data-compact/bar:focus-visible:w-11 ${morph}`}
     >
       <Outline />
       <img
         data-appear="fade"
         src="/images/brand/monogram-header.svg"
-        width={40.432}
-        height={46.55}
+        width={31.27}
+        height={36}
         alt=""
-        className={`absolute top-0 left-0 origin-top-left translate-x-[11.78px] translate-y-[3.49px] transition-[translate,scale] group-data-compact/bar:translate-x-[9.87px] group-data-compact/bar:translate-y-[8.03px] group-data-compact/bar:scale-60 ${morph}`}
+        className={`absolute top-0 left-0 origin-top-left translate-x-[11.78px] translate-y-[9px] transition-[translate,scale] group-data-compact/bar:translate-x-[9.87px] group-data-compact/bar:translate-y-[8.03px] group-data-compact/bar:scale-[.776] ${morph}`}
       />
-      <span className="absolute top-4 left-[63px] text-[22px]/[22px] font-semibold tracking-[-.022em] whitespace-nowrap uppercase">{header.name}</span>
+      <span className="absolute top-4 left-[54px] text-[22px]/[22px] font-semibold tracking-[-.022em] whitespace-nowrap uppercase">{header.name}</span>
     </a>
   );
 }
