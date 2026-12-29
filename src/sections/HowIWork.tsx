@@ -46,7 +46,7 @@ export function HowIWork() {
                         width={2}
                         height={117}
                         alt=""
-                        className="lg:[clip-path:inset(0_0_calc(100%-var(--link,1)*100%)_0)]"
+                        className="light:brightness-50 light:saturate-190 lg:[clip-path:inset(0_0_calc(100%-var(--link,1)*100%)_0)]"
                       />
                     </span>
                   )}

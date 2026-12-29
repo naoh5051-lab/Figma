@@ -1,4 +1,5 @@
 import { createRoot } from "react-dom/client";
+import "../components/no-copy";
 import "../index.css";
 import { CasePage } from "./CasePage";
 import { heyjapan } from "./heyjapan";

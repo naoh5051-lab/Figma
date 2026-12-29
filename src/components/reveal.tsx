@@ -125,7 +125,7 @@ export function RevealName({ src, width, height }: { src: string; width: number;
         width={width}
         height={height}
         alt=""
-        className={`h-auto w-full ${running ? "reveal-rise" : ""}`}
+        className={`line-art h-auto w-full ${running ? "reveal-rise" : ""}`}
         style={running ? { animationDelay: `${delay}s`, animationDuration: "1.2s" } : undefined}
       />
     </span>

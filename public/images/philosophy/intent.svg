@@ -1,17 +1,17 @@
 <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="229.624" height="174.8" viewBox="0 0 229.624 174.8" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="icon/intent">
-<path id="base/left" d="M0.5 108.3L114.812 174.3V167.26L0.5 101.26V108.3Z" fill="currentColor" stroke-linejoin="round" stroke="white"/>
-<path id="base/right" d="M229.124 108.3L114.812 174.3V167.26L229.124 101.26V108.3Z" fill="currentColor" stroke-linejoin="round" stroke="white"/>
-<path id="base/top" d="M114.812 35.26L229.124 101.26L114.812 167.26L0.5 101.26L114.812 35.26Z" fill="currentColor" stroke-linejoin="round" stroke="white"/>
-<path id="ring/left" d="M38.604 101.26L114.812 145.26V138.22L38.604 94.22V101.26Z" fill="currentColor" stroke-linejoin="round" stroke="white"/>
-<path id="ring/right" d="M191.02 101.26L114.812 145.26V138.22L191.02 94.22V101.26Z" fill="currentColor" stroke-linejoin="round" stroke="white"/>
-<path id="ring/top" d="M114.812 50.22L191.02 94.22L114.812 138.22L38.604 94.22L114.812 50.22Z" fill="currentColor" stroke-linejoin="round" stroke="white"/>
-<path id="centre/left" d="M76.708 94.22L114.812 116.22V109.18L76.708 87.18V94.22Z" fill="currentColor" stroke-linejoin="round" stroke="white"/>
-<path id="centre/right" d="M152.916 94.22L114.812 116.22V109.18L152.916 87.18V94.22Z" fill="currentColor" stroke-linejoin="round" stroke="white"/>
-<path id="centre/top" d="M114.812 65.18L152.916 87.18L114.812 109.18L76.708 87.18L114.812 65.18Z" fill="currentColor" stroke-linejoin="round" stroke="white"/>
-<path id="aim" d="M114.812 87.18V86.1768M114.812 62.1V63.1032M114.812 66.1128V68.1192M114.812 71.1288V73.1352M114.812 76.1448V78.1512M114.812 81.1608V83.1672" stroke-linejoin="round" stroke="white"/>
-<path id="pointer/left" d="M80.5184 20.3L114.812 40.1V62.1L80.5184 20.3Z" fill="currentColor" stroke-linejoin="round" stroke="white"/>
-<path id="pointer/right" d="M149.106 20.3L114.812 40.1V62.1L149.106 20.3Z" fill="currentColor" stroke-linejoin="round" stroke="white"/>
-<path id="pointer/top" d="M114.812 0.5L149.106 20.3L114.812 40.1L80.5184 20.3L114.812 0.5Z" fill="currentColor" stroke-linejoin="round" stroke="white"/>
+<path id="base/left" d="M0.5 108.3L114.812 174.3V167.26L0.5 101.26V108.3Z" fill="currentColor" stroke-linejoin="round" stroke="var(--color-ink, white)"/>
+<path id="base/right" d="M229.124 108.3L114.812 174.3V167.26L229.124 101.26V108.3Z" fill="currentColor" stroke-linejoin="round" stroke="var(--color-ink, white)"/>
+<path id="base/top" d="M114.812 35.26L229.124 101.26L114.812 167.26L0.5 101.26L114.812 35.26Z" fill="currentColor" stroke-linejoin="round" stroke="var(--color-ink, white)"/>
+<path id="ring/left" d="M38.604 101.26L114.812 145.26V138.22L38.604 94.22V101.26Z" fill="currentColor" stroke-linejoin="round" stroke="var(--color-ink, white)"/>
+<path id="ring/right" d="M191.02 101.26L114.812 145.26V138.22L191.02 94.22V101.26Z" fill="currentColor" stroke-linejoin="round" stroke="var(--color-ink, white)"/>
+<path id="ring/top" d="M114.812 50.22L191.02 94.22L114.812 138.22L38.604 94.22L114.812 50.22Z" fill="currentColor" stroke-linejoin="round" stroke="var(--color-ink, white)"/>
+<path id="centre/left" d="M76.708 94.22L114.812 116.22V109.18L76.708 87.18V94.22Z" fill="currentColor" stroke-linejoin="round" stroke="var(--color-ink, white)"/>
+<path id="centre/right" d="M152.916 94.22L114.812 116.22V109.18L152.916 87.18V94.22Z" fill="currentColor" stroke-linejoin="round" stroke="var(--color-ink, white)"/>
+<path id="centre/top" d="M114.812 65.18L152.916 87.18L114.812 109.18L76.708 87.18L114.812 65.18Z" fill="currentColor" stroke-linejoin="round" stroke="var(--color-ink, white)"/>
+<path id="aim" d="M114.812 87.18V86.1768M114.812 62.1V63.1032M114.812 66.1128V68.1192M114.812 71.1288V73.1352M114.812 76.1448V78.1512M114.812 81.1608V83.1672" stroke-linejoin="round" stroke="var(--color-ink, white)"/>
+<path id="pointer/left" d="M80.5184 20.3L114.812 40.1V62.1L80.5184 20.3Z" fill="currentColor" stroke-linejoin="round" stroke="var(--color-ink, white)"/>
+<path id="pointer/right" d="M149.106 20.3L114.812 40.1V62.1L149.106 20.3Z" fill="currentColor" stroke-linejoin="round" stroke="var(--color-ink, white)"/>
+<path id="pointer/top" d="M114.812 0.5L149.106 20.3L114.812 40.1L80.5184 20.3L114.812 0.5Z" fill="currentColor" stroke-linejoin="round" stroke="var(--color-ink, white)"/>
 </g>
 </svg>

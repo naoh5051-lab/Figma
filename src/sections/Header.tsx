@@ -79,7 +79,7 @@ export function Header({ current }: { current?: string }) {
           style={{ "--nav": navWidth(widths) } as CSSProperties}
         >
           {/* Nền sáng hơn trang một chút và bóng đổ, để thanh nav tách khỏi nội dung chạy bên dưới */}
-          <span aria-hidden className={`absolute -inset-px bg-panel opacity-0 shadow-[0_6px_20px_rgb(0_0_0/.4)] transition-opacity group-data-compact/bar:opacity-100 ${morph}`} />
+          <span aria-hidden className={`absolute -inset-px bg-panel opacity-0 shadow-[0_6px_20px_rgb(0_0_0/.4)] light:shadow-[0_6px_20px_rgb(0_0_0/.12)] transition-opacity group-data-compact/bar:opacity-100 ${morph}`} />
           <Frame color="bg-line-soft" />
           <Logo />
           <nav
@@ -111,7 +111,7 @@ function Logo() {
         width={31.27}
         height={36}
         alt=""
-        className={`absolute top-0 left-0 origin-top-left translate-x-[11.78px] translate-y-[9px] transition-[translate,scale] group-data-compact/bar:translate-x-[9.87px] group-data-compact/bar:translate-y-[8.03px] group-data-compact/bar:scale-[.776] ${morph}`}
+        className={`line-art absolute top-0 left-0 origin-top-left translate-x-[11.78px] translate-y-[9px] transition-[translate,scale] group-data-compact/bar:translate-x-[9.87px] group-data-compact/bar:translate-y-[8.03px] group-data-compact/bar:scale-[.776] ${morph}`}
       />
       <span className="absolute top-4 left-[54px] text-[22px]/[22px] font-semibold tracking-[-.022em] whitespace-nowrap uppercase">{header.name}</span>
     </a>
@@ -150,7 +150,7 @@ function Tab({ label, href, highlight, active, width, first }: TabProps) {
         {highlight && (
           <span aria-hidden className={`absolute inset-0 bg-brand opacity-0 transition-opacity group-data-compact/bar:opacity-100 ${morph}`} />
         )}
-        <PixelFill color={highlight ? "bg-brand group-data-compact/bar:bg-white/30" : "bg-tab-hover"} />
+        <PixelFill color={highlight ? "bg-brand group-data-compact/bar:bg-white/30 light:group-data-compact/bar:bg-black/20" : "bg-tab-hover"} />
         <span
           aria-hidden
           className={`absolute inset-y-0 left-0 w-px bg-line-soft transition-opacity group-data-compact/bar:opacity-0 ${first ? "max-md:hidden" : ""} ${morph}`}

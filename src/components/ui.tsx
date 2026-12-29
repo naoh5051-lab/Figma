@@ -35,7 +35,7 @@ export function Frame({ color, bottom = true }: { color: string; bottom?: boolea
 
 /** Dấu cộng 11px ở góc khung. */
 export function Cross({ className }: { className: string }) {
-  return <img data-appear="pop" src="/images/brand/corner-cross.svg" width={11} height={11} alt="" className={`absolute ${className}`} />;
+  return <img data-appear="pop" src="/images/brand/corner-cross.svg" width={11} height={11} alt="" className={`line-art absolute ${className}`} />;
 }
 
 /** Dấu cộng trên cạnh trên của section, chỉ hiện nửa dưới. */
@@ -55,7 +55,7 @@ export function GradientRing({
 
 /** Viền sáng ở góc trên trái rồi tan dần, đè trên viền trắng mờ. */
 export const cornerGlow = (color: string, fade: string) =>
-  `linear-gradient(to bottom right, rgb(from ${color} r g b / .9) 0%, rgb(${fade} / .585) 25%, rgb(${fade} / 0) 44.3%), linear-gradient(var(--color-line), var(--color-line))`;
+  `linear-gradient(to bottom right, rgb(from ${color} r g b / .9) 0%, rgb(from ${fade} r g b / .585) 25%, rgb(from ${fade} r g b / 0) 44.3%), linear-gradient(var(--color-line), var(--color-line))`;
 
 type SectionProps = { id: string; label?: string; bottom?: boolean; split?: string; children: ReactNode };
 
@@ -103,6 +103,14 @@ export const rainbow: [string, number][] = [
   ["#767ee3", 0.8],
   ["#ff98e2", 1],
 ];
+// LIGHT MODE – dải màu đó ở bản sáng: cùng thứ tự, đậm hơn để viền 1px không chìm vào nền
+// const rainbowLight: typeof rainbow = [
+//   ["#c93f9c", 0],
+//   ["#d08a1e", 0.18],
+//   ["#0f9d96", 0.5],
+//   ["#5058c4", 0.8],
+//   ["#c93f9c", 1],
+// ];
 
 /** Chữ và mũi tên trượt đi, bản thứ hai trượt vào thế chỗ. Chỉ chạy lúc rê vào, rời chuột thì về chỗ ngay. Đặt trong phần tử có `group`. */
 export const roll =
@@ -116,8 +124,9 @@ export function Button({ href, width, children }: { href: string; width: number;
       data-appear="rise"
       className="group relative inline-flex h-11 shrink-0 items-center px-px text-[12px]/[18px] font-semibold tracking-[.03em] whitespace-nowrap text-title uppercase transition-[scale] duration-250 ease-[cubic-bezier(.2,.8,.2,1)] active:scale-97 motion-reduce:transition-none"
     >
-      <GradientRing background={angularGradient(width, 44, rainbow)} />
-      <RimLight stops={rainbow} />
+      <GradientRing background={angularGradient(width, 44, rainbow)} className="inset-0 light:hidden" />
+      {/* LIGHT MODE <GradientRing background={angularGradient(width, 44, rainbowLight)} className="inset-0 hidden light:block" /> */}
+      <RimLight stops={rainbow} /* LIGHT MODE lightStops={rainbowLight} */ />
       <span className="px-[18px]">{children}</span>
       <span className="flex h-full items-center overflow-hidden border-l border-line px-[15px]">
         <span className={`${roll} group-hover:translate-x-7`}>

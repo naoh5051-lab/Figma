@@ -48,7 +48,7 @@ export const philosophy = {
       text: "Every design choice needs **a clear reason**. I put users first while balancing business goals and technical limits to build **results that scale**.",
       image: { src: "/images/philosophy/intent.svg#icon/intent", color: "/images/philosophy/intent-color.svg", width: 229.624, height: 174.8 },
       color: "var(--color-blue)",
-      fade: "118 126 227",
+      fade: "var(--color-brand)",
     },
     {
       tag: "ROOT",
@@ -57,7 +57,7 @@ export const philosophy = {
       text: "I start from the **root cause**, not the interface. A good design fixes the **real problem** underneath, not just how things look on screen.",
       image: { src: "/images/philosophy/root.svg#icon/root", color: "/images/philosophy/root-color.svg", width: 229.624, height: 196.36 },
       color: "var(--color-cyan)",
-      fade: "255 152 226",
+      fade: "var(--color-pink)",
     },
     {
       tag: "EVOLVING",
@@ -66,7 +66,7 @@ export const philosophy = {
       text: "I stay open and **keep learning**. I keep sharpening my process and mindset to find the **smartest way** to reach the goal.",
       image: { src: "/images/philosophy/evolving.svg#icon/evolving", color: "/images/philosophy/evolving-color.svg", width: 229.624, height: 196.36 },
       color: "var(--color-yellow)",
-      fade: "255 46 126",
+      fade: "#ff2e7e",
     },
   ],
 };

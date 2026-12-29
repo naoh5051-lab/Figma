@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
 import { Reveal, RevealName } from "../components/reveal";
+// LIGHT MODE
+// import { ThemeSwitch } from "../components/theme";
 import { Frame, Line, Link } from "../components/ui";
 import { footer } from "../content";
 
 /* 144px trên cùng của hình lưới chỉ có các đường dọc */
-const moreLines = "absolute inset-x-0 hidden h-36 bg-[url(/images/brand/name-grid.svg)] bg-[length:100%_auto] full:block";
+const moreLines = "line-art absolute inset-x-0 hidden h-36 bg-[url(/images/brand/name-grid.svg)] bg-[length:100%_auto] full:block";
 
 export function Footer() {
   return (
@@ -35,14 +37,14 @@ export function Footer() {
               </Cell>
             ))}
             <Cell className="flex items-center justify-center sm:max-xl:col-span-3">
-              <img data-appear="rise" src="/images/brand/monogram-footer.svg" width={118.125} height={135.999} alt="" />
+              <img data-appear="rise" src="/images/brand/monogram-footer.svg" width={118.125} height={135.999} alt="" className="line-art" />
             </Cell>
           </div>
 
           <div className="relative -mx-px full:flex full:min-h-0 full:flex-1 full:items-center full:overflow-hidden">
             <div className="relative w-full shrink-0">
               <div data-appear="fade">
-                <img src="/images/brand/name-grid.svg" width={1416} height={452} alt="" className="h-auto w-full" />
+                <img src="/images/brand/name-grid.svg" width={1416} height={452} alt="" className="line-art h-auto w-full" />
                 {/* Ô chứa tên cao hơn hình thì nối dài các đường dọc lên trên và xuống dưới */}
                 <span aria-hidden className={`bottom-full ${moreLines}`} />
                 <span aria-hidden className={`top-full ${moreLines}`} />
@@ -59,6 +61,15 @@ export function Footer() {
             <a href="#top" className="text-body">
               <Reveal>{footer.backToTop}</Reveal>
             </a>
+            {/* LIGHT MODE – công tắc sáng / tối. Khi mở khối này thì xoá thẻ <a> "Back to top" ngay phía trên.
+                Điện thoại: "Back to top" giữ chỗ bên trái, công tắc nằm bên phải
+            <div className="flex items-center gap-8 max-sm:w-full max-sm:flex-row-reverse max-sm:justify-between">
+              <ThemeSwitch />
+              <a href="#top" className="text-body">
+                <Reveal>{footer.backToTop}</Reveal>
+              </a>
+            </div>
+            */}
           </div>
         </div>
       </div>

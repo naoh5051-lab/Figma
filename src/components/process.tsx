@@ -218,16 +218,16 @@ const floor = Array.from({ length: FLOOR.lines * 2 + 1 }, (_, i) => (i - FLOOR.l
 
 /* ---------- Màu: cả hình là nét xám trên nền tối, mỗi bước chỉ nhấn đúng một thứ quan trọng ---------- */
 
-const LINE = "#9c9b9e"; // viền các khối
-const ARROW_LINE = "#ecebf0"; // mũi tên
+const LINE = "var(--color-drawing)"; // viền các khối
+const ARROW_LINE = "var(--color-drawing-strong)"; // mũi tên
 const INK = "#0a0715"; // viền của khối được nhấn
-const REST = [140, 140, 143]; // màu số bậc khi chưa tới lượt, bằng màu chữ phụ
+const REST = "var(--color-sub)"; // màu số bậc khi chưa tới lượt, bằng màu chữ phụ
 /* Khối nhấn: mặt trái, phải, trên. Mặt bên giữ độ rực và ngả sang tông lân cận như ba hình ở Philosophy, không pha đen cho khỏi xỉn */
 const BRAND = ["#767ee3", "#4f55c9", "#9ea5ff"]; // 01: khối gốc rễ
 const CYAN = ["#46e3dd", "#22aec2", "#79fff7"]; // 02: tấm giải pháp
 const YELLOW = ["#ffab52", "#f0823e", "#ffc876"]; // 03: cột kết quả
 const DARK = ["var(--color-bg)", "var(--color-bg)", "var(--color-panel)"]; // mọi khối còn lại
-const NUMBERS = [BRAND[0], CYAN[2], YELLOW[2]]; // số bậc trùng màu với ô vuông của bước ở danh sách bên phải
+const NUMBERS = ["var(--color-brand)", "var(--color-cyan)", "var(--color-yellow)"]; // số bậc trùng màu với ô vuông của bước ở danh sách bên phải
 
 const channels = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const blend = (a: number[], b: number[], k: number) => `rgb(${a.map((v, i) => Math.round(mix(v, b[i], k))).join(" ")})`;
@@ -265,8 +265,8 @@ const defs = (
     </filter>
     {/* Sàn rõ ở giữa, mờ dần rồi tắt hẳn trước khi chạm viền ô */}
     <radialGradient id="floor-fade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(266 320) scale(393 287)">
-      <stop offset=".4" stopColor="#fff" stopOpacity={FLOOR.opacity} />
-      <stop offset="1" stopColor="#fff" stopOpacity="0" />
+      <stop offset=".4" stopColor="var(--color-ink)" stopOpacity={FLOOR.opacity} />
+      <stop offset="1" stopColor="var(--color-ink)" stopOpacity="0" />
     </radialGradient>
     {/* Khối đang ở dưới lòng đất thì chỉ thấy phần lọt trong miệng hố */}
     <clipPath id="above-ground">
@@ -296,10 +296,10 @@ const drawing: ReactNode = (
 
     <g data-part="objects">
       <g data-part="slot" strokeDasharray="3.6 3.6">
-        <path d={footprint(PANEL.x, PANEL.y, PANEL.w, PANEL.d, GROUND2)} stroke={CYAN[2]} />
+        <path d={footprint(PANEL.x, PANEL.y, PANEL.w, PANEL.d, GROUND2)} stroke={NUMBERS[1]} />
         <path d={footprint(PLACE[0] - half, PLACE[1] - half, CUBE, CUBE, GROUND2)} strokeOpacity=".6" />
       </g>
-      <path data-part="drop" d={lifted(PANEL, GROUND2)} stroke={CYAN[2]} strokeWidth="1.125" strokeDasharray="1.8 2.7" />
+      <path data-part="drop" d={lifted(PANEL, GROUND2)} stroke={NUMBERS[1]} strokeWidth="1.125" strokeDasharray="1.8 2.7" />
       <Cuboid part="panel" box={PANEL} colors={CYAN} />
       <Cuboid part="part" box={PART} />
 
@@ -314,7 +314,7 @@ const drawing: ReactNode = (
           strokeWidth=".9"
         />
       </g>
-      <path data-part="lift" stroke={BRAND[0]} strokeWidth="1.125" strokeDasharray="1.8 2.7" />
+      <path data-part="lift" stroke={NUMBERS[0]} strokeWidth="1.125" strokeDasharray="1.8 2.7" />
 
       {/* Vệt sáng: quầng tím nhoè, lõi sáng ở giữa; mờ dần về phía đuôi */}
       <g data-part="trail">
@@ -371,7 +371,7 @@ export function ProcessDrawing({ onProgress }: { onProgress: (progress: Progress
       const visible = 1 - smooth(during(t, s.fade));
       show("objects", visible);
       const lights = [s.light1, s.light2, s.light3].map((range) => Math.min(during(t, range), visible));
-      lights.forEach((k, i) => (parts[`number-${i}`].style.fill = blend(REST, channels(NUMBERS[i]), smooth(k))));
+      lights.forEach((k, i) => (parts[`number-${i}`].style.fill = `color-mix(in srgb, ${NUMBERS[i]} ${flat(smooth(k) * 100)}%, ${REST})`));
 
       // Khối gốc rễ: còn ở dưới lòng đất thì chỉ thấy phần lọt trong miệng hố, tới bậc 3 thì cao dần lên
       const [x, y, z] = cubeAt(t);

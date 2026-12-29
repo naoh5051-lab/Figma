@@ -1,4 +1,6 @@
 import { useEffect, useRef } from "react";
+// LIGHT MODE
+// import { isLight } from "./theme";
 
 /*
  * Vệt sáng trên viền nút, trượt theo con trỏ khi rê chuột vào.
@@ -8,6 +10,8 @@ import { useEffect, useRef } from "react";
 
 const LIGHT = {
   color: [1, 1, 1], // trắng
+  // LIGHT MODE
+  // colorOnLight: [0.094, 0.086, 0.125], // bản sáng: vệt trắng sẽ chìm vào nền, nên dùng màu chữ đậm nhất
   strength: 0.65, // độ sáng chung của cả vệt lẫn quầng
   opposite: 0.45, // độ sáng của vệt phụ ở phía đối diện
   length: 10 / 360, // phần sáng nhất của vệt, tính theo vòng viền
@@ -160,7 +164,7 @@ function createProgram(gl: WebGL2RenderingContext) {
 }
 
 /** Bắt đầu vẽ ánh sáng lên canvas theo viền của nút. Trả về hàm dừng. */
-function startLight(canvas: HTMLCanvasElement, button: HTMLElement, stops: Stops) {
+function startLight(canvas: HTMLCanvasElement, button: HTMLElement, stops: Stops /* LIGHT MODE , lightStops: Stops */) {
   const gl = canvas.getContext("webgl2", { antialias: false, depth: false, stencil: false });
   const program = gl && createProgram(gl);
   if (!gl || !program) return;
@@ -176,8 +180,6 @@ function startLight(canvas: HTMLCanvasElement, button: HTMLElement, stops: Stops
   gl.uniform1f(uniform("uBack"), LIGHT.opposite);
   gl.uniform1f(uniform("uThickness"), LIGHT.thickness);
   gl.uniform3f(uniform("uGlow"), LIGHT.halo, LIGHT.spread, LIGHT.inner);
-  gl.uniform3fv(uniform("uLight"), LIGHT.color);
-  gl.uniform3fv(uniform("uColors"), stops.slice(0, 4).flatMap(([hex]) => rgb(hex)));
   gl.uniform3fv(uniform("uStops"), stops.slice(1, 4).map(([, position]) => position));
   const at = {
     canvas: uniform("uCanvas"),
@@ -187,6 +189,19 @@ function startLight(canvas: HTMLCanvasElement, button: HTMLElement, stops: Stops
     entry: uniform("uEntry"),
     intensity: uniform("uIntensity"),
     window: uniform("uWindow"),
+    light: uniform("uLight"),
+    colors: uniform("uColors"),
+  };
+  const pickColors = () => {
+    let color = LIGHT.color;
+    let colors = stops;
+    // LIGHT MODE
+    // if (isLight()) {
+    //   color = LIGHT.colorOnLight;
+    //   colors = lightStops;
+    // }
+    gl.uniform3fv(at.light, color);
+    gl.uniform3fv(at.colors, colors.slice(0, 4).flatMap(([hex]) => rgb(hex)));
   };
 
   let ratio = 1; // một px của trang bằng mấy điểm ảnh trên màn hình
@@ -256,6 +271,7 @@ function startLight(canvas: HTMLCanvasElement, button: HTMLElement, stops: Stops
     "pointerenter",
     (e) => {
       hovered = true;
+      pickColors();
       follow(e);
       if (!level) spot = target; // hiện ra ngay chỗ con trỏ đi vào, không trượt từ chỗ cũ tới
     },
@@ -307,9 +323,9 @@ function startLight(canvas: HTMLCanvasElement, button: HTMLElement, stops: Stops
 }
 
 /** Lớp ánh sáng trên viền, hiện khi rê chuột vào nút. Đặt trực tiếp trong nút có `relative`, ngay sau viền. */
-export function RimLight({ stops }: { stops: Stops }) {
+export function RimLight({ stops /* LIGHT MODE , lightStops */ }: { stops: Stops /* LIGHT MODE ; lightStops: Stops */ }) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  useEffect(() => startLight(canvas.current!, canvas.current!.parentElement!, stops), [stops]);
+  useEffect(() => startLight(canvas.current!, canvas.current!.parentElement!, stops /* LIGHT MODE , lightStops */), [stops /* LIGHT MODE , lightStops */]);
   return (
     <canvas
       ref={canvas}

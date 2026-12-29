@@ -41,7 +41,7 @@ export function Hero() {
             width={1294.22}
             height={1294.22}
             alt=""
-            className="absolute top-[-351.11px] left-[72.89px]"
+            className="line-art absolute top-[-351.11px] left-[72.89px]"
           />
           <Character />
           <Planet src="/images/hero/planet-blue.svg" size={18} angle={192} start={33.6} startTall={46.35} />
@@ -93,7 +93,7 @@ export function Hero() {
         width={1440}
         height={812}
         alt=""
-        className="pointer-events-none absolute -top-px -left-[13px] h-[calc(100%+2px)] w-[calc(100%+26px)]"
+        className="line-art pointer-events-none absolute -top-px -left-[13px] h-[calc(100%+2px)] w-[calc(100%+26px)]"
       />
     </Section>
   );
@@ -116,15 +116,15 @@ function Glow() {
   );
 }
 
-/** Nhân vật đứng sau khung màn hình. */
+/** Nhân vật đứng sau khung màn hình. Khung màn hình là hình minh hoạ nên luôn tối, bản sáng cũng vậy; riêng bóng dưới khung nhẹ đi trên nền sáng. */
 function Character() {
   return (
     <div data-appear="rise" className="absolute top-[218px] left-[443.88px] h-[293.28px] w-[552.24px]">
-      <div className="absolute top-[265.2px] left-[35.88px] h-[34.32px] w-[480.48px] bg-black blur-[22.62px]" />
+      <div className="absolute top-[265.2px] left-[35.88px] h-[34.32px] w-[480.48px] bg-black blur-[22.62px] light:opacity-22" />
       <div className="absolute top-[279.24px] left-[40.56px] h-[14.04px] w-[471.12px] rounded-b-[15.6px] bg-[#262639] opacity-50" />
       <div className="absolute top-[265.2px] left-[17.16px] h-[14.04px] w-[517.92px] rounded-b-[15.6px] bg-[#262639]" />
 
-      <div className="absolute top-0 left-0 h-[265.2px] w-[552.24px] overflow-hidden rounded-[14px]">
+      <div className="absolute top-0 left-0 h-[265.2px] w-[552.24px] overflow-hidden rounded-[14px] light:bg-[#181620]">
         <div
           className="absolute top-[14.04px] left-0 h-[251.16px] w-[552.24px] overflow-hidden rounded-b-[9.36px]"
           style={{
@@ -154,7 +154,7 @@ function Character() {
         <span className="relative size-[15.6px] animate-spin motion-reduce:animate-none">
           <GradientRing background={loadingRing} width={2} className="inset-0 rounded-full" />
         </span>
-        <p className="text-[14.04px]/[24.96px] whitespace-nowrap text-title">
+        <p className="text-[14.04px]/[24.96px] whitespace-nowrap text-[#e7e6ea]">
           <Typing words={hero.prompts} />
         </p>
       </div>

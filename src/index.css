@@ -11,6 +11,10 @@
 /* Màn hình đủ rộng và cao: mỗi section vừa đúng một màn hình. */
 @custom-variant full (@media (width >= 80rem) and (height >= 700px));
 
+/* LIGHT MODE – bật các class "light:…", xem components/theme.tsx
+@custom-variant light (:root[data-theme="light"] &);
+*/
+
 /* Màu và font theo guidelines/colors.md, guidelines/typography.md */
 @theme {
   --color-bg: #181620; /* nền trang */
@@ -34,9 +38,50 @@
   --color-cyan: #79fff7; /* teal: bước 02, thẻ Root, số của Viettel Tammi */
   --color-yellow: #ffc876; /* bước 03, thẻ Evolving, số của Learn Through Video */
   --color-blue: #33ceff; /* chỉ thẻ Intent */
+  --color-pink: #ff98e2; /* chỉ trong viền chuyển màu */
+
+  /* Hình minh hoạ */
+  --color-ink: #ffffff; /* nét vẽ ở Philosophy, lưới nền */
+  --color-drawing: #9c9b9e; /* viền khối ở How I Work */
+  --color-drawing-strong: #ecebf0; /* mũi tên ở How I Work */
 
   --font-sans: "Sora", "Arrows", sans-serif; /* cả trang một font: tiêu đề và nút SemiBold, còn lại Regular */
 }
+
+/* LIGHT MODE – cùng tên màu, chỉ đổi mã. Màu nhấn đậm hơn bản tối để đọc được trên nền sáng
+:root[data-theme="light"] {
+  --color-bg: #f3f2f8;
+  --color-panel: #e9e7f2;
+  --color-raised: #dedbea;
+  --color-card-hover: #eae8f3;
+  --color-tab: #dcd9ea;
+  --color-tab-hover: #cbc7e0;
+
+  --color-title: #181620;
+  --color-body: #55535c;
+  --color-sub: #65636d;
+
+  --color-line-soft: #1816201a;
+  --color-line: #1816201f;
+  --color-line-strong: #18162024;
+
+  --color-brand: #5058c4;
+  --color-cyan: #08716c;
+  --color-yellow: #935600;
+  --color-blue: #0077a3;
+  --color-pink: #c93f9c;
+
+  --color-ink: #181620;
+  --color-drawing: #65636d;
+  --color-drawing-strong: #181620;
+}
+*/
+
+/* LIGHT MODE – lúc đổi sáng / tối thì mọi phần đổi màu ngay, cùng một lúc
+:root[data-switching] * {
+  transition: none !important;
+}
+*/
 
 @layer base {
   /* Con trỏ mũi tên tím viền trắng, dùng cho cả trang. "1 1" là vị trí đầu mũi tên trong ảnh 32×32 */
@@ -53,6 +98,20 @@
     color: var(--color-title);
     -webkit-font-smoothing: antialiased;
   }
+  /* Bôi đen: nền màu brand, chữ màu title */
+  ::selection {
+    background: var(--color-brand);
+    color: var(--color-title);
+  }
+  /* Ảnh thì không tô, nếu không trình duyệt phủ một lớp xanh gắt lên ảnh và lên cả chữ nằm dưới */
+  :is(img, canvas)::selection {
+    background: transparent;
+  }
+  /* iPhone: nhấn giữ link, ảnh không hiện bảng "Copy", "Save to Photos" (các cách chép khác chặn ở components/no-copy.ts) */
+  a,
+  img {
+    -webkit-touch-callout: none;
+  }
   /* Giữ đúng kích thước gốc của hình xuất từ Figma */
   img {
     max-width: none;
@@ -66,6 +125,14 @@
   }
 }
 
+/* LIGHT MODE – ảnh nét trắng, xám sáng vẽ cho nền tối thì đảo thành nét đậm, độ mờ giữ nguyên
+@utility line-art {
+  :root[data-theme="light"] & {
+    filter: invert(1) hue-rotate(180deg);
+  }
+}
+
+*/
 /* Viền chuyển màu: chỉ giữ phần viền, khoét rỗng bên trong */
 @utility gradient-ring {
   position: absolute;

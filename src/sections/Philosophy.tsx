@@ -32,7 +32,7 @@ function DrawnGrid() {
         return (
           <span
             key={i}
-            className={`absolute bg-white/[.045] [transition:scale_0s_.2s] group-hover:scale-100 group-hover:[transition:scale_.9s_cubic-bezier(.33,1,.68,1)_var(--delay)] motion-reduce:[transition:none]! ${row ? "inset-x-0 h-px scale-x-0" : "inset-y-0 w-px scale-y-0"}`}
+            className={`absolute bg-ink/[.045] [transition:scale_0s_.2s] group-hover:scale-100 group-hover:[transition:scale_.9s_cubic-bezier(.33,1,.68,1)_var(--delay)] motion-reduce:[transition:none]! ${row ? "inset-x-0 h-px scale-x-0" : "inset-y-0 w-px scale-y-0"}`}
             style={
               {
                 [row ? "top" : "left"]: offset,
