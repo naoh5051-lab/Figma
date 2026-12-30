@@ -2,23 +2,10 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { reducedMotion } from "../components/appear";
 import { angularGradient } from "../components/conic";
 import { Head } from "../components/head";
+import { monitorRing, screenShade } from "../components/monitor";
 import { Reveal } from "../components/reveal";
 import { Button, GradientRing, Line, rainbow, Section, TopCross } from "../components/ui";
 import { hero } from "../content";
-
-/* Viền màn hình phía sau nhân vật */
-const screenRing = angularGradient(
-  552.24,
-  265.2,
-  [
-    ["#ff98e2", 0],
-    ["#ffc876", 0.099],
-    ["#79fff7", 0.427],
-    ["#767ee3", 0.719],
-    ["#ff98e2", 1],
-  ],
-  0.25,
-);
 
 /* Vòng loading: cùng dải màu với nút chính */
 const loadingRing = angularGradient(1, 1, rainbow);
@@ -116,30 +103,27 @@ function Glow() {
   );
 }
 
-/** Nhân vật đứng sau khung màn hình. Khung màn hình là hình minh hoạ nên luôn tối, bản sáng cũng vậy; riêng bóng dưới khung nhẹ đi trên nền sáng. */
+/** Nhân vật đứng sau khung màn hình. data-intro đánh dấu các phần để preloader cho hiện lần lượt, xem src/preloader. Khung màn hình là hình minh hoạ nên luôn tối, bản sáng cũng vậy; riêng bóng dưới khung nhẹ đi trên nền sáng. */
 function Character() {
   return (
-    <div data-appear="rise" className="absolute top-[218px] left-[443.88px] h-[293.28px] w-[552.24px]">
-      <div className="absolute top-[265.2px] left-[35.88px] h-[34.32px] w-[480.48px] bg-black blur-[22.62px] light:opacity-22" />
-      <div className="absolute top-[279.24px] left-[40.56px] h-[14.04px] w-[471.12px] rounded-b-[15.6px] bg-[#262639] opacity-50" />
-      <div className="absolute top-[265.2px] left-[17.16px] h-[14.04px] w-[517.92px] rounded-b-[15.6px] bg-[#262639]" />
+    <div data-intro="character" data-appear="rise" className="absolute top-[218px] left-[443.88px] h-[293.28px] w-[552.24px]">
+      <div data-intro="stand" className="absolute top-[265.2px] left-[35.88px] h-[34.32px] w-[480.48px] bg-black blur-[22.62px] light:opacity-22" />
+      <div data-intro="stand" className="absolute top-[279.24px] left-[40.56px] h-[14.04px] w-[471.12px] rounded-b-[15.6px] bg-[#262639] opacity-50" />
+      <div data-intro="stand" className="absolute top-[265.2px] left-[17.16px] h-[14.04px] w-[517.92px] rounded-b-[15.6px] bg-[#262639]" />
 
       <div className="absolute top-0 left-0 h-[265.2px] w-[552.24px] overflow-hidden rounded-[14px] light:bg-[#181620]">
         <div
           className="absolute top-[14.04px] left-0 h-[251.16px] w-[552.24px] overflow-hidden rounded-b-[9.36px]"
-          style={{
-            backgroundImage:
-              "linear-gradient(180deg, rgba(12,20,40,0) 30%, rgba(12,20,40,.55) 100%), linear-gradient(90deg, #10192e 0%, #1a1e36 12%, #211f38 35%, #2c2540 66%, #382d47 84%, #25253d 100%)",
-          }}
+          style={{ backgroundImage: screenShade }}
         >
-          <img src="/images/hero/backlight.svg" width={592.8} height={446.159} alt="" className="absolute top-[-195px] left-[-20.28px]" />
+          <img data-intro="backlight" src="/images/hero/backlight.svg" width={592.8} height={446.159} alt="" className="absolute top-[-195px] left-[-20.28px]" />
         </div>
         <div className="absolute top-0 left-0 h-[14.04px] w-[552.24px] rounded-t-[9.36px] bg-white/20 backdrop-blur-[6.24px]" />
       </div>
-      <GradientRing background={screenRing} width={2} className="-top-0.5 -left-0.5 h-[269.2px] w-[556.24px] rounded-2xl" />
+      <GradientRing data-intro="ring" background={monitorRing} width={2} className="-top-0.5 -left-0.5 h-[269.2px] w-[556.24px] rounded-2xl" />
 
       <div className="absolute top-[-177.84px] left-0 h-[443.04px] w-[552.24px] overflow-hidden rounded-b-[12px]">
-        <div className="absolute top-[3.9px] left-[77.22px] h-[792.66px] w-[405.6px]">
+        <div data-intro="figure" className="absolute top-[3.9px] left-[77.22px] h-[792.66px] w-[405.6px]">
           <img src="/images/hero/01-body.png" alt="" className="absolute inset-0 size-full object-cover" />
           <Head />
         </div>
@@ -147,6 +131,7 @@ function Character() {
       </div>
 
       <div
+        data-intro="prompt"
         data-appear="fade"
         data-after="0.4"
         className="absolute top-[212.16px] left-[127.92px] flex h-[37.44px] w-[296.4px] items-center gap-[10.92px] rounded-[18.72px] bg-[#0e0c17d9] px-[17.16px] backdrop-blur-[1.56px]"
