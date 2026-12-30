@@ -46,6 +46,7 @@
   --color-drawing-strong: #ecebf0; /* mũi tên ở How I Work */
 
   --font-sans: "Sora", "Arrows", sans-serif; /* cả trang một font: tiêu đề và nút SemiBold, còn lại Regular */
+  --font-vi: "Be Vietnam Pro", "Arrows", sans-serif; /* chữ tiếng Việt ở trang 404, vì Sora thiếu dấu. Font tải ở 404.html */
 }
 
 /* LIGHT MODE – cùng tên màu, chỉ đổi mã. Màu nhấn đậm hơn bản tối để đọc được trên nền sáng

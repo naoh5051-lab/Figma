@@ -66,8 +66,8 @@ export function HeaderSpace() {
   return <div id="top" className="h-[124px] shrink-0 scroll-mt-3 md:h-[68px] full:h-14" />;
 }
 
-/** Ở đầu trang là thanh ngang hết khung; cuộn xuống thì thu lại thành thanh nav nhỏ ở giữa mép trên. current: tên tab của trang đang mở. */
-export function Header({ current }: { current?: string }) {
+/** Ở đầu trang là thanh ngang hết khung; cuộn xuống thì thu lại thành thanh nav nhỏ ở giữa mép trên. current: tên tab của trang đang mở. noFooter: trang không có chân trang, nên Contact me dẫn về chân trang của trang chủ. */
+export function Header({ current, noFooter }: { current?: string; noFooter?: boolean }) {
   const compact = useScrolled();
   const [nav, widths] = useLabelWidths();
   return (
@@ -88,7 +88,7 @@ export function Header({ current }: { current?: string }) {
           >
             <span aria-hidden className={`absolute inset-x-0 -top-px h-px bg-line-soft transition-opacity group-data-compact/bar:opacity-0 md:hidden ${morph}`} />
             {header.tabs.map((tab, i) => (
-              <Tab key={tab.label} {...tab} active={tab.label === current} width={widths[i]} first={i === 0} />
+              <Tab key={tab.label} {...tab} href={noFooter && tab.href.startsWith("#") ? `/${tab.href}` : tab.href} active={tab.label === current} width={widths[i]} first={i === 0} />
             ))}
           </nav>
         </div>

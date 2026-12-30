@@ -1,13 +1,13 @@
 import type { ComponentProps, CSSProperties, ReactNode } from "react";
+import { links } from "../content";
 import { angularGradient } from "./conic";
 import { Reveal } from "./reveal";
 import { RimLight } from "./rim-light";
 
-/** Link; chưa có đường dẫn thì vẫn hiện nhưng bấm không đi đâu. */
+/** Link; chưa có đường dẫn thì dẫn tới trang "đang phát triển". */
 export function Link({ href, ...props }: ComponentProps<"a">) {
-  if (!href) return <a aria-disabled="true" {...props} />;
-  const outside = href.startsWith("http") && { target: "_blank", rel: "noreferrer" }; // trang ngoài mở ở tab mới
-  return <a href={href} {...outside} {...props} />;
+  const outside = href?.startsWith("http") && { target: "_blank", rel: "noreferrer" }; // trang ngoài mở ở tab mới
+  return <a href={href || links.notReady} {...outside} {...props} />;
 }
 
 /** Đường kẻ 1px, tự chạy ra khi cuộn tới: ngang (x) từ trái sang phải, dọc (y) từ trên xuống. */

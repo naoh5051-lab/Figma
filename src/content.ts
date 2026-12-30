@@ -1,12 +1,13 @@
 /**
  * Toàn bộ chữ và đường dẫn trên trang. Sửa nội dung ở đây.
  * - Chữ muốn in đậm: đặt giữa hai dấu sao, vd "a **clear reason**".
- * - href để trống ("") = chưa có đường dẫn, bấm vào chưa đi đâu.
+ * - href để trống ("") = chưa có đường dẫn, bấm vào thì tới trang "đang phát triển" (notFound ở cuối file).
  * - href bắt đầu bằng "/#" = một phần của trang chủ, "#" = một phần của trang đang mở.
  * Nội dung các trang case nằm trong src/work/.
  */
 
 export const links = {
+  notReady: "/404.html", // nơi mọi nút chưa có đường dẫn dẫn tới
   projectPage: "", // trang Project riêng, dùng cho tab Project trên thanh menu
   downloadCv: "",
   viewMoreProjects: "",
@@ -173,4 +174,11 @@ export const footer = {
   ],
   copyright: "©2026 Hoan Nguyen Phuong. All rights reserved.",
   backToTop: "Back to top ↑",
+};
+
+/** Trang "đang phát triển", hiện khi bấm vào nút chưa có đường dẫn. */
+export const notFound = {
+  title: "Trang này đang trong quá trình phát triển",
+  text: "Quay lại lúc khác nhé con vợ",
+  cta: { label: "Quay về trang chủ", href: "/#top" },
 };
