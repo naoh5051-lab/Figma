@@ -10,14 +10,13 @@ export function NotFound() {
   useAppear();
   return (
     <div className="overflow-x-clip">
-      <Header noFooter />
+      <Header />
       <main className="mx-auto max-w-[1440px] px-3">
         <Screen className="full:h-[calc(100svh-12px)] full:pt-3">
           <HeaderSpace />
           <Section id="not-found">
             <Scene />
-            {/* Sora thiếu dấu tiếng Việt nên phần chữ ở đây dùng font-vi */}
-            <div className="relative grid border-t border-transparent font-vi lg:min-h-40 lg:grid-cols-[1062fr_354fr]">
+            <div className="relative grid border-t border-transparent lg:min-h-40 lg:grid-cols-[1062fr_354fr]">
               <Line dir="x" className="inset-x-0 -top-px bg-line-strong" />
               <div className="flex flex-col justify-center gap-2.5 px-[27px] pt-7 pb-6 lg:py-5">
                 <h1 className="text-[clamp(24px,7.2vw,40px)]/[1.25] font-semibold tracking-[-.025em] text-balance">
@@ -29,7 +28,7 @@ export function NotFound() {
               </div>
               <div className="relative flex items-center px-[27px] pb-8 lg:justify-center lg:pb-0">
                 <Line dir="y" className="inset-y-0 left-0 bg-line-strong max-lg:hidden" />
-                <Button href={notFound.cta.href} width={215}>
+                <Button href={notFound.cta.href} width={178}>
                   {notFound.cta.label}
                 </Button>
               </div>

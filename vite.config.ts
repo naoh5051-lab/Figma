@@ -7,7 +7,7 @@ export default defineConfig({
   build: {
     rolldownOptions: {
       /* Mỗi trang một file HTML. Thêm trang case mới thì thêm một dòng ở đây */
-      input: ["index.html", "404.html", "work/heyjapan/index.html", "work/learn-through-video/index.html"],
+      input: ["index.html", "404.html", "projects/index.html", "work/heyjapan/index.html", "work/learn-through-video/index.html", "work/unichat/index.html"],
     },
   },
 });

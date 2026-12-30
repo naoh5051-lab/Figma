@@ -8,11 +8,13 @@
 Góc vuông, viền mảnh 1px, không đổ bóng (trừ thanh nav thu gọn). Điểm nhấn là viền chuyển màu.
 
 ## Thông số chi tiết
+- **Phản hồi khi tương tác**: nút chính và link có mũi tên đều phải có đủ hai trạng thái *rê chuột vào* và *khi bấm*. Khi bấm thì lún xuống trong 0,25 giây, thả ra thì về chỗ cùng nhịp (Hoàn yêu cầu 30/12/2026).
 - **Nút chính** (Download CV, View more projects): cao 44, góc vuông, viền 1px nhiều màu hồng → vàng → cyan → brand xoay quanh nút; ô mũi tên bên phải ngăn bằng một vạch mờ; đệm ngang 18 và 15.
   - *Rê chuột vào*: viền giữ nguyên, thêm một vệt trắng 1px nằm trên viền và quầng nhẹ cùng màu với đoạn viền đó. Vệt trượt theo con trỏ, con trỏ dừng thì vệt dừng, không tự chạy. Phía đối diện có vệt phụ mờ hơn. Hiện dần 0,4 giây, rời chuột thì tắt dần 0,6 giây. Mũi tên trượt ra mép phải của ô, mũi tên mới đi vào từ phía vạch ngăn, một lượt 0,25 giây như mọi mũi tên khác trên trang. Chữ đứng yên, không gạch chân.
   - *Khi bấm*: vệt loé sáng, nút thu còn 97%.
 - **Link có mũi tên** (View case trong thẻ dự án, All projects ở trang case): không viền, gạch chân 1px cách chữ 4px, mũi tên đứng riêng cách 8px. Link quay về thì mũi tên đứng trước chữ và chỉ sang trái.
   - *Rê chuột vào*: gạch chân rút hết về bên phải rồi chạy lại từ trái sang phải, cả lượt 0,5 giây. Mũi tên trượt ra theo hướng nó chỉ, mũi tên mới trượt vào thế chỗ, 0,25 giây, cùng nhịp với Contact me trên menu. Màu giữ nguyên.
+  - *Khi bấm*: chữ, gạch chân và mũi tên cùng thu còn 94%. Link nhỏ hơn nút nên thu nhiều hơn, để mắt thấy lún ngang nút chính. Không loé sáng.
   - Chạy một lượt mỗi lần rê vào, rời chuột thì về chỗ ngay. Rê vào thẻ mà chưa tới link thì link đứng yên.
 - **Thẻ Philosophy**: 472×504, viền trắng 12% cộng viền màu sáng ở góc trên trái rồi tan dần; ô vuông màu 8px trước nhãn; vạch đứt 4–4 chia ba phần.
 - **Thẻ dự án**: ảnh 432×212 → tiêu đề → số (nhãn nằm dưới số) + "View case" cùng hàng với số. Không có số thì bỏ trống, không chế số.
@@ -31,4 +33,4 @@ Góc vuông, viền mảnh 1px, không đổ bóng (trừ thanh nav thu gọn). 
 ## Áp dụng trong code
 `Button`, `CaseLink`, `GradientRing` trong `src/components/ui.tsx`. Ánh sáng của nút chính: `RimLight` trong `src/components/rim-light.tsx`, độ sáng và tốc độ chỉnh ở `LIGHT` và `MOTION` đầu file.
 
-Link có mũi tên: ghép `Underlined` và `LinkArrow` (cùng file `ui.tsx`) trong link có class `group`, dùng ở `CaseLink` và `src/work/BackLink.tsx`. Nhịp gạch chân: `underline-redraw` trong `src/index.css`.
+Link có mũi tên: đặt `ArrowText` (cùng file `ui.tsx`) trong link có class `group`, dùng ở `CaseLink` và `src/work/BackLink.tsx`. Nhịp gạch chân: `underline-redraw` trong `src/index.css`. Nhịp lún khi bấm: `press` trong `ui.tsx`, chung cho nút chính và link.

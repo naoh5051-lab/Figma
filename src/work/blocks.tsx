@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Marked } from "../components/reveal";
 import { Link } from "../components/ui";
 import { DoubleDiamond, LifeCycle, Trends } from "./figures";
@@ -53,14 +53,19 @@ function lineColors(from = "var(--color-line)", to = "var(--color-line)") {
   return { "--line": `linear-gradient(${from}, ${to})`, "--line-x": `linear-gradient(90deg, ${from}, ${to})` } as CSSProperties;
 }
 
-const Images = ({ shots, max }: Of<"images">) => (
-  <Wide className="bg-panel px-[27px] py-8 lg:py-12">
-    <div className="mx-auto grid auto-cols-fr grid-flow-col gap-3" style={{ maxWidth: max }}>
+/** open: khối nằm liền dưới đoạn chữ, không kẻ đường chia và không lót nền (bài trưng bày). */
+type Open = { open?: boolean };
+const Panel = ({ open, children }: Open & { children: ReactNode }) =>
+  open ? <div data-appear="fade">{children}</div> : <Wide className="bg-panel px-[27px] py-8 lg:py-12">{children}</Wide>;
+
+const Images = ({ shots, max, open }: Of<"images"> & Open) => (
+  <Panel open={open}>
+    <div className={`grid auto-cols-fr grid-flow-col gap-3 ${open ? "" : "mx-auto"}`} style={{ maxWidth: max }}>
       {shots.map((shot) => (
         <Picture key={shot.src} shot={shot} />
       ))}
     </div>
-  </Wide>
+  </Panel>
 );
 
 const Cells = ({ columns, label: name, items }: Of<"cells">) => (
@@ -77,6 +82,20 @@ const Cells = ({ columns, label: name, items }: Of<"cells">) => (
       ))}
     </ul>
   </Wide>
+);
+
+/** Các ý ngang hàng không chia ô, dùng trong bài trưng bày. */
+const Columns = ({ columns, items }: Of<"cells">) => (
+  <ul data-appear="fade" className={`grid gap-6 ${columns === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+    {items.map(({ title, text }) => (
+      <li key={text}>
+        {title && <h3 className={`mb-2.5 ${cardTitle}`}>{title}</h3>}
+        <p className={body}>
+          <Marked>{text}</Marked>
+        </p>
+      </li>
+    ))}
+  </ul>
 );
 
 /** Mở đầu một phần nhỏ trong section: tên và đoạn giới thiệu. */
@@ -99,14 +118,29 @@ const Statement = ({ label: name, text, color }: Of<"statement"> & { color: stri
 );
 
 /** Dãy màn hình không có thứ tự, 4 ảnh một hàng, điện thoại 2 ảnh. */
-const Gallery = ({ shots }: Of<"gallery">) => (
-  <Wide className="bg-panel px-[27px] py-8 lg:py-12">
+const Gallery = ({ shots, open }: Of<"gallery"> & Open) => (
+  <Panel open={open}>
     <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:gap-6">
       {shots.map((shot) => (
         <Picture key={shot.src} shot={shot} />
       ))}
     </div>
-  </Wide>
+  </Panel>
+);
+
+/** Hai cột ảnh so le, điện thoại gộp thành một cột. */
+const Staggered = ({ shots, open }: Of<"staggered"> & Open) => (
+  <Panel open={open}>
+    <div className="grid items-start gap-3 md:grid-cols-2 lg:gap-6">
+      {[0, 1].map((column) => (
+        <div key={column} className="grid gap-3 lg:gap-6">
+          {shots.filter((_, i) => i % 2 === column).map((shot) => (
+            <Picture key={shot.src} shot={shot} />
+          ))}
+        </div>
+      ))}
+    </div>
+  </Panel>
 );
 
 /** Thẻ có ảnh ở trên, tên và mô tả ở dưới. Thẻ không có ảnh thì chỉ hiện chữ. */
@@ -387,14 +421,14 @@ const NoteText = ({ text, list, quote }: Note) => (
   </div>
 );
 
-export function CaseBlock({ block, color }: { block: Block; color: string }) {
+export function CaseBlock({ block, color, open }: { block: Block; color: string } & Open) {
   switch (block.kind) {
     case "steps":
       return <Steps {...block} />;
     case "images":
-      return <Images {...block} />;
+      return <Images {...block} open={open} />;
     case "cells":
-      return <Cells {...block} />;
+      return open ? <Columns {...block} /> : <Cells {...block} />;
     case "leads-to":
       return <LeadsTo />;
     case "part":
@@ -408,7 +442,9 @@ export function CaseBlock({ block, color }: { block: Block; color: string }) {
     case "double-diamond":
       return <DoubleDiamond {...block} />;
     case "gallery":
-      return <Gallery {...block} />;
+      return <Gallery {...block} open={open} />;
+    case "staggered":
+      return <Staggered {...block} open={open} />;
     case "cards":
       return <Cards {...block} />;
     case "shift":

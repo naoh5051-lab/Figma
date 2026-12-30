@@ -46,7 +46,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
             <div className="relative min-w-0 lg:border-l lg:border-transparent" style={{ "--toc": `${study.sections.length * 36 + 226}px` } as CSSProperties}>
               <Line dir="y" className="inset-y-0 -left-px bg-line-strong max-lg:hidden" />
               {study.sections.map((section, i) => (
-                <Section key={section.id} section={section} no={i + 1} color={study.color} />
+                <Section key={section.id} section={section} no={i + 1} color={study.color} open={study.showcase} />
               ))}
             </div>
             <TopCross className="-left-1.5" />
@@ -96,7 +96,7 @@ function Meta({ tag, items }: CaseStudy["meta"]) {
   );
 }
 
-function Section({ section: { id, title, intro, blocks }, no, color }: { section: CaseSection; no: number; color: string }) {
+function Section({ section: { id, title, intro, blocks }, no, color, open }: { section: CaseSection; no: number; color: string; open?: boolean }) {
   /* Phần cuối cao ít nhất bằng mục lục, để đọc tới cuối mục lục vẫn đứng yên */
   const last = "lg:last:grid lg:last:min-h-(--toc) lg:last:grid-rows-[auto_1fr]";
   return (
@@ -114,9 +114,15 @@ function Section({ section: { id, title, intro, blocks }, no, color }: { section
             </p>
           ))}
       </div>
-      {blocks.map((block, i) => (
-        <CaseBlock key={i} block={block} color={color} />
-      ))}
+      {open ? (
+        <div className="grid content-start gap-8 pb-20 lg:pb-24">
+          {blocks.map((block, i) => (
+            <CaseBlock key={i} block={block} color={color} open />
+          ))}
+        </div>
+      ) : (
+        blocks.map((block, i) => <CaseBlock key={i} block={block} color={color} />)
+      )}
     </section>
   );
 }

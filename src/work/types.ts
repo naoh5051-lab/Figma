@@ -32,8 +32,8 @@ export type Trend = { name: string; change: string; up: boolean; line?: [x: numb
 export type Block =
   /** Các bước nối nhau bằng một đường kẻ. big: chữ cỡ tiêu đề thẻ. detail: đoạn mô tả bên dưới. */
   | { kind: "steps"; big?: boolean; items: { text: string; detail?: string; color?: string }[] }
-  /** Ảnh trên nền panel. Nhiều ảnh thì đứng cạnh nhau. max: bề ngang lớn nhất (px). */
-  | { kind: "images"; max: number; shots: Shot[] }
+  /** Ảnh trên nền panel. Nhiều ảnh thì đứng cạnh nhau. max: bề ngang lớn nhất (px), bỏ trống thì rộng hết cột. */
+  | { kind: "images"; max?: number; shots: Shot[] }
   /** Lưới ô chữ, các ý ngang hàng nên không đánh số (số trong ngoặc vuông dành cho section và các bước có thứ tự). */
   | { kind: "cells"; columns: 2 | 3; label?: string; items: { title?: string; text: string }[] }
   /** Hai mũi tên xuống: khối bên dưới được rút ra từ khối bên trên. */
@@ -47,6 +47,8 @@ export type Block =
   | { kind: "double-diamond"; steps: [string, string, string, string]; alt: string }
   /** Nhiều màn hình đứng cạnh nhau, không có thứ tự. */
   | { kind: "gallery"; shots: Shot[] }
+  /** Màn hình máy tính cao thấp khác nhau, xếp so le hai cột: ảnh lẻ bên trái, ảnh chẵn bên phải. */
+  | { kind: "staggered"; shots: Shot[] }
   | { kind: "cards"; columns: 2 | 3; items: { image?: Shot; title?: string; text: string }[] }
   | { kind: "shift"; columns: [string, string]; rows: [string, string][] }
   | { kind: "personas"; items: { image: Shot; name: string; type: string; tags: string[]; text: string; facts: { label: string; text: string }[] }[] }
@@ -75,5 +77,7 @@ export type CaseStudy = {
   color: string;
   meta: { tag: string; items: string[] };
   cover: Shot;
+  /** Bài trưng bày: chữ và ảnh trong một mục đứng liền nhau, chỉ kẻ đường chia giữa các mục. */
+  showcase?: boolean;
   sections: CaseSection[];
 };

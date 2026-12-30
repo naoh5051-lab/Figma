@@ -87,11 +87,12 @@ export function Spacer() {
   return <div aria-hidden data-appear="line-y" className="h-40 border-x border-line" />;
 }
 
-export function SectionTitle({ children }: { children: string }) {
+/** as="h1": tiêu đề chính của cả trang. */
+export function SectionTitle({ as: Tag = "h2", children }: { as?: "h1" | "h2"; children: string }) {
   return (
-    <h2 className="text-[clamp(32px,9.2vw,40px)]/[.95] font-semibold tracking-[-.025em]">
+    <Tag className="text-[clamp(32px,9.2vw,40px)]/[.95] font-semibold tracking-[-.025em]">
       <Reveal>{children}</Reveal>
-    </h2>
+    </Tag>
   );
 }
 
@@ -116,13 +117,16 @@ export const rainbow: [string, number][] = [
 export const roll =
   "relative block group-hover:transition-[translate] group-hover:duration-250 group-hover:ease-in-out motion-reduce:transition-none!";
 
+/** Nhịp lún xuống khi bấm, chung cho nút chính và link có mũi tên. */
+const press = "transition-[scale] duration-250 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none";
+
 /** Nút chính viền nhiều màu, rê chuột vào thì viền có vệt sáng theo con trỏ và mũi tên trượt một lượt. width: bề rộng nút trong thiết kế, để vòng màu đúng góc. */
 export function Button({ href, width, children }: { href: string; width: number; children: string }) {
   return (
     <Link
       href={href}
       data-appear="rise"
-      className="group relative inline-flex h-11 shrink-0 items-center px-px text-[12px]/[18px] font-semibold tracking-[.03em] whitespace-nowrap text-title uppercase transition-[scale] duration-250 ease-[cubic-bezier(.2,.8,.2,1)] active:scale-97 motion-reduce:transition-none"
+      className={`group relative inline-flex h-11 shrink-0 items-center px-px text-[12px]/[18px] font-semibold tracking-[.03em] whitespace-nowrap text-title uppercase active:scale-97 ${press}`}
     >
       <GradientRing background={angularGradient(width, 44, rainbow)} className="inset-0 light:hidden" />
       {/* LIGHT MODE <GradientRing background={angularGradient(width, 44, rainbowLight)} className="inset-0 hidden light:block" /> */}
@@ -139,7 +143,7 @@ export function Button({ href, width, children }: { href: string; width: number;
 }
 
 /** Chữ gạch chân. Rê chuột vào link (có `group`) thì gạch chân rút đi rồi chạy lại từ trái sang phải. */
-export function Underlined({ children }: { children: string }) {
+function Underlined({ children }: { children: string }) {
   return (
     <span className="relative">
       {children}
@@ -149,7 +153,7 @@ export function Underlined({ children }: { children: string }) {
 }
 
 /** Mũi tên của link gạch chân. Rê chuột vào link (có `group`) thì trượt ra, mũi tên mới trượt vào. back: mũi tên quay về. */
-export function LinkArrow({ back }: { back?: boolean }) {
+function LinkArrow({ back }: { back?: boolean }) {
   return (
     <span aria-hidden className={`-mx-1 overflow-hidden px-1 ${back ? "rotate-180" : ""}`}>
       <span className={`${roll} group-hover:translate-x-4`}>
@@ -160,16 +164,26 @@ export function LinkArrow({ back }: { back?: boolean }) {
   );
 }
 
+/** Ruột của link có mũi tên, đặt trong link có `group`. Bấm vào thì chữ và mũi tên cùng thu nhỏ. Link nhỏ nên thu nhiều hơn nút chính (94% so với 97%) thì mắt mới thấy lún bằng nhau. */
+export function ArrowText({ back, children }: { back?: boolean; children: string }) {
+  return (
+    <span className={`flex items-center gap-2 group-active:scale-94 ${press}`}>
+      {back && <LinkArrow back />}
+      <Underlined>{children}</Underlined>
+      {!back && <LinkArrow />}
+    </span>
+  );
+}
+
 /** Link gạch chân trong thẻ dự án. */
 export function CaseLink({ href, children }: { href: string; children: string }) {
   return (
     <Link
       href={href}
       data-appear="rise"
-      className="group flex shrink-0 gap-2 text-[12px]/[18px] font-semibold tracking-[.04em] whitespace-nowrap"
+      className="group flex shrink-0 text-[12px]/[18px] font-semibold tracking-[.04em] whitespace-nowrap"
     >
-      <Underlined>{children}</Underlined>
-      <LinkArrow />
+      <ArrowText>{children}</ArrowText>
     </Link>
   );
 }

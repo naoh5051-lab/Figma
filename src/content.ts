@@ -8,9 +8,9 @@
 
 export const links = {
   notReady: "/404.html", // nơi mọi nút chưa có đường dẫn dẫn tới
-  projectPage: "", // trang Project riêng, dùng cho tab Project trên thanh menu
+  projectPage: "/projects/", // trang Project riêng: tab Project trên thanh menu, nút View more projects, link All projects ở trang case
+  contactPage: "", // trang Contact riêng, dùng cho tab Contact me trên thanh menu
   downloadCv: "",
-  viewMoreProjects: "",
   linkedin: "https://www.linkedin.com/in/ho%C3%A0n-nguy%E1%BB%85n-ph%C6%B0%C6%A1ng-5256aa234/",
   behance: "https://www.behance.net/naoh1505",
 };
@@ -20,7 +20,7 @@ export const header = {
   tabs: [
     { label: "Home", href: "/#top" },
     { label: "Project", href: links.projectPage },
-    { label: "Contact me", href: "#contact", highlight: true },
+    { label: "Contact me", href: links.contactPage, highlight: true },
   ],
 };
 
@@ -99,7 +99,7 @@ export const howIWork = {
 
 export type Project = {
   title: string;
-  image: string;
+  image?: string; // bỏ trống = chưa có ảnh, dùng defaultImage
   color: string;
   metrics: { value: string; label: string }[];
   href: string;
@@ -107,9 +107,12 @@ export type Project = {
 
 export const projects = {
   label: "[2303,0] // S3 — PROJECTS",
+  pageLabel: "[68,0] // PROJECTS", // nhãn góc ở trang Project riêng
   title: "PROJECTS",
-  more: { label: "View more projects", href: links.viewMoreProjects },
+  more: { label: "View more projects", href: links.projectPage },
   caseLabel: "VIEW CASE",
+  defaultImage: "/images/projects/default.svg", // hộp dấu "?" cho dự án chưa có ảnh
+  /** 4 dự án chủ đạo, có ở cả trang chủ và trang Project. */
   items: [
     {
       title: "Turning strong acquisition into lasting retention for HeyJapan",
@@ -123,7 +126,6 @@ export const projects = {
     },
     {
       title: "Designing the experience for the Viettel ZTE smart speaker",
-      image: "/images/projects/viettel-zte.svg",
       color: "var(--color-cyan)",
       metrics: [],
       href: "",
@@ -140,10 +142,19 @@ export const projects = {
     },
     {
       title: "Structuring the workspace and refreshing the design system for Viettel Tammi",
-      image: "/images/projects/viettel-tammi.svg",
       color: "var(--color-cyan)",
       metrics: [{ value: "3X", label: "DESIGN SPEED" }],
       href: "",
+    },
+  ] satisfies Project[],
+  /** Các dự án chỉ có ở trang Project, đứng sau 4 dự án chủ đạo. */
+  others: [
+    {
+      title: "UniChat, the online chat platform connecting schools with students",
+      image: "/images/projects/unichat.webp",
+      color: "var(--color-brand)",
+      metrics: [],
+      href: "/work/unichat/",
     },
   ] satisfies Project[],
 };
@@ -178,7 +189,7 @@ export const footer = {
 
 /** Trang "đang phát triển", hiện khi bấm vào nút chưa có đường dẫn. */
 export const notFound = {
-  title: "Trang này đang trong quá trình phát triển",
-  text: "Quay lại lúc khác nhé con vợ",
-  cta: { label: "Quay về trang chủ", href: "/#top" },
+  title: "This page is under development",
+  text: "Come back later, bestie",
+  cta: { label: "Back to home", href: "/#top" },
 };

@@ -3,22 +3,33 @@ import { SignalImage } from "../components/signal";
 import { Button, CaseLink, Line, Section, SectionTitle } from "../components/ui";
 import { projects, type Project } from "../content";
 
-export function Projects() {
+/** Trang chủ chỉ có 4 dự án chủ đạo. page: đang ở trang Project riêng, nên hiện tất cả dự án và bỏ nút dẫn tới chính trang đó. */
+export function Projects({ page }: { page?: boolean }) {
+  const items: Project[] = page ? [...projects.items, ...projects.others] : projects.items;
   return (
-    <Section id="projects" label={projects.label}>
+    <Section id="projects" label={page ? projects.pageLabel : projects.label}>
       <div className="flex flex-wrap items-start justify-between gap-6 px-[27px] pt-[55px] pb-9">
-        <div className="pt-1">
-          <SectionTitle>{projects.title}</SectionTitle>
+        <div className="min-h-11 pt-1">
+          <SectionTitle as={page ? "h1" : "h2"}>{projects.title}</SectionTitle>
         </div>
-        <Button href={projects.more.href} width={226}>
-          {projects.more.label}
-        </Button>
+        {!page && (
+          <Button href={projects.more.href} width={226}>
+            {projects.more.label}
+          </Button>
+        )}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2">
-        {projects.items.map((project, i) => (
+        {items.map((project, i) => (
           <ProjectCard key={project.title} project={project} right={i % 2 === 1} />
         ))}
+        {/* Số dự án lẻ: ô cuối bên phải để trống nhưng vẫn kẻ đủ đường chia */}
+        {items.length % 2 === 1 && (
+          <div aria-hidden className="relative max-lg:hidden">
+            <Line dir="x" className="-top-px right-0 -left-px bg-line-strong" />
+            <Line dir="y" className="inset-y-0 -left-px bg-line-strong" />
+          </div>
+        )}
       </div>
     </Section>
   );
@@ -32,7 +43,7 @@ function ProjectCard({ project, right }: { project: Project; right: boolean }) {
       {right && <Line dir="y" className="inset-y-0 -left-px bg-line-strong max-lg:hidden" />}
       <SignalImage
         data-appear="rise"
-        src={project.image}
+        src={project.image ?? projects.defaultImage}
         width={472}
         height={232}
         alt=""
