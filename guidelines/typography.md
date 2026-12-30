@@ -37,4 +37,4 @@ Trên điện thoại: tên ở Hero 36–48, tiêu đề section 32–40, các 
 > Geometric sans-serif similar to Sora, semibold headings with slightly tight tracking, regular body text, small uppercase labels, only two weights. Negative: serif, script, monospace, rounded playful fonts, ultra-bold weights.
 
 ## Áp dụng trong code
-Biến `--font-sans` ở đầu `src/index.css`. SemiBold là `font-semibold`; font tải ở `index.html`.
+Biến `--font-sans` ở đầu `src/index.css`. SemiBold là `font-semibold`; font nằm sẵn ở `public/fonts/sora.woff2`, khai báo ở đầu `src/index.css`.

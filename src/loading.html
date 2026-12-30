@@ -1,0 +1,23 @@
+<!-- Trạng thái chờ, chỉ hiện khi trang tải quá 1,5 giây. Nằm thẳng trong HTML để hiện được cả khi CSS, font và code chưa về.
+     vite.config.ts tự chèn vào mọi trang, hideLoading() trong components/appear.ts gỡ đi khi nội dung bắt đầu hiện.
+     Màu ghi thẳng mã vì lúc này chưa có biến màu: nền bg, chữ body, ô vuông brand trong guidelines/colors.md. -->
+<style>
+  html { background: #181620; }
+  #loading {
+    position: fixed; inset: 0; z-index: 70;
+    display: grid; place-content: center; justify-items: center; gap: 16px;
+    color: #a1a0a3; font: 400 12px/18px Sora, sans-serif; letter-spacing: .04em; text-transform: uppercase;
+    pointer-events: none; visibility: hidden;
+    animation: loading-show .2s 1.5s both; /* 1.5s: chờ quá bấy nhiêu mới hiện */
+  }
+  #loading div { display: flex; gap: 4px; }
+  #loading i { width: 8px; height: 8px; background: #767ee3; animation: loading-pixel 1.2s infinite both; }
+  #loading i:nth-child(2) { animation-delay: .12s; }
+  #loading i:nth-child(3) { animation-delay: .24s; }
+  #loading i:nth-child(4) { animation-delay: .36s; }
+  #loading i:nth-child(5) { animation-delay: .48s; }
+  @keyframes loading-show { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
+  @keyframes loading-pixel { 0%, 70%, 100% { opacity: .2; } 25% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { #loading i { animation: none; } }
+</style>
+<div id="loading" role="status"><div aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>Still loading&hellip;</div>

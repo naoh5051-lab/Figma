@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+/* Font đặt ngay trong web, không chờ máy chủ của Google. File chỉ có chữ tiếng Anh và Tây Âu. */
+@font-face {
+  font-family: "Sora";
+  src: url("/fonts/sora.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
 /* Sora không có ký tự "→" và "↑", nên hai mũi tên lấy từ Host Grotesk. */
 @font-face {
   font-family: "Arrows";

@@ -1,6 +1,6 @@
 import { gsap } from "gsap";
 import { flushSync } from "react-dom";
-import { reducedMotion } from "../components/appear";
+import { hideLoading, reducedMotion } from "../components/appear";
 import { monitor } from "../components/monitor";
 import { createBar, withoutAppear } from "./bar";
 import { createBlock } from "./block";
@@ -93,6 +93,7 @@ const hold = document.documentElement.classList;
 
 /** mount: dựng trang. Preloader tự gọi khi đã tải xong ảnh. */
 export function preload(mount: () => void) {
+  hideLoading(); // thanh loading ở đây thay cho trạng thái chờ chung
   const stage = document.createElement("div");
   stage.className = "preloader";
   stage.inert = true; // thanh loading là menu thật, nhưng chưa bấm được

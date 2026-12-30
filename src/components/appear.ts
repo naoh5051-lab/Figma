@@ -5,6 +5,9 @@ const SPREAD = { down: 0.5, across: 0.15 };
 
 export const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/** Gỡ trạng thái chờ (src/loading.html), gọi khi trang bắt đầu hiện. */
+export const hideLoading = () => document.getElementById("loading")?.remove();
+
 type OnSeen = (down: number, across: number) => void;
 const waiting = new Map<Element, OnSeen>();
 
@@ -70,11 +73,12 @@ export function useSeen(ref: RefObject<HTMLElement | null>, onSeen: (delay: numb
  */
 export function useAppear() {
   useEffect(() => {
-    if (reducedMotion) return;
+    if (reducedMotion) return hideLoading();
     let active = true;
     const items = [...document.querySelectorAll<HTMLElement>("[data-appear]")];
     document.fonts.ready.then(() => {
       if (!active) return;
+      hideLoading();
       for (const el of items) {
         watch(el, (down, across) => {
           el.style.setProperty("--appear-delay", `${down + across + Number(el.dataset.after ?? 0)}s`);

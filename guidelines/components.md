@@ -19,6 +19,7 @@ Góc vuông, viền mảnh 1px, không đổ bóng (trừ thanh nav thu gọn). 
 - **Thẻ Philosophy**: 472×504, viền trắng 12% cộng viền màu sáng ở góc trên trái rồi tan dần; ô vuông màu 8px trước nhãn; vạch đứt 4–4 chia ba phần.
 - **Thẻ dự án**: ảnh 432×212 → tiêu đề → số (nhãn nằm dưới số) + "View case" cùng hàng với số. Không có số thì bỏ trống, không chế số.
 - **Thanh nav thu gọn**: cao 52, nền `#1F1D29`, có bóng đổ nhẹ (đen 40%, lệch xuống 6, nhoè 20) để tách khỏi nội dung chạy bên dưới. Contact me tô đặc màu brand, chữ tối `#181620`.
+- **Trạng thái chờ**: trang tải quá **1,5 giây** mà chưa xong thì hiện ở giữa màn hình, nội dung bắt đầu hiện thì tắt ngay. Tải nhanh hơn thì không hiện gì (Hoàn chốt 30/12/2026). Gồm 5 ô vuông 8px màu brand cách nhau 4px, sáng dần từ trái sang phải, một lượt 1,2 giây; bên dưới 16px là chữ "Still loading…" 12/18 in hoa, màu body. Áp dụng cho mọi trang.
 - **Các bước**: ô vuông 14px nối bằng đường 2px chuyển brand → cyan → vàng, bước cuối nối tiếp bằng nét đứt.
 
 ## Nên / Không nên
@@ -34,3 +35,5 @@ Góc vuông, viền mảnh 1px, không đổ bóng (trừ thanh nav thu gọn). 
 `Button`, `CaseLink`, `GradientRing` trong `src/components/ui.tsx`. Ánh sáng của nút chính: `RimLight` trong `src/components/rim-light.tsx`, độ sáng và tốc độ chỉnh ở `LIGHT` và `MOTION` đầu file.
 
 Link có mũi tên: đặt `ArrowText` (cùng file `ui.tsx`) trong link có class `group`, dùng ở `CaseLink` và `src/work/BackLink.tsx`. Nhịp gạch chân: `underline-redraw` trong `src/index.css`. Nhịp lún khi bấm: `press` trong `ui.tsx`, chung cho nút chính và link.
+
+Trạng thái chờ: `src/loading.html`, tự chèn vào mọi trang qua `vite.config.ts`.
