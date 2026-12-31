@@ -86,7 +86,7 @@ export const learnThroughVideo: CaseStudy = {
           kind: "cells",
           columns: 3,
           label: "Key insight",
-          source: "Based on 1,277 in-app survey responses from 1,184 users across 60+ countries (May 2025 – Apr 2026).",
+          source: "Based on 1,277 in-app survey responses from 1,184 users across 60+ countries.",
           items: [
             { text: "Recording stops before learners finish the line" },
             { text: "Correct speech still gets marked wrong" },
