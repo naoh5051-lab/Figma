@@ -76,16 +76,14 @@ function Heading({ lines, color }: CaseStudy["heading"] & { color: string }) {
   );
 }
 
-/** Thông tin nhỏ phía trên tiêu đề. Điện thoại: loại bài một hàng, thời gian và phút đọc hàng dưới. Màn rộng hơn: chung một hàng. */
+/** Hàng thông tin nhỏ phía trên tiêu đề. Điện thoại (dưới 768) không hiện, để vào trang là thấy tiêu đề ngay. */
 function Meta({ tag, items }: CaseStudy["meta"]) {
   return (
-    <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px]/[16.5px] tracking-[.03em] text-body uppercase lg:text-[12px]/[18px]">
-      <li className="max-sm:flex max-sm:basis-full max-sm:justify-center">
-        <span className="block border border-line px-2.5 py-1 font-semibold text-title">{tag}</span>
-      </li>
+    <ul className="flex flex-wrap items-center justify-center max-md:hidden gap-x-4 gap-y-2 text-[11px]/[16.5px] tracking-[.03em] text-body uppercase lg:text-[12px]/[18px]">
+      <li className="border border-line px-2.5 py-1 font-semibold text-title">{tag}</li>
       {items.map((item, i) => (
         <li key={item} className="flex items-center gap-4">
-          {i > 0 && <span aria-hidden className="size-1 bg-sub max-sm:hidden" />}
+          {i > 0 && <span aria-hidden className="size-1 bg-sub" />}
           {item}
         </li>
       ))}

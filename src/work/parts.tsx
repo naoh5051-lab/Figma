@@ -6,8 +6,10 @@ export type Of<K extends Block["kind"]> = Extract<Block, { kind: K }>;
 export const label = "text-[11px]/[15px] tracking-[.04em] uppercase";
 export const cardTitle = "text-[22px]/[26px] font-semibold tracking-[-.02em] text-balance";
 export const body = "text-[16px]/[24px] text-pretty text-body";
+/** Ô đầu khối, chứa tên khối và dòng nguồn nếu có. */
+export const blockHead = "border-b border-line-strong px-[27px] py-5";
 /** Tên khối, vd "Key insight": đậm và sáng để không lẫn với nhãn nhỏ. */
-export const blockName = "border-b border-line-strong px-[27px] py-5 text-[12px]/[18px] font-semibold tracking-[.04em] text-title uppercase";
+export const blockName = "text-[12px]/[18px] font-semibold tracking-[.04em] text-title uppercase";
 export const number = (i: number) => `[${String(i + 1).padStart(2, "0")}]`;
 
 /** Khối chạy sát hai mép cột, nối liền với đường kẻ của khung. Bên trong là lưới ô ngăn nhau bằng đường kẻ 1px. */

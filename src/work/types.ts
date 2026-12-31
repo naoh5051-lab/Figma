@@ -34,8 +34,8 @@ export type Block =
   | { kind: "steps"; big?: boolean; items: { text: string; detail?: string; color?: string }[] }
   /** Ảnh trên nền panel. Nhiều ảnh thì đứng cạnh nhau. max: bề ngang lớn nhất (px), bỏ trống thì rộng hết cột. */
   | { kind: "images"; max?: number; shots: Shot[] }
-  /** Lưới ô chữ, các ý ngang hàng nên không đánh số (số trong ngoặc vuông dành cho section và các bước có thứ tự). */
-  | { kind: "cells"; columns: 2 | 3; label?: string; items: { title?: string; text: string }[] }
+  /** Lưới ô chữ, các ý ngang hàng nên không đánh số (số trong ngoặc vuông dành cho section và các bước có thứ tự). source: dòng nguồn số liệu, đứng dưới tên khối. */
+  | { kind: "cells"; columns: 2 | 3; label?: string; source?: string; items: { title?: string; text: string }[] }
   /** Hai mũi tên xuống: khối bên dưới được rút ra từ khối bên trên. */
   | { kind: "leads-to" }
   /** Mở đầu một phần nhỏ trong section. */

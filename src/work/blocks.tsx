@@ -3,7 +3,7 @@ import { Marked } from "../components/reveal";
 import { Link } from "../components/ui";
 import { DoubleDiamond, LifeCycle, Trends } from "./figures";
 import { NewFlow } from "./NewFlow";
-import { blockName, body, cardTitle, cell, grid, label, number, Picture, Wide } from "./parts";
+import { blockHead, blockName, body, cardTitle, cell, grid, label, number, Picture, Wide } from "./parts";
 import type { Of } from "./parts";
 import type { Block, Note, ProblemRow, Quote, ScreenStep, Side } from "./types";
 
@@ -68,9 +68,14 @@ const Images = ({ shots, max, open }: Of<"images"> & Open) => (
   </Panel>
 );
 
-const Cells = ({ columns, label: name, items }: Of<"cells">) => (
+const Cells = ({ columns, label: name, source, items }: Of<"cells">) => (
   <Wide>
-    {name && <h3 className={blockName}>{name}</h3>}
+    {name && (
+      <div className={blockHead}>
+        <h3 className={blockName}>{name}</h3>
+        {source && <p className={`mt-2 ${body}`}>{source}</p>}
+      </div>
+    )}
     <ul className={`${grid} ${name ? "" : "h-full"} ${columns === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
       {items.map(({ title, text }) => (
         <li key={text} className={cell}>
@@ -349,7 +354,7 @@ function Problems({ columns, groups }: Of<"problems">) {
 
 const Tally = ({ label: name, total, items, color }: Of<"tally"> & { color: string }) => (
   <Wide>
-    <h3 className={blockName}>{name}</h3>
+    <h3 className={`${blockHead} ${blockName}`}>{name}</h3>
     <ul className={`${grid} lg:grid-cols-[repeat(var(--count),minmax(0,1fr))] ${items.length % 2 ? "" : "sm:grid-cols-2"}`} style={{ "--count": items.length } as CSSProperties}>
       {items.map(({ count, text }) => (
         <li key={text} className={`${cell} ${items.length > 4 ? "lg:px-5" : "lg:px-6"}`}>
