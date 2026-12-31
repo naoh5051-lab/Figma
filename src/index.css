@@ -27,7 +27,7 @@
 @theme {
   --color-bg: #181620; /* nền trang */
   --color-panel: #1f1d29; /* nền khung hình lớn */
-  --color-raised: #2f2b40; /* nhãn chú thích */
+  --color-raised: #2f2b40; /* nhãn chú thích, nút ↑ về đầu trang */
   --color-card-hover: #221f2d; /* nền thẻ Philosophy và thẻ dự án khi rê chuột */
   --color-tab: #38344c; /* tab menu đang chọn */
   --color-tab-hover: #494465; /* tab menu khi rê chuột */
@@ -124,6 +124,11 @@
   img {
     max-width: none;
   }
+}
+
+/* Đang mở ngăn kéo menu thì trang phía sau đứng yên */
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 /* Bấm link tới một phần trong trang thì trang lướt tới đó, không nhảy cụp */

@@ -22,6 +22,7 @@ const NUMBER = {
   size: 16, // cỡ chữ số phần trăm nhìn thấy lúc loading (px), không nhỏ theo thanh
   color: "var(--color-title)", // trên nền tối
   onFill: "var(--color-bg)", // khi pixel đã chạy qua
+  phoneRoom: 54, // điện thoại: số đứng bên trái nút ☰, chừa bấy nhiêu px
 };
 const LOGO_WIDTH = 52; // chừa chỗ cho logo (px)
 
@@ -47,10 +48,10 @@ export function createBar(stage: HTMLElement, scale: number) {
   withoutAppear(stage);
 
   const box = stage.querySelector<HTMLElement>("header > div > div")!;
-  const nav = box.querySelector("nav")!;
-  const tabs = [...nav.querySelectorAll("a")];
+  /* Máy tính là hàng tab, điện thoại chỉ có nút ☰ */
+  const nav = [...box.querySelectorAll<HTMLElement>("nav, [data-menu]")].find((el) => el.offsetWidth)!;
+  const tabs = nav.matches("nav") ? [...nav.querySelectorAll("a")] : [nav];
   const area = box.getBoundingClientRect();
-  const stacked = nav.getBoundingClientRect().top - area.top > 8; // điện thoại: menu nằm hàng dưới, logo hàng trên
 
   /* Đường chia ô có sẵn từ đầu, chữ trong tab thì chờ pixel phủ kín rồi rút đi mới hiện */
   const lines = document.createElement("div");
@@ -72,7 +73,7 @@ export function createBar(stage: HTMLElement, scale: number) {
 
   /* Chia thanh thành lưới ô vuông */
   const inner = { w: area.width - 2, h: area.height - 2 }; // chừa viền 1px của thanh
-  const size = (stacked ? inner.h / 2 : inner.h) / PIXELS.rows;
+  const size = inner.h / PIXELS.rows;
   const cols = Math.round(inner.w / size);
   const rows = Math.round(inner.h / size);
   const logoCols = Math.ceil(LOGO_WIDTH / (inner.w / cols));
@@ -85,16 +86,17 @@ export function createBar(stage: HTMLElement, scale: number) {
   const random = Array.from({ length: cols * rows }, Math.random);
   const random2 = Array.from({ length: cols * rows }, Math.random);
 
-  /* Pixel chạy hết cả thanh, qua luôn các tab. Điện thoại có hai hàng thì hai hàng chạy cùng lúc */
-  const from = stacked ? 0 : (logoCols / cols) * inner.w;
+  /* Pixel chạy từ sau logo tới hết thanh, qua luôn các tab */
+  const from = (logoCols / cols) * inner.w;
   const length = inner.w - from;
   const scatter = Math.min(PIXELS.scatter, length * 0.16); // màn hẹp thì mép lởm chởm ít hơn
 
-  /* Số phần trăm đứng yên trong ô cuối của menu, thẳng hàng với chữ của tab đó */
+  /* Số phần trăm đứng yên trong ô cuối của menu, thẳng hàng với chữ của tab đó. Nút ☰ không đủ chỗ thì đứng ngay bên trái nút */
   const lastTab = tabs[tabs.length - 1];
   const cell = lastTab.getBoundingClientRect();
+  const word = lastTab.querySelector("[data-label]");
   const label = {
-    x: lastTab.querySelector("[data-label]")!.getBoundingClientRect().left - area.left - 1,
+    x: (word ? word.getBoundingClientRect().left : cell.left - NUMBER.phoneRoom / scale) - area.left - 1,
     y: cell.top - area.top - 1 + cell.height / 2,
     width: 0,
   };
@@ -108,8 +110,7 @@ export function createBar(stage: HTMLElement, scale: number) {
     pen.clearRect(0, 0, canvas.width, canvas.height);
     const head = from + state.progress * (length + scatter);
     for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        if (c < logoCols && (!stacked || r < rows / 2)) continue;
+      for (let c = logoCols; c < cols; c++) {
         const i = r * cols + c;
         const x = (c / cols) * inner.w;
         const y = (r + 0.5) * size;
@@ -150,10 +151,8 @@ export function createBar(stage: HTMLElement, scale: number) {
     area,
     canvas,
     nav,
-    stacked,
     /** Phần có pixel trong thanh, bên phải logo (px, tính từ góc trên trái của thanh). */
     fill: { left: 1 + from, top: 1, width: length, height: inner.h },
-    logoWidth: 1 + (logoCols / cols) * inner.w,
     state,
     number,
     draw,

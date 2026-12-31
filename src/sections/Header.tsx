@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { Frame, Link, roll } from "../components/ui";
+import { Frame, Link, press, roll } from "../components/ui";
 import { header } from "../content";
+import { Drawer, MenuButton, useDrawer } from "./MobileMenu";
 
 const COLUMNS = 15;
 const ROWS = 6;
@@ -45,7 +46,7 @@ function useLabelWidths() {
   return [nav, widths] as const;
 }
 
-/** --pad là khoảng trống hai bên chữ, điện thoại thì hẹp hơn. */
+/** --pad là khoảng trống hai bên chữ. */
 const tabWidth = (label: number) => `(${label}px + 2 * var(--pad))`;
 const navWidth = (labels: number[]) => `calc(${labels.map(tabWidth).join(" + ")} + ${(labels.length - 1) * 4}px)`;
 
@@ -63,37 +64,95 @@ function useScrolled() {
 
 /** Chỗ của header ở đầu trang. Header thật nằm cố định phía trên để còn theo xuống các section dưới. */
 export function HeaderSpace() {
-  return <div id="top" className="h-[124px] shrink-0 scroll-mt-3 md:h-[68px] full:h-14" />;
+  return <div id="top" className="h-[68px] shrink-0 scroll-mt-3 full:h-14" />;
 }
 
-/** Ở đầu trang là thanh ngang hết khung; cuộn xuống thì thu lại thành thanh nav nhỏ ở giữa mép trên. current: tên tab của trang đang mở. */
+/** Ở đầu trang là thanh ngang hết khung; cuộn xuống thì thu lại thành thanh nav nhỏ ở giữa mép trên. Điện thoại chỉ có logo và nút ☰, cuộn xuống vẫn ngang hết khung. current: tên tab của trang đang mở. */
 export function Header({ current }: { current?: string }) {
   const compact = useScrolled();
   const [nav, widths] = useLabelWidths();
+  const drawer = useDrawer();
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
-      <div className="mx-auto max-w-[1440px] px-3 pt-3">
-        <div
-          data-compact={compact || undefined}
-          className={`group/bar pointer-events-auto relative [--pad:14px] sm:[--pad:20px] mx-auto h-28 w-full border border-transparent transition-[width,height,translate] data-compact:h-[52px] data-compact:w-[calc(var(--nav)+56px)] md:h-14 md:data-compact:h-[52px] full:data-compact:translate-y-1 ${morph}`}
-          style={{ "--nav": navWidth(widths) } as CSSProperties}
-        >
-          {/* Nền sáng hơn trang một chút và bóng đổ, để thanh nav tách khỏi nội dung chạy bên dưới */}
-          <span aria-hidden className={`absolute -inset-px bg-panel opacity-0 shadow-[0_6px_20px_rgb(0_0_0/.4)] light:shadow-[0_6px_20px_rgb(0_0_0/.12)] transition-opacity group-data-compact/bar:opacity-100 ${morph}`} />
-          <Frame color="bg-line-soft" />
-          <Logo />
-          <nav
-            ref={nav}
-            className={`absolute right-0 bottom-0 flex h-14 w-full gap-0 transition-[width,height,right,bottom,gap] group-data-compact/bar:right-[3px]! group-data-compact/bar:bottom-[3px]! group-data-compact/bar:h-11 group-data-compact/bar:w-(--nav)! group-data-compact/bar:gap-1 md:-right-px md:-bottom-px md:w-[450px] ${morph}`}
+    <>
+      {/* Điện thoại: bóng đổ nằm riêng một lớp, thấp hơn mục lục của trang case, để hai thanh dính liền thành một khối */}
+      <span aria-hidden data-cover className={`pointer-events-none fixed inset-x-3 top-3 z-30 h-[52px] shadow-[0_6px_20px_rgb(0_0_0/.4)] light:shadow-[0_6px_20px_rgb(0_0_0/.12)] transition-opacity md:hidden ${compact ? "" : "opacity-0"} ${morph}`} />
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
+        {/* Dải nền che hết bề ngang phía sau menu: mới cuộn một chút thì viền khung và chữ bên dưới không lộ ra giữa các tab. Thu gọn thì tan đi */}
+        <span aria-hidden data-cover className={`absolute inset-0 bg-bg transition-opacity ${compact ? "opacity-0" : ""} ${morph}`} />
+        <div className="mx-auto max-w-[1440px] px-3 pt-3">
+          <div
+            data-compact={compact || undefined}
+            className={`group/bar pointer-events-auto relative [--pad:20px] mx-auto h-14 w-full border border-transparent transition-[width,height,translate] data-compact:h-[52px] md:data-compact:w-[calc(var(--nav)+56px)] full:data-compact:translate-y-1 ${morph}`}
+            style={{ "--nav": navWidth(widths) } as CSSProperties}
           >
-            <span aria-hidden className={`absolute inset-x-0 -top-px h-px bg-line-soft transition-opacity group-data-compact/bar:opacity-0 md:hidden ${morph}`} />
-            {header.tabs.map((tab, i) => (
-              <Tab key={tab.label} {...tab} active={tab.label === current} width={widths[i]} first={i === 0} />
-            ))}
-          </nav>
+            {/* Nền luôn đặc để nội dung chạy bên dưới không lọt qua. Thu gọn thì sáng hơn trang một chút và có bóng đổ, để thanh nav tách khỏi nội dung */}
+            <span
+              aria-hidden
+              data-cover
+              className={`absolute -inset-px bg-bg transition-[background-color,box-shadow] group-data-compact/bar:bg-panel md:group-data-compact/bar:shadow-[0_6px_20px_rgb(0_0_0/.4)] md:light:group-data-compact/bar:shadow-[0_6px_20px_rgb(0_0_0/.12)] ${morph}`}
+            />
+            <Frame color="bg-line-soft" />
+            <Logo />
+            <nav
+              ref={nav}
+              className={`absolute -right-px -bottom-px flex h-14 w-[450px] gap-0 transition-[width,height,right,bottom,gap] group-data-compact/bar:right-[3px] group-data-compact/bar:bottom-[3px] group-data-compact/bar:h-11 group-data-compact/bar:w-(--nav) group-data-compact/bar:gap-1 max-md:hidden ${morph}`}
+            >
+              {header.tabs.map((tab, i) => (
+                <Tab key={tab.label} {...tab} active={tab.label === current} width={widths[i]} />
+              ))}
+            </nav>
+            <MenuButton onClick={drawer.show} />
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+      <Drawer drawer={drawer} current={current} />
+      <ToTop />
+    </>
+  );
+}
+
+/** Còn cách cuối trang chừng này px thì nút ↑ ẩn đi, vì chân trang đã có sẵn "Back to top". */
+const NEAR_END = 72;
+
+/** Đã cuộn quá một màn hình và chưa tới cuối trang. */
+function useFarFromTop() {
+  const [far, setFar] = useState(false);
+  useEffect(() => {
+    const update = () => setFar(scrollY > innerHeight && document.documentElement.scrollHeight - innerHeight - scrollY > NEAR_END);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+  return far;
+}
+
+/**
+ * Nút ↑ ở góc dưới bên phải màn hình. Nằm ở lề ngoài khung nội dung 1416: lề rộng thì cách mép 12px,
+ * lề hẹp thì sát dần vào mép màn hình, để không đè lên chữ và ảnh.
+ */
+function ToTop() {
+  const far = useFarFromTop();
+  return (
+    <div
+      className={`fixed right-[clamp(0px,calc((100%-1416px)/4-20px),12px)] bottom-3 z-30 transition-[opacity,translate,visibility] duration-300 ease-out motion-reduce:transition-none ${far ? "" : "invisible translate-y-4 opacity-0"}`}
+    >
+      <a
+        href="#top"
+        aria-label={header.backToTop}
+        className={`group relative grid size-10 place-items-center border border-line-soft bg-raised text-title shadow-[0_6px_20px_rgb(0_0_0/.4)] active:scale-94 light:shadow-[0_6px_20px_rgb(0_0_0/.12)] ${press}`}
+      >
+        <PixelFill color="bg-tab-hover" />
+        <span aria-hidden className="relative overflow-hidden text-[16px]/[18px] font-semibold">
+          <span className={`${roll} group-hover:-translate-y-[18px]`}>
+            ↑<span className="absolute top-[18px] left-0">↑</span>
+          </span>
+        </span>
+      </a>
+    </div>
   );
 }
 
@@ -118,19 +177,19 @@ function Logo() {
   );
 }
 
-/** Viền riêng của từng ô, chỉ có khi thanh đã thu gọn. */
+/** Viền riêng của từng ô, chỉ có khi thanh đã thu gọn. Điện thoại thì không có. */
 function Outline() {
   return (
     <span
       aria-hidden
-      className={`pointer-events-none absolute inset-0 border border-line-soft opacity-0 transition-opacity group-data-compact/bar:opacity-100 ${morph}`}
+      className={`pointer-events-none absolute inset-0 border border-line-soft opacity-0 transition-opacity group-data-compact/bar:opacity-100 max-md:hidden ${morph}`}
     />
   );
 }
 
-type TabProps = { label: string; href: string; highlight?: boolean; active?: boolean; width: number; first: boolean };
+type TabProps = { label: string; href: string; highlight?: boolean; active?: boolean; width: number };
 
-function Tab({ label, href, highlight, active, width, first }: TabProps) {
+function Tab({ label, href, highlight, active, width }: TabProps) {
   const color = highlight
     ? "text-brand group-hover:text-bg group-data-compact/bar:text-bg"
     : active
@@ -153,7 +212,7 @@ function Tab({ label, href, highlight, active, width, first }: TabProps) {
         <PixelFill color={highlight ? "bg-brand group-data-compact/bar:bg-white/30 light:group-data-compact/bar:bg-black/20" : "bg-tab-hover"} />
         <span
           aria-hidden
-          className={`absolute inset-y-0 left-0 w-px bg-line-soft transition-opacity group-data-compact/bar:opacity-0 ${first ? "max-md:hidden" : ""} ${morph}`}
+          className={`absolute inset-y-0 left-0 w-px bg-line-soft transition-opacity group-data-compact/bar:opacity-0 ${morph}`}
         />
         <Outline />
         <span

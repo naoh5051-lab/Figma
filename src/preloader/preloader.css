@@ -17,6 +17,11 @@ html:has(.preloader) {
   height: 200px;
   pointer-events: none;
 
+  /* Nền che của menu: lúc loading thì bỏ, để không che khối tím và Hero khi thanh bay lên */
+  [data-cover] {
+    display: none;
+  }
+
   /* Nằm trùng khít lên thanh menu. z-index cao hơn header (50) */
   .preloader-over {
     position: absolute;
@@ -49,12 +54,6 @@ html:has(.preloader) {
       grid-area: 1 / 1;
     }
   }
-}
-
-/* Điện thoại: ô logo khoét vào khối tím */
-.preloader-logo {
-  position: absolute;
-  background: var(--color-bg);
 }
 
 /* Khối tím phồng ra thành màn hình. --line, --radius: độ dày viền và độ bo góc, đổi dần theo */

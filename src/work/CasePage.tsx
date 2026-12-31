@@ -37,7 +37,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
             width={study.cover.width}
             height={study.cover.height}
             alt={study.cover.alt}
-            className="h-auto w-full brightness-90"
+            className="aspect-[1432/700] h-auto w-full object-cover brightness-90"
           />
           <div className="relative lg:grid lg:grid-cols-[354fr_1062fr]">
             <div className="max-lg:contents">
@@ -63,17 +63,12 @@ export function CasePage({ study }: { study: CaseStudy }) {
   );
 }
 
-/** Tiêu đề bài: dòng nhỏ (nếu có) rồi các dòng lớn, đứng giữa. */
-function Heading({ lead, lines, color }: CaseStudy["heading"] & { color: string }) {
+/** Tiêu đề bài, đứng giữa: hai vế, một cỡ chữ. Máy tính 48. Điện thoại: bề ngang chữ chia 13,8, nên máy nào một dòng cũng chứa khoảng 25 ký tự. Quy định ở guidelines/layout.md, mục Trang bài viết. */
+function Heading({ lines, color }: CaseStudy["heading"] & { color: string }) {
   return (
-    <h1 className="px-[27px] pt-9 pb-11 text-center font-semibold text-balance lg:pt-12 lg:pb-16" style={{ "--accent": color } as CSSProperties}>
-      {lead && (
-        <span className="mb-1.5 block text-[clamp(20px,2vw,28px)]/[1.3] tracking-[-.02em] lg:mb-2.5">
-          <Reveal>{lead}</Reveal>
-        </span>
-      )}
+    <h1 className="px-4 lg:px-[27px] pt-9 pb-11 text-center font-semibold text-balance lg:pt-12 lg:pb-16" style={{ "--accent": color } as CSSProperties}>
       {lines.map((line) => (
-        <span key={line} className="block text-[clamp(30px,3.4vw,48px)]/[1.2] tracking-[-.03em]">
+        <span key={line} className="block text-[min((100vw_-_58px)/13.8,clamp(30px,3.4vw,48px))]/[1.2] tracking-[-.03em]">
           <Reveal mark="font-semibold text-(--accent)">{line}</Reveal>
         </span>
       ))}
@@ -81,11 +76,13 @@ function Heading({ lead, lines, color }: CaseStudy["heading"] & { color: string 
   );
 }
 
-/** Hàng thông tin nhỏ phía trên tiêu đề. */
+/** Thông tin nhỏ phía trên tiêu đề. Điện thoại: loại bài một hàng, thời gian và phút đọc hàng dưới. Màn rộng hơn: chung một hàng. */
 function Meta({ tag, items }: CaseStudy["meta"]) {
   return (
     <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px]/[16.5px] tracking-[.03em] text-body uppercase lg:text-[12px]/[18px]">
-      <li className="border border-line px-2.5 py-1 font-semibold text-title">{tag}</li>
+      <li className="max-sm:flex max-sm:basis-full max-sm:justify-center">
+        <span className="block border border-line px-2.5 py-1 font-semibold text-title">{tag}</span>
+      </li>
       {items.map((item, i) => (
         <li key={item} className="flex items-center gap-4">
           {i > 0 && <span aria-hidden className="size-1 bg-sub max-sm:hidden" />}
@@ -100,7 +97,7 @@ function Section({ section: { id, title, intro, blocks }, no, color, open }: { s
   /* Phần cuối cao ít nhất bằng mục lục, để đọc tới cuối mục lục vẫn đứng yên */
   const last = "lg:last:grid lg:last:min-h-(--toc) lg:last:grid-rows-[auto_1fr]";
   return (
-    <section id={id} className={`relative scroll-mt-[72px] border-t border-transparent px-[27px] lg:scroll-mt-0 ${last}`}>
+    <section id={id} className={`relative scroll-mt-16 border-t border-transparent px-[27px] md:scroll-mt-[72px] lg:scroll-mt-0 ${last}`}>
       <Line dir="x" className="inset-x-0 -top-px bg-line-strong" />
       <p className="absolute top-[15px] left-[11px] text-[10px]/[13px] tracking-[.04em] text-sub max-lg:hidden">
         <Reveal>{`[${String(no).padStart(2, "0")}]`}</Reveal>

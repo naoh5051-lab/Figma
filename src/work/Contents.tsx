@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { BackLink } from "./BackLink";
 import type { CaseSection } from "./types";
 
@@ -22,7 +22,7 @@ function useCurrent(sections: CaseSection[]) {
   return current;
 }
 
-/** Mục lục đi theo khi cuộn: máy tính là cột bên trái, điện thoại là thanh nhỏ dưới menu, bấm để mở. Đầu mục lục luôn có đường về danh sách dự án. */
+/** Mục lục đi theo khi cuộn: máy tính là cột bên trái, điện thoại là thanh nhỏ dính liền dưới menu, bấm để mở. Đầu mục lục luôn có đường về danh sách dự án. */
 export function Contents({ sections }: { sections: CaseSection[] }) {
   const current = useCurrent(sections);
   return (
@@ -68,9 +68,26 @@ function ItemLink({ section, i, active, className, onClick }: { section: CaseSec
   );
 }
 
+/** Đã dính vào dưới menu (menu thu gọn trên điện thoại kết thúc ở 64px) thì có bóng đổ như menu. */
+function useStuck(box: RefObject<HTMLElement | null>) {
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    const update = () => setStuck(box.current!.getBoundingClientRect().top <= 64);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [box]);
+  return stuck;
+}
+
 function MobileBar({ sections, current }: Props) {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLElement>(null);
+  const stuck = useStuck(box);
 
   /* Bấm ra ngoài hoặc nhấn Esc thì đóng */
   useEffect(() => {
@@ -86,11 +103,15 @@ function MobileBar({ sections, current }: Props) {
   }, [open]);
 
   return (
-    <nav ref={box} aria-label="Contents" className="sticky top-[72px] z-40 border-b border-line bg-panel lg:hidden">
+    <nav
+      ref={box}
+      aria-label="Contents"
+      className={`sticky top-16 z-40 border-b border-line bg-panel transition-shadow duration-300 md:top-[72px] lg:hidden ${stuck ? "shadow-[0_6px_20px_rgb(0_0_0/.4)] light:shadow-[0_6px_20px_rgb(0_0_0/.12)]" : ""}`}
+    >
       <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex h-12 w-full items-center gap-3 px-[27px] text-left text-[16px]/[22px]">
         <span className="w-[22px] shrink-0 text-[11px]/[22px] tracking-[.04em] text-sub">{no(current)}</span>
         <span className="truncate font-semibold">{name(sections[current])}</span>
-        <span aria-hidden className={`ml-auto transition-[rotate] duration-200 ${open ? "-rotate-90" : "rotate-90"}`}>
+        <span aria-hidden className={`ml-auto transition-[rotate] duration-200 max-md:-mr-[5px] ${open ? "-rotate-90" : "rotate-90"}`}>
           →
         </span>
       </button>

@@ -14,8 +14,8 @@ Mọi thứ có hình thức (code giao diện, icon, ảnh, minh hoạ, animati
 |---|---|---|---|
 | [colors.md](colors.md) | Màu | [Figma – Template](https://www.figma.com/design/9rzmgMPmkNFukFTOvbjOyI/Untitled?node-id=119-4122) | 29/12/2026 |
 | [logo.md](logo.md) | Logo, favicon, con trỏ | [Figma – logo/HN](https://www.figma.com/design/9rzmgMPmkNFukFTOvbjOyI/Untitled?node-id=337-2246) | 29/12/2026 |
-| [typography.md](typography.md) | Chữ | [Figma – Template](https://www.figma.com/design/9rzmgMPmkNFukFTOvbjOyI/Untitled?node-id=119-4122) | 29/12/2026 |
-| [layout.md](layout.md) | Bố cục | [Figma – Template](https://www.figma.com/design/9rzmgMPmkNFukFTOvbjOyI/Untitled?node-id=119-4122) | 28/12/2026 |
+| [typography.md](typography.md) | Chữ | [Figma – Template](https://www.figma.com/design/9rzmgMPmkNFukFTOvbjOyI/Untitled?node-id=119-4122) | 31/12/2026 |
+| [layout.md](layout.md) | Bố cục | [Figma – Template](https://www.figma.com/design/9rzmgMPmkNFukFTOvbjOyI/Untitled?node-id=119-4122) | 31/12/2026 |
 | [components.md](components.md) | Nút, thẻ, link, các bước | [Figma – Template](https://www.figma.com/design/9rzmgMPmkNFukFTOvbjOyI/Untitled?node-id=119-4122) | 29/12/2026 |
 | [illustration.md](illustration.md) | Minh hoạ | [Figma – Template](https://www.figma.com/design/9rzmgMPmkNFukFTOvbjOyI/Untitled?node-id=119-4122) | 30/12/2026 |
 

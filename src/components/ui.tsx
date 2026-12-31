@@ -117,8 +117,8 @@ export const rainbow: [string, number][] = [
 export const roll =
   "relative block group-hover:transition-[translate] group-hover:duration-250 group-hover:ease-in-out motion-reduce:transition-none!";
 
-/** Nhịp lún xuống khi bấm, chung cho nút chính và link có mũi tên. */
-const press = "transition-[scale] duration-250 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none";
+/** Nhịp lún xuống khi bấm, chung cho nút chính, link có mũi tên và nút ↑ về đầu trang. */
+export const press = "transition-[scale] duration-250 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none";
 
 /** Nút chính viền nhiều màu, rê chuột vào thì viền có vệt sáng theo con trỏ và mũi tên trượt một lượt. width: bề rộng nút trong thiết kế, để vòng màu đúng góc. */
 export function Button({ href, width, children }: { href: string; width: number; children: string }) {

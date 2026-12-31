@@ -72,10 +72,11 @@ export type CaseSection = {
 };
 
 export type CaseStudy = {
-  /** Tiêu đề đầu trang: lead là dòng nhỏ phía trên, mỗi phần tử của lines là một dòng lớn. Chữ giữa hai dấu ** mang màu của dự án. */
-  heading: { lead?: string; lines: string[] };
+  /** Tiêu đề đầu trang: luôn đúng hai vế, mỗi vế tối đa 45 ký tự, cùng cỡ chữ. Chữ giữa hai dấu ** mang màu của dự án. */
+  heading: { lines: [string, string] };
   color: string;
   meta: { tag: string; items: string[] };
+  /** Ảnh bìa, tỉ lệ 1432 × 700. */
   cover: Shot;
   /** Bài trưng bày: chữ và ảnh trong một mục đứng liền nhau, chỉ kẻ đường chia giữa các mục. */
   showcase?: boolean;

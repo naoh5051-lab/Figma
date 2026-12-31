@@ -159,7 +159,7 @@ export function preload(mount: () => void) {
     const leon = character!;
     const place = part(leon, "ring").getBoundingClientRect();
     const zoom = place.width / monitor.width;
-    const block = createBlock(bar, stage, scale);
+    const block = createBlock(bar, scale);
     removeBlock = block.remove;
     gsap.set(stage, { clipPath: "none" });
     bar.showMenu();

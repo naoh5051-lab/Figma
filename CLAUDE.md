@@ -8,6 +8,15 @@ Dự án mới, trống. Chỉ cài sẵn thư viện (xem `package.json`).
 ## Nguyên tắc
 Chỉ làm đúng những gì Hoàn mô tả. Không tự thêm code, file, thư mục, hiệu ứng, màu, font, layout hay nội dung chưa được yêu cầu; cần gì thêm thì hỏi trước.
 
+## Tiêu đề tab trình duyệt (mọi trang, kể cả trang thêm sau này)
+- `<title>` chỉ ghi **tên trang**, không thêm đuôi "– Hoan Nguyen" hay tên web. Vd: `Projects`, `UniChat`, `Under development`.
+- Ngoại lệ duy nhất: trang chủ giữ `Hoan Nguyen – Product Designer`.
+- Tạo trang mới (thường là chép từ trang cũ) → kiểm tra lại `<title>` trước khi báo xong.
+
+## Trang bài viết (mọi bài, kể cả bài thêm sau)
+- Chỉnh gì ở một bài thì đặt thành **quy định chung có số đo** và áp cho tất cả bài, không canh theo cảm tính hay theo nội dung của một bài. Sửa ở khuôn chung (`src/work/CasePage.tsx`), không thêm ngoại lệ riêng cho từng bài.
+- Quy định nằm ở `guidelines/layout.md`, mục "Trang bài viết". Đổi khuôn chung thì cập nhật mục đó luôn. Thêm bài mới thì làm theo danh sách kiểm tra ở cuối mục.
+
 ## Quy tắc style (bắt buộc cho toàn dự án)
 - `guidelines/` là **nguồn style duy nhất**. Đọc `guidelines/README.md` và file guideline liên quan **trước khi** tạo bất cứ thứ gì có hình thức: code giao diện, icon, ảnh, minh hoạ, animation, hoặc gọi AI provider (Higgsfield, Figma generate…).
 - Khi gọi AI provider: dùng phần "Prompt cho AI provider" của guideline tương ứng, không tự chế style.

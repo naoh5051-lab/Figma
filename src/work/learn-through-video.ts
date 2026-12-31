@@ -20,7 +20,7 @@ const now = {
 };
 
 export const learnThroughVideo: CaseStudy = {
-  heading: { lead: "Optimizing the Learn Through Video Experience", lines: ["to Reduce Feature Drop-off"] },
+  heading: { lines: ["Optimizing the Learn Through Video Experience", "to Reduce Feature Drop-off"] },
   color: "var(--color-yellow)",
   meta: { tag: "UX case study", items: ["March 2026 – April 2026"] },
   cover: { src: `${folder}/cover.webp`, width: 1432, height: 700, alt: "HeyJapan video learning screens on a night sky with floating lanterns" },

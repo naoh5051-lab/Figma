@@ -6,17 +6,8 @@ import { COLORS, type createBar } from "./bar";
  * Khối tím trơn nằm trùng khít lên khối pixel của thanh, bên dưới giấu sẵn màn hình của Leon.
  * scale: thanh đang nhỏ bao nhiêu so với menu.
  */
-export function createBlock(bar: ReturnType<typeof createBar>, stage: HTMLElement, scale: number) {
-  const { area, stacked } = bar;
-  /* Điện thoại: khối lấy cả thanh, ô logo có nền tối che lên */
-  const fill = stacked ? { left: 1, top: 1, width: area.width - 2, height: area.height - 2 } : bar.fill;
-  if (stacked) {
-    const logo = document.createElement("i");
-    logo.className = "preloader-logo";
-    Object.assign(logo.style, { left: `${area.left}px`, top: `${area.top}px`, width: `${bar.logoWidth}px`, height: `${area.height / 2}px` });
-    stage.prepend(logo);
-  }
-
+export function createBlock(bar: ReturnType<typeof createBar>, scale: number) {
+  const { area, fill } = bar;
   const el = document.createElement("div");
   el.className = "preloader-block";
   el.ariaHidden = "true";
@@ -28,7 +19,7 @@ export function createBlock(bar: ReturnType<typeof createBar>, stage: HTMLElemen
   const middleX = area.left + area.width / 2;
   const middleY = area.top + area.height / 2 + bar.middle;
   gsap.set(el, {
-    zIndex: stacked ? 59 : 61, // máy tính: nằm trên khung thanh (60). Điện thoại: nằm dưới, để ô logo che lên
+    zIndex: 61, // nằm trên khung thanh (60)
     left: middleX + (fill.left - area.width / 2) * scale,
     top: middleY + (fill.top - area.height / 2) * scale,
     width: fill.width * scale,

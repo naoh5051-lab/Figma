@@ -9,7 +9,7 @@
 export const links = {
   notReady: "/404.html", // nơi mọi nút chưa có đường dẫn dẫn tới
   projectPage: "/projects/", // trang Project riêng: tab Project trên thanh menu, nút View more projects, link All projects ở trang case
-  contactPage: "", // trang Contact riêng, dùng cho tab Contact me trên thanh menu
+  contactPage: "", // trang Contact riêng, dùng cho tab Contact me trên thanh menu và link Contact ở chân trang
   downloadCv: "",
   linkedin: "https://www.linkedin.com/in/ho%C3%A0n-nguy%E1%BB%85n-ph%C6%B0%C6%A1ng-5256aa234/",
   behance: "https://www.behance.net/naoh1505",
@@ -22,6 +22,10 @@ export const header = {
     { label: "Project", href: links.projectPage },
     { label: "Contact me", href: links.contactPage, highlight: true },
   ],
+  menu: "Menu", // ba tên này chỉ máy đọc màn hình đọc: ngăn kéo menu, nút ☰ và nút ✕ trên điện thoại
+  openMenu: "Open menu",
+  closeMenu: "Close menu",
+  backToTop: "Back to top", // tên của nút ↑ ở góc dưới bên phải, chỉ máy đọc màn hình đọc
 };
 
 export const hero = {
@@ -167,8 +171,9 @@ export const footer = {
       items: [
         { label: "Intro", href: "/#top" },
         { label: "Philosophy", href: "/#philosophy" },
+        { label: "How I work", href: "/#how-i-work" },
         { label: "Work", href: "/#projects" },
-        { label: "Contact", href: "#contact" },
+        { label: "Contact", href: links.contactPage },
       ],
     },
     {
