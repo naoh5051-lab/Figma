@@ -90,7 +90,7 @@ export const learnThroughVideo: CaseStudy = {
           items: [
             { text: "Recording stops before learners finish the line" },
             { text: "Correct speech still gets marked wrong" },
-            { text: "Paywall feels too strict, even for paying users" },
+            { text: "Scores show what's wrong, not how to fix it" },
             { text: "Favorite anime are missing or locked behind Premium" },
             { text: "Too fast and too hard for beginners" },
             { text: "No way to replay or loop a single line" },
