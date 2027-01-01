@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { Reveal, RevealName } from "../components/reveal";
+import { DrawnName } from "../components/drawn-name";
+import { Reveal } from "../components/reveal";
 // LIGHT MODE
 // import { ThemeSwitch } from "../components/theme";
 import { Frame, Line, Link } from "../components/ui";
@@ -49,7 +50,7 @@ export function Footer() {
                 <span aria-hidden className={`bottom-full ${moreLines}`} />
                 <span aria-hidden className={`top-full ${moreLines}`} />
               </div>
-              <RevealName src="/images/brand/name-outline.svg" width={1416} height={452} />
+              <DrawnName />
             </div>
             <Line dir="x" className="inset-x-0 bottom-0 bg-line-soft" />
           </div>

@@ -168,7 +168,24 @@ html:has(dialog[open]) {
 @keyframes reveal-rise {
   from {
     opacity: 0;
-    transform: translateY(var(--rise, 100%));
+    transform: translateY(100%);
+  }
+}
+
+/* Một nét của tên ở cuối trang tự vẽ ra: đặt bút nhẹ, chạy đều rồi chậm dần tới khi nhấc bút. --from: 1 chạy từ đầu nét, -1 chạy từ cuối nét.
+   Thời lượng đặt trong components/drawn-name.tsx. Lúc chưa vẽ thì nét lùi quá đầu 2% để không lộ chấm nhỏ.
+   Phải có đơn vị px, thiếu thì nét bật hiện một phát thay vì chạy dần */
+@utility draw-line {
+  stroke-dasharray: 1 1.1;
+  animation: draw-line 2.5s cubic-bezier(0.3, 0.15, 0.5, 1) both;
+}
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: calc(var(--from) * 1.02px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
   }
 }
 

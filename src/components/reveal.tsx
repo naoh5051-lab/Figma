@@ -105,29 +105,3 @@ export function Reveal({ children, mark = "font-semibold" }: { children: string;
     </span>
   );
 }
-
-/** Tên lớn dạng hình ở cuối trang, xuất hiện cùng kiểu với chữ. */
-export function RevealName({ src, width, height }: { src: string; width: number; height: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [delay, setDelay] = useState<number | "wait" | "done">(reducedMotion ? "done" : "wait");
-  useSeen(ref, setDelay);
-  const running = typeof delay === "number";
-  return (
-    // Chữ chỉ chiếm khoảng giữa hình (34,4% – 65,6% chiều cao), nên khung cắt cũng nằm ở đó
-    <span
-      ref={ref}
-      className={`absolute inset-0 block ${running ? "[--rise:32%] [clip-path:inset(34.4%_0)]" : ""}`}
-      style={delay === "wait" ? { opacity: 0 } : undefined}
-      onAnimationEnd={() => setDelay("done")}
-    >
-      <img
-        src={src}
-        width={width}
-        height={height}
-        alt=""
-        className={`line-art h-auto w-full ${running ? "reveal-rise" : ""}`}
-        style={running ? { animationDelay: `${delay}s`, animationDuration: "1.2s" } : undefined}
-      />
-    </span>
-  );
-}
