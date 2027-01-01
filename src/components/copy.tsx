@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { copy as words } from "../content";
-import { PixelFill, press } from "./ui";
+import { PixelFill, press, Underlined } from "./ui";
 
 /** Chép xong thì nút hiện dấu ✓ trong bấy nhiêu mili giây rồi trở lại như cũ. */
 const DONE_TIME = 1600;
@@ -19,14 +19,11 @@ export function CopyButton({ text, name, small }: { text: string; name: string; 
   };
 
   return (
-    <button type="button" aria-label={`${words.label} ${name}`} onClick={copy} className={small ? smallBox : `${rowButton} ${press}`}>
-      <PixelFill color="bg-tab-hover" />
-      <span className={`relative flex items-center gap-2 ${small ? `group-active:scale-94 ${press}` : ""}`}>
-        {/* Hai ô vuông chồng nhau; chép xong thì thành dấu ✓ */}
-        <svg aria-hidden width={14} height={14} fill="none" stroke="currentColor" strokeWidth={1.5}>
-          <path d={done ? "M1.5 7.5l3.5 3.5 7.5-8" : "M4.75 4.75h8.5v8.5h-8.5zM9.25 4.5V.75H.75v8.5H4.5"} />
-        </svg>
-        {!small && <span className="max-sm:hidden">{done ? words.done : words.label}</span>}
+    <button type="button" aria-label={`${words.label} ${name}`} onClick={copy} className={small ? smallBox : rowLink}>
+      {small && <PixelFill color="bg-tab-hover" />}
+      <span className={`relative flex items-center gap-2 group-active:scale-94 ${press}`}>
+        {!small && <Underlined>{done ? words.done : words.label}</Underlined>}
+        <CopyIcon done={done} />
       </span>
       <span role="status" className="sr-only">
         {done && words.done}
@@ -35,8 +32,24 @@ export function CopyButton({ text, name, small }: { text: string; name: string; 
   );
 }
 
+/** Hai ô vuông chồng nhau. Rê chuột vào nút (có `group`) thì ô trước trượt chéo ra ngoài, rồi ô mới tách ra từ ô sau (`copy-redraw` trong index.css). Chép xong thì thành dấu ✓. */
+function CopyIcon({ done }: { done: boolean }) {
+  return (
+    <svg aria-hidden width={14} height={14} fill="none" stroke="currentColor" strokeWidth={1.5} className="shrink-0 overflow-hidden">
+      {done ? (
+        <path d="M1.5 7.5l3.5 3.5 7.5-8" />
+      ) : (
+        <>
+          <path d="M9.25 4.5V.75H.75v8.5H4.5" />
+          <path d="M4.75 4.75h8.5v8.5h-8.5z" className="group-hover:copy-redraw" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 const smallBox = "group relative grid size-7 shrink-0 place-items-center text-title";
 
-/** Nút ở cuối mỗi dòng trong popup Contact: viền mảnh, rê chuột thì nền lan ra thành ô pixel như các nút trên menu. Điện thoại chỉ còn hình. */
-export const rowButton =
-  "group relative grid h-11 w-[108px] shrink-0 place-items-center border border-line text-[12px]/[18px] font-semibold tracking-[.03em] text-title uppercase active:scale-97 max-sm:w-11";
+/** Hành động ở cuối mỗi dòng trong popup Contact: chữ gạch chân như View case. Vùng bấm cao 44 để ngón tay dễ trúng. */
+export const rowLink =
+  "group flex h-11 shrink-0 items-center text-[12px]/[18px] font-semibold tracking-[.04em] whitespace-nowrap text-title uppercase max-sm:-my-[13px]";

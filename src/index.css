@@ -325,6 +325,27 @@ html:has(dialog[open]) {
   }
 }
 
+/* Icon Copy khi rê chuột, cùng nhịp với gạch chân ở trên: ô vuông trước trượt chéo ra khỏi icon, rồi ô mới tách ra từ ô sau. Icon rộng 14, hai ô lệch nhau 4 */
+@utility copy-redraw {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: copy-redraw 0.5s ease-in-out;
+  }
+}
+@keyframes copy-redraw {
+  0% {
+    translate: 0;
+  }
+  40% {
+    translate: 10px 10px;
+  }
+  40.01% {
+    translate: -4px -4px;
+  }
+  100% {
+    translate: 0;
+  }
+}
+
 /*
  * Link chữ, quy chuẩn chung ở guidelines/components.md. Gạch chân vẽ bằng nền nên chữ dài mấy dòng vẫn đúng. Đặt lên chính link hoặc phần chữ trong link.
  * link-line: bình thường không có gạch chân, rê chuột thì gạch chân chạy ra từ trái sang phải, rời chuột thì mất ngay.

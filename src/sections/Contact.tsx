@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import { CopyButton, rowButton } from "../components/copy";
+import { CopyButton, rowLink } from "../components/copy";
 import { slide, type useDialog } from "../components/dialog";
-import { Button, Link, PixelFill, press, roll } from "../components/ui";
+import { ArrowText, Button, Link, PixelFill, press } from "../components/ui";
 import { contact } from "../content";
 
 /** Popup mở ra khi bấm Contact me. Đóng bằng nút ✕, phím Esc hoặc bấm ra vùng tối. */
@@ -42,16 +42,8 @@ export function Contact({ popup }: { popup: ReturnType<typeof useDialog> }) {
             {contact.rows.map(({ label, value, href }) => (
               <Row key={label} label={label} value={value} copy={!href}>
                 {href ? (
-                  <Link href={href} aria-label={`${contact.visit} ${label}`} className={`${rowButton} ${press}`}>
-                    <PixelFill color="bg-tab-hover" />
-                    <span className="relative flex items-center gap-2">
-                      <span className="max-sm:hidden">{contact.visit}</span>
-                      <span aria-hidden className="-mx-1 overflow-hidden px-1">
-                        <span className={`${roll} group-hover:translate-x-5`}>
-                          →<span className="absolute top-0 right-5">→</span>
-                        </span>
-                      </span>
-                    </span>
+                  <Link href={href} aria-label={`${contact.visit} ${label}`} className={rowLink}>
+                    <ArrowText slot>{contact.visit}</ArrowText>
                   </Link>
                 ) : (
                   <CopyButton text={value} name={label} />
@@ -70,16 +62,16 @@ export function Contact({ popup }: { popup: ReturnType<typeof useDialog> }) {
   );
 }
 
-/** Một dòng: nhãn, nội dung, nút ở cuối. Điện thoại thì nhãn nằm trên nội dung. copy: cho phép bôi đen để chép. */
+/** Một dòng: nhãn, nội dung, hành động ở cuối. Điện thoại thì nhãn và hành động nằm trên, nội dung nằm dưới. copy: cho phép bôi đen để chép. */
 function Row({ label, value, copy, children }: { label: string; value: string; copy: boolean; children: ReactNode }) {
   return (
     <div className="grid grid-cols-[1fr_auto] items-center gap-x-3 border-t border-line py-3.5 sm:grid-cols-[104px_1fr_auto]">
       <dt className="text-[11px]/[16.5px] tracking-[.03em] text-sub uppercase">{label}</dt>
       <dd className="contents">
-        <span data-copyable={copy || undefined} className="text-[16px]/[24px] font-semibold tracking-[-.02em] max-sm:row-start-2 sm:text-[22px]/[26px]">
+        <span data-copyable={copy || undefined} className="text-[16px]/[24px] font-semibold tracking-[-.02em] max-sm:col-span-2 max-sm:row-start-2 sm:text-[22px]/[26px]">
           {value}
         </span>
-        <span className="max-sm:row-span-2 max-sm:row-start-1 max-sm:col-start-2">{children}</span>
+        <span className="max-sm:col-start-2 max-sm:row-start-1">{children}</span>
       </dd>
     </div>
   );

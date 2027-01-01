@@ -168,7 +168,7 @@ export function Button({ href, width, children }: { href: string; width: number;
 }
 
 /** Chữ gạch chân. Rê chuột vào link (có `group`) thì gạch chân rút đi rồi chạy lại từ trái sang phải. */
-function Underlined({ children }: { children: string }) {
+export function Underlined({ children }: { children: string }) {
   return (
     <span className="relative">
       {children}
@@ -177,10 +177,10 @@ function Underlined({ children }: { children: string }) {
   );
 }
 
-/** Mũi tên của link gạch chân. Rê chuột vào link (có `group`) thì trượt ra, mũi tên mới trượt vào. back: mũi tên quay về. */
-function LinkArrow({ back }: { back?: boolean }) {
+/** Mũi tên của link gạch chân. Rê chuột vào link (có `group`) thì trượt ra, mũi tên mới trượt vào. back: mũi tên quay về. slot: nằm giữa ô rộng 14, bằng icon Copy, để thẳng cột với nó. */
+function LinkArrow({ back, slot }: { back?: boolean; slot?: boolean }) {
   return (
-    <span aria-hidden className={`-mx-1 overflow-hidden px-1 ${back ? "rotate-180" : ""}`}>
+    <span aria-hidden className={`-mx-1 overflow-hidden px-1 ${back ? "rotate-180" : ""} ${slot ? "flex w-[22px] justify-center" : ""}`}>
       <span className={`${roll} group-hover:translate-x-4`}>
         →
         <span className="absolute top-0 right-4">→</span>
@@ -190,12 +190,12 @@ function LinkArrow({ back }: { back?: boolean }) {
 }
 
 /** Ruột của link có mũi tên, đặt trong link có `group`. Bấm vào thì chữ và mũi tên cùng thu nhỏ. Link nhỏ nên thu nhiều hơn nút chính (94% so với 97%) thì mắt mới thấy lún bằng nhau. */
-export function ArrowText({ back, children }: { back?: boolean; children: string }) {
+export function ArrowText({ back, slot, children }: { back?: boolean; slot?: boolean; children: string }) {
   return (
     <span className={`flex items-center gap-2 group-active:scale-94 ${press}`}>
       {back && <LinkArrow back />}
       <Underlined>{children}</Underlined>
-      {!back && <LinkArrow />}
+      {!back && <LinkArrow slot={slot} />}
     </span>
   );
 }
