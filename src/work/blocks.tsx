@@ -13,7 +13,7 @@ const Cite = ({ quote, className = "" }: { quote: Quote; className?: string }) =
     {quote.link && (
       <>
         {" ("}
-        <Link href={quote.link.href} className="text-body underline decoration-1 underline-offset-4">
+        <Link href={quote.link.href} className="link-redraw text-body">
           {quote.link.label}
         </Link>
         {")"}

@@ -6,10 +6,13 @@
  * Nội dung các trang case nằm trong src/work/.
  */
 
+/** Chỉ hiện để chép, không tự mở ứng dụng mail hay gọi. Dùng ở chân trang và popup Contact. */
+const email = "hoan15051998@gmail.com";
+const phone = "+84 964 979 075";
+
 export const links = {
   notReady: "/404.html", // nơi mọi nút chưa có đường dẫn dẫn tới
   projectPage: "/projects/", // trang Project riêng: tab Project trên thanh menu, nút View more projects, link All projects ở trang case
-  contactPage: "", // trang Contact riêng, dùng cho tab Contact me trên thanh menu và link Contact ở chân trang
   downloadCv: "",
   linkedin: "https://www.linkedin.com/in/ho%C3%A0n-nguy%E1%BB%85n-ph%C6%B0%C6%A1ng-5256aa234/",
   behance: "https://www.behance.net/naoh1505",
@@ -17,11 +20,12 @@ export const links = {
 
 export const header = {
   name: "Hoan Nguyen",
+  /** highlight: nút nổi bật, bấm thì mở popup Contact (nội dung ở `contact` bên dưới) chứ không sang trang khác. */
   tabs: [
     { label: "Home", href: "/#top" },
     { label: "Project", href: links.projectPage },
-    { label: "Contact me", href: links.contactPage, highlight: true },
-  ],
+    { label: "Contact me", highlight: true },
+  ] as { label: string; href?: string; highlight?: boolean }[],
   menu: "Menu", // ba tên này chỉ máy đọc màn hình đọc: ngăn kéo menu, nút ☰ và nút ✕ trên điện thoại
   openMenu: "Open menu",
   closeMenu: "Close menu",
@@ -41,6 +45,25 @@ export const hero = {
     { label: "Location", value: "Hanoi, VN" },
   ],
 };
+
+/** Popup mở ra khi bấm Contact me. Dòng có href thì cuối dòng là nút đi tới đó, không có thì là nút chép. */
+export const contact = {
+  name: "Contact", // tên này và `close` chỉ máy đọc màn hình đọc
+  label: "// CONTACT",
+  title: "LET'S",
+  accent: "TALK", // phần màu brand
+  rows: [
+    { label: "Email", value: email },
+    { label: "Phone", value: phone },
+    { label: "LinkedIn", value: "Hoan Nguyen Phuong", href: links.linkedin },
+  ] as { label: string; value: string; href?: string }[],
+  visit: "Visit",
+  cta: hero.cta,
+  close: "Close",
+};
+
+/** Chữ trên nút chép. */
+export const copy = { label: "Copy", done: "Copied" };
 
 export const philosophy = {
   label: "[831,0] // S1 — PHILOSOPHY",
@@ -172,13 +195,15 @@ export const footer = {
         { label: "Intro", href: "/#top" },
         { label: "Philosophy", href: "/#philosophy" },
         { label: "How I work", href: "/#how-i-work" },
-        { label: "Work", href: "/#projects" },
-        { label: "Contact", href: links.contactPage },
+        { label: "Projects", href: "/#projects" },
       ],
     },
     {
       title: "Contact",
-      items: [{ label: "hoan15051998@gmail.com", href: "mailto:hoan15051998@gmail.com" }],
+      items: [
+        { label: email, copy: "email" }, // copy: không phải link, cuối dòng có nút chép
+        { label: phone, copy: "phone" },
+      ],
     },
     {
       title: "Social",
@@ -187,9 +212,9 @@ export const footer = {
         { label: "Behance", href: links.behance },
       ],
     },
-  ],
+  ] as { title: string; items: { label: string; href?: string; copy?: string }[] }[],
   copyright: "©2026 Hoan Nguyen Phuong. All rights reserved.",
-  backToTop: "Back to top ↑",
+  backToTop: "Back to top", // mũi tên ↑ nằm ở Footer.tsx
 };
 
 /** Trang "đang phát triển", hiện khi bấm vào nút chưa có đường dẫn. */

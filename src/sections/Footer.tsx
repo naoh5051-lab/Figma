@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
+import { CopyButton } from "../components/copy";
 import { DrawnName } from "../components/drawn-name";
 import { Reveal } from "../components/reveal";
 // LIGHT MODE
 // import { ThemeSwitch } from "../components/theme";
-import { Frame, Line, Link } from "../components/ui";
+import { Frame, Line, Link, press, roll } from "../components/ui";
 import { footer } from "../content";
 
 /* 144px trên cùng của hình lưới chỉ có các đường dọc */
@@ -15,7 +16,7 @@ export function Footer() {
       <div className="relative border border-transparent full:flex full:min-h-0 full:flex-1 full:flex-col">
         <Frame color="bg-line-soft" />
         <div className="overflow-hidden full:flex full:min-h-0 full:flex-1 full:flex-col">
-          <div className="-mx-px -mt-px grid shrink-0 sm:grid-cols-[1fr_minmax(262px,1fr)_1fr] xl:min-h-[216px] full:min-h-[max(216px,26svh)] xl:grid-cols-[444fr_200fr_minmax(262px,264fr)_200fr_308fr]">
+          <div className="-mx-px -mt-px grid shrink-0 sm:grid-cols-[200fr_minmax(310px,340fr)_160fr] xl:min-h-[216px] full:min-h-[max(216px,26svh)] xl:grid-cols-[444fr_200fr_minmax(320px,340fr)_160fr_272fr]">
             <Cell className="pt-6! pl-6! sm:max-xl:col-span-3">
               <p className="max-w-[330px] text-[22px]/[1.02] font-semibold tracking-[-.022em] uppercase">
                 <Reveal>{footer.tagline}</Reveal>
@@ -27,13 +28,24 @@ export function Footer() {
                   <Reveal>{column.title}</Reveal>
                 </h2>
                 <ul className="mt-[21.5px] flex flex-col gap-[11px] text-[16px]/[23px] tracking-[-.005em] text-body">
-                  {column.items.map((item) => (
-                    <li key={item.label}>
-                      <Link href={item.href}>
-                        <Reveal>{item.label}</Reveal>
-                      </Link>
-                    </li>
-                  ))}
+                  {column.items.map(({ label, href, copy }) =>
+                    copy ? (
+                      <li key={label} className="flex h-[23px] items-center justify-between gap-4">
+                        <span data-copyable>
+                          <Reveal>{label}</Reveal>
+                        </span>
+                        <span data-appear="fade" className="-mr-[7px]">{/* hình cách vạch ngăn cột đúng bằng lề trái của chữ */}
+                          <CopyButton small text={label} name={copy} />
+                        </span>
+                      </li>
+                    ) : (
+                      <li key={label}>
+                        <Link href={href} className="link-line">
+                          <Reveal>{label}</Reveal>
+                        </Link>
+                      </li>
+                    ),
+                  )}
                 </ul>
               </Cell>
             ))}
@@ -59,22 +71,34 @@ export function Footer() {
             <p className="text-sub">
               <Reveal>{footer.copyright}</Reveal>
             </p>
-            <a href="#top" className="text-body">
-              <Reveal>{footer.backToTop}</Reveal>
-            </a>
-            {/* LIGHT MODE – công tắc sáng / tối. Khi mở khối này thì xoá thẻ <a> "Back to top" ngay phía trên.
+            <BackToTop />
+            {/* LIGHT MODE – công tắc sáng / tối. Khi mở khối này thì xoá <BackToTop /> ngay phía trên.
                 Điện thoại: "Back to top" giữ chỗ bên trái, công tắc nằm bên phải
             <div className="flex items-center gap-8 max-sm:w-full max-sm:flex-row-reverse max-sm:justify-between">
               <ThemeSwitch />
-              <a href="#top" className="text-body">
-                <Reveal>{footer.backToTop}</Reveal>
-              </a>
+              <BackToTop />
             </div>
             */}
           </div>
         </div>
       </div>
     </footer>
+  );
+}
+
+/** Chữ có gạch chân chạy ra, mũi tên trượt lên, như mọi link có mũi tên. */
+function BackToTop() {
+  return (
+    <a href="#top" data-appear="rise" className="group text-body">
+      <span className={`flex gap-1 group-active:scale-94 ${press}`}>
+        <span className="link-line">{footer.backToTop}</span>
+        <span aria-hidden className="overflow-hidden">
+          <span className={`${roll} group-hover:-translate-y-[16.5px]`}>
+            ↑<span className="absolute top-[16.5px] left-0">↑</span>
+          </span>
+        </span>
+      </span>
+    </a>
   );
 }
 

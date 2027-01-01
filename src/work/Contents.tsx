@@ -59,10 +59,12 @@ function ItemLink({ section, i, active, className, onClick }: { section: CaseSec
       href={`#${section.id}`}
       onClick={onClick}
       aria-current={active ? "location" : undefined}
-      className={`flex items-baseline gap-3 text-[16px]/[22px] transition-colors duration-200 hover:text-title ${active ? "font-semibold text-title" : "text-sub"} ${className}`}
+      className={`flex items-baseline gap-3 text-[16px]/[22px] transition-colors duration-200 ${active ? "font-semibold text-title" : "text-sub"} ${className}`}
     >
       <span className="w-[22px] shrink-0 text-[11px]/[22px] font-normal tracking-[.04em]">{no(i)}</span>
-      {name(section)}
+      <span>
+        <span className="link-line">{name(section)}</span>
+      </span>
       {active && <span aria-hidden className="ml-auto size-2 shrink-0 self-center bg-brand" />}
     </a>
   );

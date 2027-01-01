@@ -12,6 +12,11 @@ Góc vuông, viền mảnh 1px, không đổ bóng (trừ thanh nav thu gọn). 
 - **Nút chính** (Download CV, View more projects): cao 44, góc vuông, viền 1px nhiều màu hồng → vàng → cyan → brand xoay quanh nút; ô mũi tên bên phải ngăn bằng một vạch mờ; đệm ngang 18 và 15.
   - *Rê chuột vào*: viền giữ nguyên, thêm một vệt trắng 1px nằm trên viền và quầng nhẹ cùng màu với đoạn viền đó. Vệt trượt theo con trỏ, con trỏ dừng thì vệt dừng, không tự chạy. Phía đối diện có vệt phụ mờ hơn. Hiện dần 0,4 giây, rời chuột thì tắt dần 0,6 giây. Mũi tên trượt ra mép phải của ô, mũi tên mới đi vào từ phía vạch ngăn, một lượt 0,25 giây như mọi mũi tên khác trên trang. Chữ đứng yên, không gạch chân.
   - *Khi bấm*: vệt loé sáng, nút thu còn 97%.
+- **Mọi link chữ, quy chuẩn chung** (Hoàn yêu cầu 01/01/2027): rê chuột vào link nào cũng phải có phản hồi cùng kiểu với View case, tức gạch chân 1px chạy từ trái sang phải và mũi tên (nếu có) trượt. Màu chữ giữ nguyên. Chạy một lượt mỗi lần rê vào, rời chuột thì về chỗ ngay. Link mới thêm thì chọn một trong ba loại:
+  - *Bình thường không gạch chân* (link ở footer, mục lục trang case): gạch chân chạy ra từ trái sang phải trong 0,3 giây.
+  - *Đã có sẵn gạch chân* (View case, All projects, link nguồn trích dẫn): gạch chân rút hết về bên phải rồi chạy lại từ trái, cả lượt 0,5 giây.
+  - *Có mũi tên* (thêm vào một trong hai loại trên, kể cả Back to top ↑): mũi tên trượt theo hướng nó chỉ trong 0,25 giây; khi bấm thì thu còn 94%.
+  - Không áp dụng cho tab trên menu, nút và logo: các phần này có hiệu ứng riêng. Điện thoại không có rê chuột nên không chạy.
 - **Link có mũi tên** (View case trong thẻ dự án, All projects ở trang case): không viền, gạch chân 1px cách chữ 4px, mũi tên đứng riêng cách 8px. Link quay về thì mũi tên đứng trước chữ và chỉ sang trái.
   - *Rê chuột vào*: gạch chân rút hết về bên phải rồi chạy lại từ trái sang phải, cả lượt 0,5 giây. Mũi tên trượt ra theo hướng nó chỉ, mũi tên mới trượt vào thế chỗ, 0,25 giây, cùng nhịp với Contact me trên menu. Màu giữ nguyên.
   - *Khi bấm*: chữ, gạch chân và mũi tên cùng thu còn 94%. Link nhỏ hơn nút nên thu nhiều hơn, để mắt thấy lún ngang nút chính. Không loé sáng.
@@ -24,8 +29,9 @@ Góc vuông, viền mảnh 1px, không đổ bóng (trừ thanh nav thu gọn). 
 
 ## Nên / Không nên
 - ✅ Nút chính dùng viền nhiều màu; link có mũi tên chỉ gạch chân.
+- ✅ Link chữ nào cũng có gạch chân chạy khi rê chuột, theo quy chuẩn chung ở trên.
 - ✅ Ánh sáng trên viền chỉ có ở nút chính và chỉ khi rê chuột vào. Bình thường nút không có quầng sáng.
-- ❌ Link gạch chân đổi màu, phát sáng hoặc có viền nhiều màu khi rê chuột: để dành cho nút chính.
+- ❌ Link đổi màu, phát sáng hoặc có viền nhiều màu khi rê chuột: để dành cho nút chính.
 - ❌ Bo góc, đổ bóng, nút tô đặc. Chỉ Contact me trên menu được tô đặc.
 
 ## Prompt cho AI provider
@@ -35,5 +41,7 @@ Góc vuông, viền mảnh 1px, không đổ bóng (trừ thanh nav thu gọn). 
 `Button`, `CaseLink`, `GradientRing` trong `src/components/ui.tsx`. Ánh sáng của nút chính: `RimLight` trong `src/components/rim-light.tsx`, độ sáng và tốc độ chỉnh ở `LIGHT` và `MOTION` đầu file.
 
 Link có mũi tên: đặt `ArrowText` (cùng file `ui.tsx`) trong link có class `group`, dùng ở `CaseLink` và `src/work/BackLink.tsx`. Nhịp gạch chân: `underline-redraw` trong `src/index.css`. Nhịp lún khi bấm: `press` trong `ui.tsx`, chung cho nút chính và link.
+
+Link chữ: đặt class `link-line` (bình thường không gạch chân) hoặc `link-redraw` (đã có gạch chân, nằm trong đoạn văn) lên link hoặc phần chữ trong link, đều ở `src/index.css`.
 
 Trạng thái chờ: `src/loading.html`, tự chèn vào mọi trang qua `vite.config.ts`.

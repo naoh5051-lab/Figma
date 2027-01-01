@@ -1,30 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { Frame, Link, press, roll } from "../components/ui";
+import { useDialog } from "../components/dialog";
+import { Frame, Link, PixelFill, press, roll } from "../components/ui";
 import { header } from "../content";
+import { Contact } from "./Contact";
 import { Drawer, MenuButton, useDrawer } from "./MobileMenu";
-
-const COLUMNS = 15;
-const ROWS = 6;
-
-/** Mỗi ô hiện trễ dần từ trái sang phải (0,22 giây), cộng thêm một chút ngẫu nhiên (tối đa 0,1 giây). */
-const randomPixels = () =>
-  Array.from({ length: COLUMNS * ROWS }, (_, i) => Math.round(((i % COLUMNS) / (COLUMNS - 1)) * 220 + Math.random() * 100));
-
-/** Nền tab lan ra thành từng ô pixel khi rê chuột, rời chuột thì tan đi cũng từ trái sang phải. */
-function PixelFill({ color }: { color: string }) {
-  const [delays] = useState(randomPixels);
-  return (
-    <span aria-hidden className="absolute inset-0 grid grid-cols-15 grid-rows-6">
-      {delays.map((delay, i) => (
-        <span
-          key={i}
-          className={`${color} opacity-0 transition-opacity delay-(--delay) duration-220 ease-linear group-hover:opacity-100 motion-reduce:transition-none`}
-          style={{ "--delay": `${delay}ms` } as CSSProperties}
-        />
-      ))}
-    </span>
-  );
-}
 
 /** Cuộn xuống quá chừng này px thì thu gọn, về lại đầu trang thì bung ra. */
 const COMPACT_AFTER = 24;
@@ -72,6 +51,7 @@ export function Header({ current }: { current?: string }) {
   const compact = useScrolled();
   const [nav, widths] = useLabelWidths();
   const drawer = useDrawer();
+  const contact = useDialog();
   return (
     <>
       {/* Điện thoại: bóng đổ nằm riêng một lớp, thấp hơn mục lục của trang case, để hai thanh dính liền thành một khối */}
@@ -98,14 +78,15 @@ export function Header({ current }: { current?: string }) {
               className={`absolute -right-px -bottom-px flex h-14 w-[450px] gap-0 transition-[width,height,right,bottom,gap] group-data-compact/bar:right-[3px] group-data-compact/bar:bottom-[3px] group-data-compact/bar:h-11 group-data-compact/bar:w-(--nav) group-data-compact/bar:gap-1 max-md:hidden ${morph}`}
             >
               {header.tabs.map((tab, i) => (
-                <Tab key={tab.label} {...tab} active={tab.label === current} width={widths[i]} />
+                <Tab key={tab.label} {...tab} active={tab.label === current} width={widths[i]} openContact={contact.show} />
               ))}
             </nav>
             <MenuButton onClick={drawer.show} />
           </div>
         </div>
       </header>
-      <Drawer drawer={drawer} current={current} />
+      <Drawer drawer={drawer} current={current} openContact={contact.show} />
+      <Contact popup={contact} />
       <ToTop />
     </>
   );
@@ -187,9 +168,9 @@ function Outline() {
   );
 }
 
-type TabProps = { label: string; href: string; highlight?: boolean; active?: boolean; width: number };
+type TabProps = { label: string; href?: string; highlight?: boolean; active?: boolean; width: number; openContact: () => void };
 
-function Tab({ label, href, highlight, active, width }: TabProps) {
+function Tab({ label, href, highlight, active, width, openContact }: TabProps) {
   const color = highlight
     ? "text-brand group-hover:text-bg group-data-compact/bar:text-bg"
     : active
@@ -197,46 +178,52 @@ function Tab({ label, href, highlight, active, width }: TabProps) {
       : "text-body group-hover:text-title";
   /* Dấu ở góc dưới của tab, thu gọn thì không cần */
   const corner = `absolute transition-opacity group-data-compact/bar:opacity-0 ${morph}`;
-  return (
-    <Link
-      href={href}
-      data-appear="fade"
-      aria-current={active ? "page" : undefined}
-      className={`group relative min-w-0 flex-[1_1_0px] text-[11px]/[16.5px] font-semibold tracking-[.03em] uppercase transition-[flex-basis] group-data-compact/bar:basis-(--tab) ${morph}`}
-      style={{ "--tab": `calc${tabWidth(width)}` } as CSSProperties}
-    >
-      <span className={`absolute inset-0 overflow-hidden transition-colors duration-150 group-hover:delay-100 ${color}`}>
-        {highlight && (
-          <span aria-hidden className={`absolute inset-0 bg-brand opacity-0 transition-opacity group-data-compact/bar:opacity-100 ${morph}`} />
-        )}
-        <PixelFill color={highlight ? "bg-brand group-data-compact/bar:bg-white/30 light:group-data-compact/bar:bg-black/20" : "bg-tab-hover"} />
-        <span
-          aria-hidden
-          className={`absolute inset-y-0 left-0 w-px bg-line-soft transition-opacity group-data-compact/bar:opacity-0 ${morph}`}
-        />
-        <Outline />
-        <span
-          data-label
-          className={`absolute top-2 left-3 block overflow-hidden whitespace-nowrap transition-[translate] group-data-compact/bar:translate-x-[calc(var(--pad)-12px)] group-data-compact/bar:translate-y-[5.75px] ${morph}`}
-        >
-          <span className={`${roll} group-hover:-translate-y-[17px]`}>
+  const box = {
+    "data-appear": "fade",
+    className: `group relative min-w-0 flex-[1_1_0px] text-[11px]/[16.5px] font-semibold tracking-[.03em] uppercase transition-[flex-basis] group-data-compact/bar:basis-(--tab) ${morph}`,
+    style: { "--tab": `calc${tabWidth(width)}` } as CSSProperties,
+  };
+  const inside = (
+    <span className={`absolute inset-0 overflow-hidden transition-colors duration-150 group-hover:delay-100 ${color}`}>
+      {highlight && (
+        <span aria-hidden className={`absolute inset-0 bg-brand opacity-0 transition-opacity group-data-compact/bar:opacity-100 ${morph}`} />
+      )}
+      <PixelFill color={highlight ? "bg-brand group-data-compact/bar:bg-white/30 light:group-data-compact/bar:bg-black/20" : "bg-tab-hover"} />
+      <span
+        aria-hidden
+        className={`absolute inset-y-0 left-0 w-px bg-line-soft transition-opacity group-data-compact/bar:opacity-0 ${morph}`}
+      />
+      <Outline />
+      <span
+        data-label
+        className={`absolute top-2 left-3 block overflow-hidden whitespace-nowrap transition-[translate] group-data-compact/bar:translate-x-[calc(var(--pad)-12px)] group-data-compact/bar:translate-y-[5.75px] ${morph}`}
+      >
+        <span className={`${roll} group-hover:-translate-y-[17px]`}>
+          {label}
+          <span aria-hidden className="absolute top-[17px] left-0">
             {label}
-            <span aria-hidden className="absolute top-[17px] left-0">
-              {label}
-            </span>
           </span>
         </span>
-        {active ? (
-          <span aria-hidden className={`${corner} bottom-[13px] left-3 size-2 bg-brand`} />
-        ) : (
-          <span aria-hidden className={`${corner} right-[8.5px] bottom-2 overflow-hidden px-1 text-[12px]/[18px]`}>
-            <span className={`${roll} group-hover:translate-x-4`}>
-              →
-              <span className="absolute top-0 right-4">→</span>
-            </span>
-          </span>
-        )}
       </span>
+      {active ? (
+        <span aria-hidden className={`${corner} bottom-[13px] left-3 size-2 bg-brand`} />
+      ) : (
+        <span aria-hidden className={`${corner} right-[8.5px] bottom-2 overflow-hidden px-1 text-[12px]/[18px]`}>
+          <span className={`${roll} group-hover:translate-x-4`}>
+            →
+            <span className="absolute top-0 right-4">→</span>
+          </span>
+        </span>
+      )}
+    </span>
+  );
+  return highlight ? (
+    <button type="button" aria-haspopup="dialog" onClick={openContact} {...box}>
+      {inside}
+    </button>
+  ) : (
+    <Link href={href} aria-current={active ? "page" : undefined} {...box}>
+      {inside}
     </Link>
   );
 }

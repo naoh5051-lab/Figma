@@ -1,4 +1,4 @@
-import type { ComponentProps, CSSProperties, ReactNode } from "react";
+import { useState, type ComponentProps, type CSSProperties, type ReactNode } from "react";
 import { links } from "../content";
 import { angularGradient } from "./conic";
 import { Reveal } from "./reveal";
@@ -119,6 +119,29 @@ export const roll =
 
 /** Nhịp lún xuống khi bấm, chung cho nút chính, link có mũi tên và nút ↑ về đầu trang. */
 export const press = "transition-[scale] duration-250 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none";
+
+const COLUMNS = 15;
+const ROWS = 6;
+
+/** Mỗi ô hiện trễ dần từ trái sang phải (0,22 giây), cộng thêm một chút ngẫu nhiên (tối đa 0,1 giây). */
+const randomPixels = () =>
+  Array.from({ length: COLUMNS * ROWS }, (_, i) => Math.round(((i % COLUMNS) / (COLUMNS - 1)) * 220 + Math.random() * 100));
+
+/** Nền tab, nút lan ra thành từng ô pixel khi rê chuột, rời chuột thì tan đi cũng từ trái sang phải. Đặt trong phần tử có `group relative`. */
+export function PixelFill({ color }: { color: string }) {
+  const [delays] = useState(randomPixels);
+  return (
+    <span aria-hidden className="absolute inset-0 grid grid-cols-15 grid-rows-6">
+      {delays.map((delay, i) => (
+        <span
+          key={i}
+          className={`${color} opacity-0 transition-opacity delay-(--delay) duration-220 ease-linear group-hover:opacity-100 motion-reduce:transition-none`}
+          style={{ "--delay": `${delay}ms` } as CSSProperties}
+        />
+      ))}
+    </span>
+  );
+}
 
 /** Nút chính viền nhiều màu, rê chuột vào thì viền có vệt sáng theo con trỏ và mũi tên trượt một lượt. width: bề rộng nút trong thiết kế, để vòng màu đúng góc. */
 export function Button({ href, width, children }: { href: string; width: number; children: string }) {

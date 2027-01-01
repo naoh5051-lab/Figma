@@ -1,8 +1,20 @@
 /*
  * Chặn chép nội dung trên cả trang. Bôi đen chữ vẫn được.
  * Chỉ cần import file này ở đầu mỗi trang. Muốn cho chép lại thì bỏ dòng import đó.
+ * Riêng email và số điện thoại (phần tử có data-copyable) thì vẫn chép được.
  */
-const block = (e: Event) => e.preventDefault();
+const copyable = (node: Node | null) => !!(node instanceof Element ? node : node?.parentElement)?.closest("[data-copyable]");
+
+/** Đoạn đang bôi đen nằm trọn trong một dòng được phép chép. */
+function selectionCopyable() {
+  const selection = getSelection();
+  return !!selection?.rangeCount && copyable(selection.getRangeAt(0).commonAncestorContainer);
+}
+
+const block = (e: Event) => {
+  const allowed = e.type === "contextmenu" ? copyable(e.target as Node) : e.type === "copy" && selectionCopyable();
+  if (!allowed) e.preventDefault();
+};
 
 /*
  * copy, cut: phím Ctrl/Cmd + C, X, và mục Copy trong mọi menu, cả trên điện thoại

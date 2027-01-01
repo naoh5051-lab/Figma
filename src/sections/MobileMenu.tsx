@@ -1,33 +1,19 @@
-import { useEffect, useRef, useState } from "react";
-import { flushSync } from "react-dom";
+import { useEffect } from "react";
+import { slide, useDialog } from "../components/dialog";
 import { Link, press } from "../components/ui";
 import { header } from "../content";
 
-/** Ngăn kéo trượt ra và lớp phủ tối dần theo cùng một nhịp. */
-const slide = "duration-300 ease-[cubic-bezier(.45,0,.1,1)] motion-reduce:transition-none";
-
-/** Mở, đóng ngăn kéo. Dùng <dialog> có sẵn của trình duyệt: trang phía sau tự khoá, phím Esc và nút quay lại của Android cũng đóng được. */
+/** Ngăn kéo menu. Xoay ngang điện thoại, màn hình đủ rộng cho menu đầy đủ thì đóng luôn. */
 export function useDrawer() {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [open, setOpen] = useState(false);
-  const show = () => {
-    dialog.current!.showModal();
-    dialog.current!.getBoundingClientRect(); // buộc trình duyệt ghi nhận vị trí ngoài màn hình trước khi trượt vào
-    setOpen(true);
-  };
-  const hide = () => {
-    flushSync(() => setOpen(false));
-    const moving = dialog.current!.getAnimations({ subtree: true }).map((animation) => animation.finished);
-    Promise.allSettled(moving).then(() => dialog.current?.close());
-  };
-  /* Xoay ngang điện thoại, màn hình đủ rộng cho menu đầy đủ thì đóng luôn */
+  const drawer = useDialog();
+  const { dialog } = drawer;
   useEffect(() => {
     const wide = matchMedia("(width >= 48rem)");
     const close = () => dialog.current?.close();
     wide.addEventListener("change", close);
     return () => wide.removeEventListener("change", close);
-  }, []);
-  return { dialog, open, show, hide, closed: () => setOpen(false) };
+  }, [dialog]);
+  return drawer;
 }
 
 /** Nút ☰ ở cuối thanh menu, chỉ có trên điện thoại. */
@@ -56,7 +42,7 @@ function Icon({ size, d }: { size: number; d: string }) {
 }
 
 /** Ngăn kéo hẹp sát mép phải, cao kín màn hình, ba tab nhỏ nằm trên cùng. Chạm vào vùng tối thì đóng. current: tên tab của trang đang mở. */
-export function Drawer({ drawer, current }: { drawer: ReturnType<typeof useDrawer>; current?: string }) {
+export function Drawer({ drawer, current, openContact }: { drawer: ReturnType<typeof useDrawer>; current?: string; openContact: () => void }) {
   const { dialog, open, hide, closed } = drawer;
   return (
     <dialog
@@ -81,19 +67,28 @@ export function Drawer({ drawer, current }: { drawer: ReturnType<typeof useDrawe
         <nav>
           {header.tabs.map(({ label, href, highlight }) => {
             const active = label === current;
+            const className = `group block w-full border-b border-line-soft text-[11px]/[16.5px] font-semibold tracking-[.03em] uppercase ${highlight ? "text-brand" : active ? "bg-tab text-title" : "text-body"}`;
+            const inside = (
+              <span className={`flex h-[43px] items-center justify-between px-5 group-active:scale-94 ${press}`}>
+                {label}
+                {active ? <span aria-hidden className="size-2 bg-brand" /> : <span aria-hidden className="text-[12px]/[18px]">→</span>}
+              </span>
+            );
+            if (!highlight) {
+              return (
+                <Link key={label} href={href} aria-current={active ? "page" : undefined} onClick={hide} className={className}>
+                  {inside}
+                </Link>
+              );
+            }
+            const openPopup = () => {
+              hide();
+              openContact();
+            };
             return (
-              <Link
-                key={label}
-                href={href}
-                aria-current={active ? "page" : undefined}
-                onClick={hide}
-                className={`group block border-b border-line-soft text-[11px]/[16.5px] font-semibold tracking-[.03em] uppercase ${highlight ? "text-brand" : active ? "bg-tab text-title" : "text-body"}`}
-              >
-                <span className={`flex h-[43px] items-center justify-between px-5 group-active:scale-94 ${press}`}>
-                  {label}
-                  {active ? <span aria-hidden className="size-2 bg-brand" /> : <span aria-hidden className="text-[12px]/[18px]">→</span>}
-                </span>
-              </Link>
+              <button key={label} type="button" aria-haspopup="dialog" onClick={openPopup} className={className}>
+                {inside}
+              </button>
             );
           })}
         </nav>

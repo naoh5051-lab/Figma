@@ -50,7 +50,7 @@ export function createBar(stage: HTMLElement, scale: number) {
   const box = stage.querySelector<HTMLElement>("header > div > div")!;
   /* Máy tính là hàng tab, điện thoại chỉ có nút ☰ */
   const nav = [...box.querySelectorAll<HTMLElement>("nav, [data-menu]")].find((el) => el.offsetWidth)!;
-  const tabs = nav.matches("nav") ? [...nav.querySelectorAll("a")] : [nav];
+  const tabs = nav.matches("nav") ? [...nav.querySelectorAll<HTMLElement>("a, button")] : [nav];
   const area = box.getBoundingClientRect();
 
   /* Đường chia ô có sẵn từ đầu, chữ trong tab thì chờ pixel phủ kín rồi rút đi mới hiện */

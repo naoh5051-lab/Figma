@@ -321,6 +321,54 @@ html:has(dialog[open]) {
   }
 }
 
+/*
+ * Link chữ, quy chuẩn chung ở guidelines/components.md. Gạch chân vẽ bằng nền nên chữ dài mấy dòng vẫn đúng. Đặt lên chính link hoặc phần chữ trong link.
+ * link-line: bình thường không có gạch chân, rê chuột thì gạch chân chạy ra từ trái sang phải, rời chuột thì mất ngay.
+ * link-redraw: link trong đoạn văn đã có sẵn gạch chân, rê chuột thì rút về bên phải rồi chạy lại từ trái, như underline-redraw.
+ */
+@utility link-line {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  a:focus-visible &,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+  @media (hover: hover) {
+    a:hover &,
+    &:is(a):hover {
+      background-size: 100% 1px;
+      @media (prefers-reduced-motion: no-preference) {
+        transition: background-size 0.3s ease-in-out;
+      }
+    }
+  }
+}
+@utility link-redraw {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover {
+      animation: link-redraw 0.5s ease-in-out;
+    }
+  }
+}
+@keyframes link-redraw {
+  0% {
+    background-position: 100% 100%;
+    background-size: 100% 1px;
+  }
+  40% {
+    background-position: 100% 100%;
+    background-size: 0 1px;
+  }
+  40.01% {
+    background-position: 0 100%;
+    background-size: 0 1px;
+  }
+  100% {
+    background-position: 0 100%;
+    background-size: 100% 1px;
+  }
+}
+
 /* Vạch đứt 4–4 */
 @utility dashed-line {
   height: 1px;
