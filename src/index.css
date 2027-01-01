@@ -48,6 +48,10 @@
   --color-blue: #33ceff; /* chỉ thẻ Intent */
   --color-pink: #ff98e2; /* chỉ trong viền chuyển màu */
 
+  /* Chỉ cho ô vuông nhỏ ở đầu toast */
+  --color-success: #5ec386; /* xanh lá: thành công */
+  --color-error: #e17174; /* đỏ: thất bại */
+
   /* Hình minh hoạ */
   --color-ink: #ffffff; /* nét vẽ ở Philosophy, lưới nền */
   --color-drawing: #9c9b9e; /* viền khối ở How I Work */

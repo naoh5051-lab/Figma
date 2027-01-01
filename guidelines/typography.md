@@ -18,6 +18,7 @@ Một font **Sora**, hai độ đậm: SemiBold cho tiêu đề và nút, Regula
 | Tên cạnh logo, tagline footer | SemiBold | 22 / 22, viết hoa | -2,2% | Title |
 | Đoạn văn ở thẻ, bước | Regular | 16 / 24 | 0 | Body |
 | Giới thiệu ở Hero, link footer | Regular | 16 / 23 | -0,5% | Body |
+| Toast | Regular | 16 / 24, viết thường | 0 | Title |
 | Nút, View case | SemiBold | 12 / 18, viết hoa | 3–4% | Title |
 | Tab menu | SemiBold | 11 / 16,5, viết hoa | 3% | Body, đang chọn thì Title |
 | Nhãn, thông tin | Regular | 11, viết hoa | 3–4% | Sub (nhãn), Body (nội dung) |

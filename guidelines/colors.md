@@ -43,6 +43,15 @@ Chữ đặt trên nền brand luôn là chữ tối `#181620` (tương phản 5
 | Xanh dương | `#33CEFF` | Thẻ Intent |
 | Hồng | `#FF98E2` | Chỉ nằm trong viền chuyển màu |
 
+### Màu báo kết quả
+| Vai trò | Mã | Chỉ dùng cho |
+|---|---|---|
+| Thành công | `#5EC386` (xanh lá) | Ô vuông 8px ở đầu toast |
+| Thất bại | `#E17174` (đỏ) | Ô vuông 8px ở đầu toast |
+
+Hoàn chốt 01/01/2027. Hai màu dịu ngang nhau để không chói trên nền tối, không dùng để trang trí. Cách dùng toast: xem [components.md](components.md).
+
+### Quy tắc chung
 - Thứ tự màu khi có các bước nối tiếp: brand → cyan → vàng.
 - Viền chuyển màu (nút chính, khung màn hình ở Hero): hồng → vàng → cyan → brand → hồng.
 - Ánh sáng nền: chỉ ở Hero và How I Work, luôn mờ và nhoè rộng; How I Work nhẹ hơn Hero.
@@ -60,4 +69,4 @@ Chữ đặt trên nền brand luôn là chữ tối `#181620` (tương phản 5
 > Soft dark violet-grey background #181620, light grey linework #9C9B9E, very faint white grid lines, a single periwinkle brand accent #767EE3 used sparingly, small secondary accents in cyan #79FFF7 and amber #FFC876 only where items must be told apart, soft low-intensity blurred glow. Negative: magenta or pinkish purple, pure black or pure white areas, neon overload, strong bloom, saturated full-bleed color.
 
 ## Áp dụng trong code
-Biến màu ở đầu `src/index.css` (mục `@theme`): `brand`, `title`, `body`, `sub`, `cyan`, `yellow`, `blue`. Hai sắc brand vừa và đậm nằm trong `src/components/process.tsx`.
+Biến màu ở đầu `src/index.css` (mục `@theme`): `brand`, `title`, `body`, `sub`, `cyan`, `yellow`, `blue`, `success`, `error`. Hai sắc brand vừa và đậm nằm trong `src/components/process.tsx`.

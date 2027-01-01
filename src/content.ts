@@ -13,7 +13,7 @@ const phone = "+84 964 979 075";
 export const links = {
   notReady: "/404.html", // nơi mọi nút chưa có đường dẫn dẫn tới
   projectPage: "/projects/", // trang Project riêng: tab Project trên thanh menu, nút View more projects, link All projects ở trang case
-  downloadCv: "",
+  downloadCv: "/Resume.pdf", // file nằm trong public/. Đổi CV thì chép đè file mới, giữ nguyên tên
   linkedin: "https://www.linkedin.com/in/ho%C3%A0n-nguy%E1%BB%85n-ph%C6%B0%C6%A1ng-5256aa234/",
   behance: "https://www.behance.net/naoh1505",
 };
@@ -64,6 +64,9 @@ export const contact = {
 
 /** Chữ trên nút chép. */
 export const copy = { label: "Copy", done: "Copied" };
+
+/** Toast hiện ra sau khi bấm Download CV. */
+export const download = { done: "CV downloaded", failed: "Download failed. Please try again" };
 
 export const philosophy = {
   label: "[831,0] // S1 — PHILOSOPHY",

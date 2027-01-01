@@ -25,6 +25,11 @@ Góc vuông, viền mảnh 1px, không đổ bóng (trừ thanh nav thu gọn). 
 - **Thẻ dự án**: ảnh 432×212 → tiêu đề → số (nhãn nằm dưới số) + "View case" cùng hàng với số. Không có số thì bỏ trống, không chế số.
 - **Thanh nav thu gọn**: cao 52, nền `#1F1D29`, có bóng đổ nhẹ (đen 40%, lệch xuống 6, nhoè 20) để tách khỏi nội dung chạy bên dưới. Contact me tô đặc màu brand, chữ tối `#181620`.
 - **Trạng thái chờ**: trang tải quá **1,5 giây** mà chưa xong thì hiện ở giữa màn hình, nội dung bắt đầu hiện thì tắt ngay. Tải nhanh hơn thì không hiện gì (Hoàn chốt 30/12/2026). Gồm 5 ô vuông 8px màu brand cách nhau 4px, sáng dần từ trái sang phải, một lượt 1,2 giây; bên dưới 16px là chữ "Still loading…" 12/18 in hoa, màu body. Áp dụng cho mọi trang.
+- **Toast, quy chuẩn chung** (Hoàn chốt 01/01/2027): mọi thông báo ngắn sau một thao tác đều dùng một kiểu này, chỉ khác chữ và màu ô vuông.
+  - *Hình thức*: khung góc vuông cao 46, rộng theo chữ, nền `#1F1D29`, viền trắng 12%, bóng như thanh nav thu gọn. Ô vuông 8px ở đầu, cách chữ 12, đệm ngang 18. Chữ 16/24 Regular màu Title, một câu ngắn.
+  - *Màu ô vuông*: thành công xanh lá `#5EC386`, thất bại đỏ `#E17174`. Chữ phải tự nói rõ kết quả, không để người xem đoán qua màu. Thất bại thì nói thêm nên làm gì tiếp, vd "Download failed. Please try again".
+  - *Vị trí*: góc trái dưới màn hình, cách mép trái và đáy 20. Điện thoại (dưới 640) cách mép trái 20, cách đáy 72 để nằm trên nút ↑. Luôn nổi trên popup.
+  - *Chuyển động*: trồi lên 16px và hiện dần trong 0,3 giây, đứng 4 giây rồi tự tắt theo chiều ngược lại. Mỗi lúc chỉ một toast, toast mới thay toast cũ. Không có nút đóng, bấm xuyên qua được.
 - **Các bước**: ô vuông 14px nối bằng đường 2px chuyển brand → cyan → vàng, bước cuối nối tiếp bằng nét đứt.
 
 ## Nên / Không nên
@@ -32,7 +37,8 @@ Góc vuông, viền mảnh 1px, không đổ bóng (trừ thanh nav thu gọn). 
 - ✅ Link chữ nào cũng có gạch chân chạy khi rê chuột, theo quy chuẩn chung ở trên.
 - ✅ Ánh sáng trên viền chỉ có ở nút chính và chỉ khi rê chuột vào. Bình thường nút không có quầng sáng.
 - ❌ Link đổi màu, phát sáng hoặc có viền nhiều màu khi rê chuột: để dành cho nút chính.
-- ❌ Bo góc, đổ bóng, nút tô đặc. Chỉ Contact me trên menu được tô đặc.
+- ❌ Bo góc, đổ bóng, nút tô đặc. Chỉ Contact me trên menu được tô đặc. Chỉ phần nổi trên nội dung (thanh nav thu gọn, nút ↑, toast) được có bóng nhẹ.
+- ❌ Tô màu cả toast, thêm icon, hoặc đặt toast ở chỗ khác cho riêng một thông báo.
 
 ## Prompt cho AI provider
 > Square-cornered UI, 1px hairline borders, primary button outlined with a conic gradient of pink, amber, cyan and periwinkle #767EE3. Negative: filled pill buttons, drop shadows, glassmorphism.
@@ -43,5 +49,7 @@ Góc vuông, viền mảnh 1px, không đổ bóng (trừ thanh nav thu gọn). 
 Link có mũi tên: đặt `ArrowText` (cùng file `ui.tsx`) trong link có class `group`, dùng ở `CaseLink` và `src/work/BackLink.tsx`. Nhịp gạch chân: `underline-redraw` trong `src/index.css`. Nhịp lún khi bấm: `press` trong `ui.tsx`, chung cho nút chính và link.
 
 Link chữ: đặt class `link-line` (bình thường không gạch chân) hoặc `link-redraw` (đã có gạch chân, nằm trong đoạn văn) lên link hoặc phần chữ trong link, đều ở `src/index.css`.
+
+Toast: `useToast` trong `src/components/toast.tsx`, gọi `show("success" hoặc "error", chữ)`. Chữ đặt ở `src/content.ts`. Mẫu đang dùng: nút Download CV, `src/components/download.tsx`.
 
 Trạng thái chờ: `src/loading.html`, tự chèn vào mọi trang qua `vite.config.ts`.
